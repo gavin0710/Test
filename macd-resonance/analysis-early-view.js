@@ -17,7 +17,7 @@ function mountEarlyStudy(data){
  let rows=[],casePage=0,selectedId=null,current=null,version=0;
  const recordResult=p=>p.result===null?'待终点':p.entry?move(p.result):'空仓 0.00%';
  function metric(title,value,denominator,caption){
-  return `<div class="entry-metric${denominator<20?' small':''}"><span>${title}</span><strong>${value}</strong><small>${caption}</small></div>`;
+  return `<div class="entry-metric${denominator<20?' small':''}"><span>${title}</span><strong>${value}</strong>${caption?'<small>'+caption+'</small>':''}</div>`;
  }
  function render(){
   const options=o(),focus=focusPlan(),full=focus==='combined';
@@ -36,13 +36,13 @@ function mountEarlyStudy(data){
   el('early-focus-name').textContent=planName(focus);
   el('early-focus-return').textContent=move(s.mean);
   el('early-base-return').textContent=move(summaries.standard.mean);
-  el('early-context').textContent=`从${full?'底钝化':'首次低9'}后第${options.horizon}根收盘比较平均收益，空仓0%。按指数价格计算，未计费用和滑点。`;
+  el('early-context').textContent=`信号次根开盘入场，统一计至${full?'底钝化':'首次低9'}后第${options.horizon}根收盘。空仓按0%计，指数收益未扣费用和滑点。`;
   el('early-flow').innerHTML=[['底钝化',all.length],['形成买1',formed],['失效或观察结束',failed],['仍在观察',all.length-formed-failed],['买1前出现低9',hasNine]]
    .map(([title,count])=>`<div><span>${title}</span><strong>${count}</strong></div>`).join('');
   el('early-metrics').innerHTML=
-   metric('入场价格优势中位',move(s.priceEdge),s.paired,'两种方案均入场 '+s.paired+' 例')+
-   metric('提前入场根数中位',s.lead===null?'—':num(s.lead)+' 根',s.paired,'按两次入场的K线间隔')+
-   metric('确认前不利波动中位',move(early.preMae),early.entered,'提前入场 '+early.entered+' 例');
+   metric('入场价格优势中位',move(s.priceEdge),s.paired,'低9与买1先后入场 '+s.paired+' 例')+
+   metric('提前入场根数中位',s.lead===null?'—':num(s.lead)+' 根',s.paired,'')+
+   metric('确认前不利波动中位',move(early.preMae),early.entered,full?'相对低9入场价':'提前入场 '+early.entered+' 例');
   el('early-reading').textContent=!s.evaluated?'当前条件暂无到期样本。':full
    ?`低9提前入场 ${early.entered} · 按买1入场 ${s.entered-early.entered} · 空仓 ${s.cash}`
    :`窗内形成买1 ${s.formed} · 失效或观察结束 ${s.failed} · 仍待形成 ${s.unresolved}`;
@@ -78,10 +78,11 @@ function mountEarlyStudy(data){
   const names={up:'钝化前MA60上行',down:'钝化前MA60下行',flat:'均线走平',unknown:'趋势历史不足'};
   const watchDate=at(row,row.watch)[0].replace('T',' ');
   const status=row.confirmationMove===null?(row.complete?'窗内未形成买1':'尚未到期'):'买1当根涨跌 '+move(row.confirmationMove);
-  el('early-case-title').textContent=[data.indices[row.index],periodName(row.period),watchDate+' 底钝化',names[row.trend],status].join(' · ');
+  const chartLabel=[data.indices[row.index],periodName(row.period),watchDate+' 底钝化'].join(' · ');
+  el('early-case-title').textContent=names[row.trend]+' · '+status;
   el('early-case-plans').innerHTML=shownPlans().map(k=>{const p=row.plans[k];const source=k==='combined'&&p.signalKind?'<span class="sub">'+(p.signalKind==='nine'?'低9触发':'买1触发')+'</span>':'';return `<tr data-case-plan="${k}"><th>${planName(k)}${source}</th><td>${point(p.signal)}</td><td>${point(p.entry,true)}</td><td>${point(p.exit,p.closed)}<span class="sub">${esc(p.reason)}</span></td><td>${recordResult(p)}</td></tr>`;}).join('');
   const svg=ResearchCharts.svg(data,row);el('early-chart').innerHTML=svg;
-  try{const png=await ResearchCharts.png(el('early-chart').querySelector('svg'));if(version!==serial)return;const image=new Image();image.src=png;image.alt=el('early-case-title').textContent;image.width=1100;image.height=590;el('early-chart').replaceChildren(image);el('early-download').href=png;el('early-download').download='macd-low9-'+row.id.replace(/:/g,'-')+'-N'+o().horizon+'.png';el('early-download').hidden=false;}catch(e){console.error('Research chart image unavailable',e);}if(serial===version)el('early-chart').dataset.ready='true';
+  try{const png=await ResearchCharts.png(el('early-chart').querySelector('svg'));if(version!==serial)return;const image=new Image();image.src=png;image.alt=chartLabel+'。'+el('early-case-title').textContent;image.width=1100;image.height=590;el('early-chart').replaceChildren(image);el('early-download').href=png;el('early-download').download='macd-low9-'+row.id.replace(/:/g,'-')+'-N'+o().horizon+'.png';el('early-download').hidden=false;}catch(e){console.error('Research chart image unavailable',e);}if(serial===version)el('early-chart').dataset.ready='true';
  }
  el('early-rules').innerHTML=[
   ['样本','从第60根K线起识别底钝化。提前低9须在有效钝化内、首次买1之前出现。条件在所选起点收盘时锁定。'],
