@@ -52,7 +52,8 @@ module.exports=async function verifyPrimary(page,viewport){
   assert.equal(await cells.first().textContent(),String(g.count));
   assert.equal(await cells.last().textContent(),(g.contribution>0?'+':'')+g.contribution.toFixed(2));
  }
- assert((await page.locator('#early-context').textContent()).includes('空仓0%'));
+ assert((await page.locator('#early-context').textContent()).includes('底钝化后第20根收盘。空仓按0%计'));
+ assert((await page.locator('#early-metrics').textContent()).includes('低9与买1先后入场 '+combined().paired+' 例'));
  await press(page.locator('#early-period-panel>summary'));
  await press(page.locator('#early-periods [data-early-period="60"]'));
  assert.equal(await page.locator('#research-period').inputValue(),'60');
