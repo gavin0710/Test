@@ -90,6 +90,7 @@ function recordFailure(req, now = Date.now()) {
 function resetFailures(req) { failures.delete(clientKey(req)); }
 
 function safeNext(value) {
+  if (value === '/replay') return '/replay';
   if (value === '/analysis') return '/analysis.html';
   return require('./analysis-resources.cjs').pages.some(page => value === '/' + page) ? value : '/';
 }
@@ -111,9 +112,26 @@ function loginPage(next = '/', message = '') {
     invalid: '请求已失效，请重新输入。'
   };
   const notice = messages[message] || '';
-  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>访问验证 · 四指共振</title><style>
-  *{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:#f5f7fa;color:#172b45;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}.card{width:min(100%,390px);padding:34px 30px;background:#fff;border:1px solid #e2e8f0;border-radius:20px;box-shadow:0 16px 48px #243b5810}.mark{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#eaf1ff;color:#2859a8;margin-bottom:22px}h1{font-size:24px;letter-spacing:-.5px;margin:0 0 6px}p{color:#6b7b90;margin:0 0 24px}label{display:block;font-size:13px;font-weight:600;margin:0 0 8px}input{width:100%;padding:13px 14px;border:1px solid #ccd6e2;border-radius:10px;font:inherit;background:#fbfcfe;outline:none}input:focus{border-color:#366cbb;box-shadow:0 0 0 3px #366cbb18}button{width:100%;margin-top:16px;padding:13px;border:0;border-radius:10px;background:#244f88;color:#fff;font:inherit;font-weight:600;cursor:pointer}button:hover{background:#1c426f}button:focus-visible{outline:3px solid #8bb7f0;outline-offset:3px}.notice{min-height:24px;margin:10px 0 0;color:#ad3939;font-size:13px}.hint{margin:16px 0 0;font-size:12px;text-align:center;color:#7f8da0}@media(max-width:420px){.card{padding:28px 24px}}
-  </style></head><body><main class="card"><div class="mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/></svg></div><h1>四指共振</h1><p>输入访问密码，进入研究看板。</p><form method="post" action="/_access/login"><input type="hidden" name="next" value="${next}"><label for="password">访问密码</label><input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required autofocus aria-describedby="notice"><p id="notice" class="notice" role="alert">${notice}</p><button type="submit">进入看板</button></form><p class="hint">验证后 7 天内免重复输入</p></main></body></html>`;
+  return `<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#123a38"><title>访问验证 | 四指共振</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;display:grid;grid-template-rows:auto 1fr;background:#f2f5f2;color:#162f31;font:16px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .mast{background:#123a38;color:white;padding:14px clamp(16px,3vw,42px);display:flex;align-items:center;gap:10px;font-weight:720;font-size:19px}
+  .bars{display:inline-flex;align-items:center;gap:3px;width:29px;height:28px;color:#adedc9}
+  .bars i{position:relative;width:4px;height:9px;background:currentColor;border-radius:1px}.bars i::after{content:"";position:absolute;inset:-3px auto -3px 1.5px;width:1px;background:currentColor}
+  .bars i:first-child{transform:translateY(3px)}.bars i:nth-child(2){height:13px;transform:translateY(-2px)}.bars i:last-child{transform:translateY(-5px)}
+  main{align-self:center;justify-self:center;width:min(420px,calc(100% - 32px));margin-block:30px clamp(30px,12vh,120px);padding:clamp(24px,4vw,38px);border:1px solid #bbcdc5;border-top:4px solid #226454;border-radius:12px;background:white}
+  h1{font-size:30px;line-height:1.28;letter-spacing:-.04em;margin:0 0 24px}label{display:block;font-size:15px;font-weight:650;margin-bottom:7px}
+  input,button{width:100%;min-height:48px;border-radius:6px;font:inherit}input{padding:10px 12px;border:1px solid #9aada6;color:#162f31;background:white}
+  button{margin-top:16px;border:0;background:#123a38;color:white;font-weight:650;cursor:pointer}button:hover{background:#21554a}
+  :focus-visible{outline:3px solid #075db0;outline-offset:3px}.notice{color:#a42d3c;font-size:14px;margin:8px 0 0}.notice:empty{display:none}.hint{color:#52696d;font-size:13px;margin:13px 0 0;text-align:center}
+</style></head><body>
+<header class="mast"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>四指共振</header>
+<main><h1>访问验证</h1><form method="post" action="/_access/login"><input type="hidden" name="next" value="${next}">
+<label for="password">访问密码</label><input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required autofocus aria-describedby="notice">
+<p id="notice" class="notice" role="alert">${notice}</p><button type="submit">进入看板</button></form><p class="hint">此设备验证后 7 天内免输密码</p></main></body></html>`;
 }
 
 module.exports = { settings, headers, authenticated, authorize, sessionCookie, clearCookie, checkPassword, retryAfter, recordFailure, resetFailures, safeNext, sameOrigin, loginPage };

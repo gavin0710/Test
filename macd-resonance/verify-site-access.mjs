@@ -57,7 +57,7 @@ const get = (path, cookie, options = {}) => realFetch(origin + path, { redirect:
 const login = (value, options = {}) => get('/_access/login', null, { method: 'POST', body: new URLSearchParams({ password: value, next: options.next || '/' }), headers: { Origin: options.origin || origin, 'x-vercel-forwarded-for': options.ip || 'test-user' } });
 
 try {
-  for (const path of ['/', '/index.html', '/analysis', ...resources.pages.map(p => '/' + p)]) {
+  for (const path of ['/', '/index.html', '/replay', '/analysis', ...resources.pages.map(p => '/' + p)]) {
     const response = await get(path);
     assert.equal(response.status, 200);
     assert.match(await response.text(), /name="password"/);
@@ -73,6 +73,10 @@ try {
   assert.equal((await login(password, { origin: 'https://outside.example' })).status, 403);
   assert.equal((await get('/_access/login', null, { method: 'POST', body: 'password=x' })).status, 403);
   assert.equal((await get('/_access/login', null, { method: 'POST', body: '{}', headers: { Origin: origin, 'Content-Type': 'application/json' } })).status, 415);
+  const lockedReplay = await (await get('/replay')).text();
+  assert.match(lockedReplay, /name="next" value="\/replay"/);
+  const unlockedReplay = await login(password, { next: '/replay' });
+  assert.equal(unlockedReplay.headers.get('Location'), '/replay');
   const granted = await login(password, { next: '/analysis.html' });
   assert.equal(granted.status, 303);
   assert.equal(granted.headers.get('Location'), '/analysis.html');
@@ -83,6 +87,7 @@ try {
   const cookieHeader = granted.headers.get('Set-Cookie');
   for (const flag of ['HttpOnly', 'Secure', 'SameSite=Strict', 'Path=/', 'Max-Age=604800']) assert(cookieHeader.includes(flag));
   const cookie = cookieHeader.split(';')[0];
+  assert.deepEqual(Buffer.from(await (await get('/replay', cookie)).arrayBuffer()), readFileSync('index.html'));
   for (const path of ['/', '/index.html', ...resources.staticFiles.map(p => '/' + p), '/analysis-data.json']) {
     const response = await get(path, cookie);
     assert.equal(response.status, 200, path);

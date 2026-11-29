@@ -8,7 +8,7 @@ const nine=require("./analysis-nine");
 const {staticFiles}=require("./lib/analysis-resources.cjs");
 const viewports=[{width:1500,height:960},{width:390,height:844}];
 const root=__dirname,files={
- "/":path.join(root,"index.html"),"/api/latest":path.join(root,"data","latest.json"),
+ "/":path.join(root,"index.html"),"/replay":path.join(root,"index.html"),"/api/latest":path.join(root,"data","latest.json"),
  "/api/history?period=15":path.join(root,"data","history-15.json"),
  "/api/history?period=101":path.join(root,"data","history-101.json"),
  "/api/history?period=102":path.join(root,"data","history-102.json"),
@@ -219,6 +219,21 @@ const verifySuccessAnalysis=require("./verify-analysis-pages-ui.js");
    await page.waitForFunction(()=>!load.busy&&getSignal(0,"D")?.bars?.length>=8763&&
     document.querySelector("#status")?.textContent.includes("24/24"),null,{timeout:65000});
    assert.equal(await page.locator(".chart-card:visible").count(),4);
+   const nav=page.getByRole("navigation",{name:"主导航"});
+   assert.deepEqual(await nav.getByRole("link").allTextContents(),["行情看板","逐笔复盘","成功率研究"]);
+   assert.equal(await nav.locator("[aria-current]").innerText(),"行情看板");
+   await page.keyboard.press("Tab");
+   assert(await page.locator(".skip-link").evaluate(e=>e===document.activeElement),"Keyboard entry starts with the skip link");
+   await page.keyboard.press("Enter");
+   assert(await page.locator("main").evaluate(e=>e===document.activeElement),"The skip link moves focus into the workspace");
+   if(viewport.width<600){
+    await page.setViewportSize({width:320,height:730});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"The market fits 320px");
+    assert(await nav.getByRole("link").evaluateAll(links=>links.every(a=>{const b=a.getBoundingClientRect();return b.left>=0&&b.right<=innerWidth&&b.height>=44})));
+    await page.locator('.chart-jumps a[href="#card2"]').tap();
+    assert(await page.locator("#card2").evaluate(e=>e===document.activeElement),"Index shortcut focuses the selected chart");
+    await page.setViewportSize(viewport);
+   }
    assert.equal(await page.locator(".kplot").count(),4);
    assert.equal(await page.locator(".mplot").count(),4);
    assert.equal(await page.locator("#statsbody tr").count(),24);
@@ -288,6 +303,12 @@ const verifySuccessAnalysis=require("./verify-analysis-pages-ui.js");
    const windowBeforeReplay=window.end;
    await page.locator("#view-replay").click();
    assert.equal(await page.locator(".chart-card:visible").count(),4);
+   assert.equal(new URL(page.url()).pathname,"/replay");
+   assert.equal(await nav.locator("[aria-current]").innerText(),"逐笔复盘");
+   await page.goBack();
+   assert.equal(await nav.locator("[aria-current]").innerText(),"行情看板");
+   await page.goForward();
+   assert.equal(await nav.locator("[aria-current]").innerText(),"逐笔复盘");
    assert.equal(await page.locator(".confluence-item").count(),4);
    assert.equal(await page.locator(".chart-card .estimate").count(),0,"Historical replay has no next-candle prediction footers");
    assert.equal(await page.locator(".history-slider:visible,#history-reset:visible").count(),0,"Manual scrolling controls are hidden during replay");

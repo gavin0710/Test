@@ -3,26 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f4f7f9">
+  <meta name="theme-color" content="#123a38">
   <title>成功率研究 | 四指共振</title>
   <link rel="stylesheet" href="./analysis.css">
+  <link rel="stylesheet" href="./workspace.css">
   <script src="./analysis-app.js" defer></script>
 </head>
 <body data-analysis="hub">
-  <main class="wrap research-hub">
-    <a class="back" href="./">四指共振</a>
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+<header class="site-mast"><div class="site-bar">
+    <a class="site-brand" href="./"><span class="brand-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>四指共振</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="./">行情看板</a>
+      <a href="./replay">逐笔复盘</a>
+      <a href="./analysis.html" aria-current="page">成功率研究</a>
+    </nav>
+</div></header>
+
+  <main id="main-content" tabindex="-1" class="wrap research-hub">
     <h1>成功率研究</h1>
     <nav class="analysis-grid" id="dashboard" aria-label="研究专题">
-      <a class="analysis-link" href="./analysis-macd.html">
-        <h2>MACD操作基准</h2><p>从买1到退出，每笔交易的胜率和收益。</p>
+      <a class="analysis-link baseline-link" href="./analysis-macd.html">
+        <h2>MACD操作基准</h2>
+        <p>买1形成后，有多少笔盈利？平均每笔收益多少？</p>
+        <span class="signal-sequence"><span>底钝化</span><span>DIF上拐</span><span>退出</span></span>
       </a>
       <a class="analysis-link entry-link" href="./analysis-early.html">
-        <h2>低9提前入场</h2><p>比较提前买和等买1的成交价、浮亏和收益。</p>
+        <h2>低9提前入场</h2>
+        <p>底钝化期间出现低9，比等买1早买，成交价、浮亏和收益差多少？</p>
       </a>
       <a class="analysis-link" href="./analysis-nine.html">
-        <h2>九转反转概率</h2><p>按趋势查看低9后上涨、高9后下跌的比例。</p>
+        <h2>九转反转概率</h2>
+        <p>分上升与下降趋势，看低9后上涨、高9后下跌的比例。</p>
       </a>
     </nav>
+    <details class="hub-more"><summary>延伸研究</summary>
+      <nav aria-label="延伸研究">
+        <a href="./analysis-buy-baseline.html">买1后上涨基准</a>
+        <a href="./analysis-buy-patterns.html">形态与指标组合</a>
+        <a href="./analysis-buy-confirm.html">等待金叉确认</a>
+        <a href="./analysis-history-compare.html">历史范围对照</a>
+        <a href="./analysis-trades.html">共振、九转与卖点统计</a>
+      </nav>
+    </details>
   </main>
 </body>
 </html>
