@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/macd-resonance-ui-check.yml"
       - "macd-resonance/index.html"
+      - "macd-resonance/workspace.css"
       - "macd-resonance/verify-ledger-ui.js"
       - "macd-resonance/analysis*"
       - "macd-resonance/research-success.js"
@@ -21,6 +22,7 @@ on:
     paths:
       - ".github/workflows/macd-resonance-ui-check.yml"
       - "macd-resonance/index.html"
+      - "macd-resonance/workspace.css"
       - "macd-resonance/verify-ledger-ui.js"
       - "macd-resonance/analysis*"
       - "macd-resonance/research-success.js"
