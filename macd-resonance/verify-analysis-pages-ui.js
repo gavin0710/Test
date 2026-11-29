@@ -5,13 +5,16 @@ module.exports=async function verifySuccessAnalysis(page,viewport){
  const press=l=>viewport.width<600?l.tap():l.click(),base=new URL(page.url()).origin;
  const pct=s=>s.rate===null?'—':(s.rate*100).toFixed(1)+'%';
  const wait=()=>page.locator('#dashboard').waitFor();
- const response=page.waitForResponse(r=>new URL(r.url()).pathname==='/analysis-data.json');
+ let hubArchiveRequests=0;
+ const countArchive=request=>{if(new URL(request.url()).pathname==='/analysis-data.json')hubArchiveRequests++;};
+ page.on('request',countArchive);
  await press(page.getByRole('link',{name:'MACD 成功率',exact:true}));await wait();
- const analysis=await(await response).json();
+ page.off('request',countArchive);
+ assert.equal(hubArchiveRequests,0,'Research directory is usable without downloading the archive');
  assert.equal(new URL(page.url()).pathname,'/analysis.html');assert.equal(await page.locator('.analysis-link').count(),3);
  assert.equal(await page.locator('#buy-study,#nine-study,#legacy-study').count(),0,'Hub contains no hidden copies of studies');
- const visit=async id=>{await page.goto(base+'/analysis-'+id+'.html',{waitUntil:'domcontentloaded'});await wait();assert.equal(await page.locator('#analysis-nav [aria-current=page]').count(),1);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),id+' fits viewport');};
- await require('./verify-primary-research-ui')(page,viewport,analysis);
+ const visit=async id=>{await page.goto(base+'/analysis-'+id+'.html',{waitUntil:'domcontentloaded'});await wait();assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('#analysis-nav a[href*="/analysis-'+id+'.html"]').count(),0);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),id+' fits viewport');};
+ const analysis=await require('./verify-primary-research-ui')(page,viewport);
  await press(page.locator('.analysis-link[href="./analysis-nine.html"]'));await wait();
  assert((await page.locator('#asof').textContent()).includes(analysis.asOf.replace('T',' ')));
  assert.equal(await page.locator('#buy-study,#shape-study,#wait-study,#history-study,#legacy-study').count(),0,'Nine page is independent');
@@ -22,6 +25,8 @@ module.exports=async function verifySuccessAnalysis(page,viewport){
   const panel=stage==='nine'?'#nine-overall-cards':'#nine-ten-cards';
   assert.equal(await page.locator(panel+' button[data-nine-side="'+side+'"] strong').textContent(),pct(stats(stage,'all',side)));
  }
+ assert.equal(await page.locator('#nine-gallery img').count(),0,'Charts load when the gallery opens');
+ await press(page.locator('#nine-examples>summary'));
  await page.waitForFunction(()=>document.querySelector('#nine-gallery').dataset.ready==='true');
  assert.equal(await page.locator('#nine-gallery img').count(),8);assert.equal(await page.locator('#nine-gallery a[download]:visible').count(),8);
  const rows=nine.evaluate(analysis,{period:'D',goal:'reversal'});
@@ -59,7 +64,7 @@ module.exports=async function verifySuccessAnalysis(page,viewport){
  await press(page.locator('#nine-reset'));await press(page.locator('#nine-next'));assert((await page.locator('#nine-page').textContent()).startsWith('2 / '));
  await press(page.locator('#nine-records [data-record-chart]').first());assert(await page.locator('#nine-chart-dialog').isVisible());await press(page.locator('#nine-dialog-close'));
  if(viewport.width<600){await page.setViewportSize({width:320,height:730});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Nine controls and gallery fit 320px');await page.setViewportSize(viewport);}
- if(process.env.MACD_SCREENSHOT_DIR){await page.waitForFunction(()=>document.querySelector('#nine-gallery').dataset.ready==='true');await page.screenshot({path:path.join(process.env.MACD_SCREENSHOT_DIR,`nine-page-${viewport.width}.png`),fullPage:true});await page.locator('.example-pair').first().screenshot({path:path.join(process.env.MACD_SCREENSHOT_DIR,`nine-examples-${viewport.width}.png`)});}
+ if(process.env.MACD_SCREENSHOT_DIR){if(!(await page.locator('#nine-examples').evaluate(e=>e.open)))await press(page.locator('#nine-examples>summary'));await page.waitForFunction(()=>document.querySelector('#nine-gallery').dataset.ready==='true');await page.screenshot({path:path.join(process.env.MACD_SCREENSHOT_DIR,`nine-page-${viewport.width}.png`),fullPage:true});await page.locator('.example-pair').first().screenshot({path:path.join(process.env.MACD_SCREENSHOT_DIR,`nine-examples-${viewport.width}.png`)});}
  // Every former analysis is a real, separately mounted page, with functioning drilldowns.
  await visit('buy-baseline');assert.equal(await page.locator('#buy-baseline tr').count(),6);assert.equal(await page.locator('#shape-study,#nine-study').count(),0);
  await press(page.locator('#buy-baseline button[data-study-period="D"]'));assert(await page.locator('#study-cases').evaluate(e=>e.open));
@@ -82,7 +87,7 @@ module.exports=async function verifySuccessAnalysis(page,viewport){
  await press(page.getByRole('button',{name:'买1后上涨',exact:true}));await page.locator('#horizon').selectOption('20');assert.equal(await rate('15'),legacyExpected('15','buy','all',20));
  await page.locator('#scope').selectOption('same');assert.equal(await rate('D'),legacyExpected('D','buy','same',20));
  await page.locator('#scope').selectOption('all');await page.locator('#index').selectOption('0');await press(page.getByRole('button',{name:'卖1后下跌',exact:true}));assert.equal(await rate('D'),legacyExpected('D','sell','all',20,0));
- await press(page.getByRole('link',{name:'成功率分析',exact:true}));await wait();assert.equal(await page.locator('.analysis-link').count(),catalog.filter(p=>p.primary).length);
+ await press(page.getByRole('link',{name:'成功率研究',exact:true}));await wait();assert.equal(await page.locator('.analysis-link').count(),catalog.filter(p=>p.primary).length);
  if(process.env.MACD_SCREENSHOT_DIR)await page.screenshot({path:path.join(process.env.MACD_SCREENSHOT_DIR,`analysis-hub-${viewport.width}.png`),fullPage:true});
  await page.goto(base+'/analysis.html#nine-study');await page.waitForURL(/analysis-nine\.html/);await wait();
  assert.equal(await page.locator('#nine-overall-cards').count(),1,'Old anchor link lands on standalone study');
