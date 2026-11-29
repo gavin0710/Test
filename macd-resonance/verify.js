@@ -280,7 +280,7 @@ equal(soldAgain.counts.completed,2,"Completed correction counts as a leg, not an
 ok(html.includes('id="density-minus"')&&html.includes('id="density-plus"'),"K-line density +/- buttons present");
 ok(html.includes('id="history-fold"')&&script.includes("collectHistoryEvents"),"Historical events remain available in the history log");
 ok(!html.includes('id="quickfilter"')&&!html.includes('id="history-slider"'),"The chart toolbar has no duplicate filter or global slider row");
-ok(html.includes("波浪周期成功了待验证"),"Wave analysis explicitly deferred in main statistics");
+ok(html.split('id="methods"')[1]?.split("</details>")[0].includes("波浪分组成功率待验证"),"Methodology discloses the unvalidated wave grouping");
 ok(html.includes("纠错买回"),"Correction event and linked trade report are visible");
 
 const unpairedSell=analyzeLifecycle(

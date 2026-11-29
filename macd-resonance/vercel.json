@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "api/access.js": {
-      "includeFiles": "{index.html,analysis*.html,analysis*.js,analysis.css,analysis-data.json,lib/analysis-resources.cjs}"
+      "includeFiles": "{index.html,analysis*.html,analysis*.js,analysis.css,workspace.css,analysis-data.json,lib/analysis-resources.cjs}"
     }
   },
   "routes": [

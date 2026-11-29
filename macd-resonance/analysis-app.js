@@ -18,7 +18,7 @@ if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",as
   window.addEventListener("hashchange",oldLink);
   if(oldLink())return;
   if(location.search){
-   for(const link of document.querySelectorAll(".analysis-link"))link.search=location.search;
+   for(const link of document.querySelectorAll(".analysis-link, .hub-more a"))link.search=location.search;
   }
   return;
  }
@@ -42,7 +42,7 @@ if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",as
     el("coverage").innerHTML=data.periods.map(p=>{const rows=data.coverage.filter(r=>r.period===p.id&&(selected==="all"||r.index===Number(selected))),from=rows.map(r=>r.from).sort()[0],to=rows.map(r=>r.to).sort().at(-1),lengths=rows.map(r=>r.bars),min=Math.min(...lengths),max=Math.max(...lengths);return '<tr><th>'+p.label+'</th><td>'+from.slice(0,10)+' 至 '+to.slice(0,10)+'</td><td>'+min.toLocaleString('zh-CN')+(min===max?'':'–'+max.toLocaleString('zh-CN'))+'</td></tr>';}).join("");
     const query=new URLSearchParams();for(const[key,id]of Object.entries(fields))if(el(id))query.set(key,el(id).value);
     history.replaceState(null,"",location.pathname+"?"+query.toString()+location.hash);
-    for(const link of document.querySelectorAll('#analysis-nav a, .extension-links a, .breadcrumbs a[href*="analysis.html"]'))link.search=query.toString();
+    for(const link of document.querySelectorAll('#analysis-nav a, .extension-links a, .site-nav a[href*="analysis.html"]'))link.search=query.toString();
    }
    for(const id of Object.values(fields))el(id)?.addEventListener("change",shared);shared();
   el("dashboard").hidden=false;el("status").hidden=true;

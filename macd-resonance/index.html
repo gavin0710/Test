@@ -183,18 +183,22 @@ body.reviewing .chartgrid .kplot{height:255px}body.reviewing .chartgrid .mplot{h
 .replay-post{margin-top:12px;border-radius:10px;padding:12px 15px;background:#fff;border:1px solid #e6edf2}
 .replay-post[hidden]{display:none!important}
 .replay-post .replay-overview{margin-bottom:10px}
-</style></head><body>
-<main class="shell">
+</style><link rel="stylesheet" href="./workspace.css"><meta name="theme-color" content="#123a38"></head><body data-dashboard>
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+<header class="site-mast"><div class="site-bar">
+    <a class="site-brand" href="./"><span class="brand-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>四指共振</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="./" id="view-market" aria-current="page">行情看板</a>
+      <a href="./replay" id="view-replay">逐笔复盘</a>
+      <a href="./analysis.html">成功率研究</a>
+    </nav>
+</div></header>
+<main class="shell" id="main-content" tabindex="-1">
  <header class="head">
-  <div class="brand"><div class="brandmark">↗</div><h1>四指共振 · K线看板</h1></div>
-  <div class="headright"><div class="syncmeta"><i class="dot" id="statusdot"></i><span id="status">读取行情中</span><span class="faint" id="updated"></span></div><button class="refresh" id="refresh">↻ 刷新</button></div>
+  <h1 id="view-title">行情看板</h1>
+  <div class="headright"><div class="syncmeta" role="status"><span class="coverage-status"><i class="dot" id="statusdot" aria-hidden="true"></i><span id="status">读取行情中</span></span><span class="faint" id="updated"></span></div><button class="refresh" id="refresh" type="button"><span aria-hidden="true">↻</span> 刷新</button></div>
  </header>
- <section class="replay-switch" aria-label="看盘功能">
-  <button class="replay-tab active" id="view-market" type="button">四指数看盘</button>
-  <button class="replay-tab" id="view-replay" type="button">逐笔交易复盘</button>
-  <a class="replay-tab analysis-link" href="./analysis.html">MACD 成功率</a>
- </section>
- <section id="replay-panel" class="replay-panel" hidden aria-label="逐笔交易复盘">
+ <section id="replay-panel" class="replay-panel" hidden aria-label="逐笔复盘">
   <div class="replay-controls">
    <label>复盘案例<select id="replay-kind" aria-label="复盘分类">
     <option value="all">全部交易轮次</option><option value="correction">有纠错买回</option>
@@ -207,21 +211,21 @@ body.reviewing .chartgrid .kplot{height:255px}body.reviewing .chartgrid .mplot{h
     <option value="all">六周期</option><option value="15">15分钟</option><option value="60">60分钟</option>
     <option value="90">90分钟</option><option value="120">120分钟</option><option value="D">日线</option><option value="W">周线</option></select></label>
   </div>
-  <div class="replay-selector"><button type="button" id="replay-prev" title="上一笔案例">‹</button>
+  <div class="replay-selector"><button type="button" id="replay-prev" aria-label="上一笔案例" title="上一笔案例">‹</button>
    <select id="replay-case" aria-label="选择完整交易案例"><option value="">选择案例</option></select>
-   <button type="button" id="replay-next" title="下一笔案例">›</button>
+   <button type="button" id="replay-next" aria-label="下一笔案例" title="下一笔案例">›</button>
    <span id="replay-number" class="faint">—</span></div>
   
   <div class="replay-chain">
-   <div class="replay-chain-title"><strong>交易事件链 · 点击任一节点，K线定位到当时</strong><span>交易事件实线 · 后续对照虚线</span></div>
+   <div class="replay-chain-title"><strong>交易时间线</strong><span>实线为交易，虚线为离场后对照</span></div>
    <div id="replay-nodes" class="replay-nodes"></div>
   </div>
   <div id="replay-confluence" class="replay-confluence" aria-label="同周期四指数历史信号共振"></div>
   
  </section>
- <div id="chartfail" class="error" hidden></div>
- <nav class="toolbar" aria-label="看盘工具栏">
-  <div class="periodbar" id="periodbar" aria-label="K线周期"></div>
+ <div id="chartfail" class="error" role="alert" hidden></div>
+ <div class="toolbar" role="group" aria-label="图表设置">
+  <div class="periodbar" id="periodbar" role="group" aria-label="K线周期"></div>
   <div class="controls">
    <div class="density"><span class="faint">每屏</span><div class="density-stepper" role="group" aria-label="K线缩放">
     <button id="density-minus" class="density-btn" type="button" aria-label="减少每屏K线根数" title="减少每屏K线根数"></button>
@@ -231,36 +235,36 @@ body.reviewing .chartgrid .kplot{height:255px}body.reviewing .chartgrid .mplot{h
    <button class="history-reset" id="history-reset" type="button" disabled>回最新</button>
   </div>
   <div class="resblock" id="resonance" hidden></div>
- </nav>
+ <nav class="chart-jumps" aria-label="定位指数图表"><a href="#card0">上证</a><a href="#card1">深成</a><a href="#card2">创业板</a><a href="#card3">科创50</a></nav>
+ </div>
  <section class="chartgrid" id="chartgrid" aria-label="四大指数K线图"></section>
  <section class="replay-post" id="replay-post" hidden><div id="replay-overview" class="replay-overview"></div><div id="replay-compare" class="replay-compare"></div></section>
  <section class="secondary" aria-label="辅助信息">
-  <details class="fold" id="winfold"><summary>六周期 · 关键点位与交易结果 <span class="faint">数量 / 成功率 / 平均盈利幅度 / 未配对</span></summary>
+  <details class="fold" id="winfold"><summary>六周期交易结果</summary>
     <div class="foldbody">
      <div class="stat-overall" id="win-overall"></div>
      <p class="stats-explain">纠错买回和纠错止损均为“信号次数 / 结构单元数”，不把一根K线的多个结构退出重复计算为多次市场信号。按独立底部结构风险单元统计：新结构买1新建单元，同结构买2/3只追加信号；结构失效仅退出本单元，旧结构保护期结束后止损不再重启。顶部卖点可以结束多个单元。成功率=盈利的已完成单元交易÷已完成单元交易；收益按信号收盘价估算，未含交易费用、滑点及成交可行性。不能将各单元收益率相加视为组合实盘收益。</p>
-     <div class="stats-scroll"><table class="stats-table" style="min-width:1600px"><thead><tr><th>周期</th><th>历史范围</th><th>关键点总数</th><th>钝化</th><th>消失</th><th>首次形成</th><th>二次</th><th>三次+</th><th title="纠错信号次数 / 涉及结构单元数">纠错买回（信号/单元）</th><th title="纠错止损触发次数 / 退出结构单元数">纠错止损（信号/单元）</th><th>买点</th><th>卖点</th><th>失败止损</th><th>完成交易</th><th>盈利笔数</th><th>成功率</th><th>平均盈利幅度</th><th>平均每笔收益</th><th>买后未配对</th><th>卖点未配对</th></tr></thead><tbody id="win-period-body"></tbody></table></div>
-     <div class="wave-pending"><icon>◈</icon> 波浪周期成功了待验证 <span>优先验证历史共振与买卖点有效性，暂不应用波浪分类结果</span></div>
-     <details class="fold" id="win-index-fold" style="margin-top:9px"><summary>四指数 × 六周期的交易明细 <span class="faint">24组，按需要展开</span></summary><div class="foldbody stats-scroll"><table class="stats-table" style="min-width:1050px"><thead><tr><th>指数</th><th>周期</th><th>历史根数</th><th>完成交易</th><th>盈利</th><th>亏损</th><th>成功率</th><th>平均盈利幅度</th><th>平均每笔收益</th><th>纠错买回</th><th>未配对买入</th><th>未配对卖点</th></tr></thead><tbody id="win-index-body"></tbody></table></div></details>
-     <details class="fold" style="margin-top:9px"><summary>逐笔买卖及纠错关联 <span class="faint">原始买入 / 纠错买回 / 退出收益，按需要展开</span></summary><div class="foldbody stats-scroll"><table class="stats-table" style="min-width:1080px"><thead><tr><th>指数</th><th>周期</th><th>结构ID</th><th>原始买入K线</th><th>本次开仓K线</th><th>本次退出K线</th><th>开仓收盘</th><th>退出收盘</th><th>交易类型</th><th>本次收益</th><th>退出方式</th><th>结果</th></tr></thead><tbody id="win-trades-body"></tbody></table></div></details>
+     <div class="stats-scroll" tabindex="0"><table class="stats-table" style="min-width:1600px"><thead><tr><th>周期</th><th>历史范围</th><th>关键点总数</th><th>钝化</th><th>消失</th><th>首次形成</th><th>二次</th><th>三次+</th><th title="纠错信号次数 / 涉及结构单元数">纠错买回（信号/单元）</th><th title="纠错止损触发次数 / 退出结构单元数">纠错止损（信号/单元）</th><th>买点</th><th>卖点</th><th>失败止损</th><th>完成交易</th><th>盈利笔数</th><th>成功率</th><th>平均盈利幅度</th><th>平均每笔收益</th><th>买后未配对</th><th>卖点未配对</th></tr></thead><tbody id="win-period-body"></tbody></table></div>
+     <details class="fold" id="win-index-fold" style="margin-top:9px"><summary>分指数交易明细</summary><div class="foldbody stats-scroll" tabindex="0"><table class="stats-table" style="min-width:1050px"><thead><tr><th>指数</th><th>周期</th><th>历史根数</th><th>完成交易</th><th>盈利</th><th>亏损</th><th>成功率</th><th>平均盈利幅度</th><th>平均每笔收益</th><th>纠错买回</th><th>未配对买入</th><th>未配对卖点</th></tr></thead><tbody id="win-index-body"></tbody></table></div></details>
+     <details class="fold" style="margin-top:9px"><summary>逐笔买卖与纠错记录</summary><div class="foldbody stats-scroll" tabindex="0"><table class="stats-table" style="min-width:1080px"><thead><tr><th>指数</th><th>周期</th><th>结构ID</th><th>原始买入K线</th><th>本次开仓K线</th><th>本次退出K线</th><th>开仓收盘</th><th>退出收盘</th><th>交易类型</th><th>本次收益</th><th>退出方式</th><th>结果</th></tr></thead><tbody id="win-trades-body"></tbody></table></div></details>
      <p class="stat-disclaimer">数据是历史信号的收盘价配对演示，并非真实可成交的回测；分钟线仍然存在历史覆盖不足的问题。纠错买回与最初买入共用交易轮次标识，但每次再次开仓的收益单独记录，避免将两次资金进出虚构成一笔成交。</p>
     </div>
   </details>
-  <details class="fold" id="statfold"><summary>24周期历史结构统计 <span class="faint">按指数及同周期独立统计 · 点击查看明细</span></summary>
+  <details class="fold" id="statfold"><summary>四指数历史结构统计</summary>
     <div class="foldbody"><p class="stats-explain" id="statsintro">按当前已加载K线的完整历史窗口统计，不外推更早历史。买点含首次及二次以上转向；卖点来自顶部结构，多个结构风险单元按同一指数同一周期分别归属。</p><div class="stat-overall" id="statsoverall"></div>
-    <div class="stats-scroll"><table class="stats-table"><thead><tr><th>指数</th><th>周期</th><th>有效历史</th><th>钝化</th><th>消失</th><th>首次形成</th><th>二次</th><th>三次</th><th>四次+</th><th title="纠错信号次数 / 涉及结构单元数">纠错买回（信号/单元）</th><th title="纠错止损触发次数 / 退出结构单元数">纠错止损（信号/单元）</th><th>失败止损</th><th>买点</th><th>卖点</th><th>顶部配对</th><th>未配对卖点</th><th>止损结束</th><th>买后未配对</th></tr></thead><tbody id="statsbody"></tbody></table></div>
+    <div class="stats-scroll" tabindex="0"><table class="stats-table"><thead><tr><th>指数</th><th>周期</th><th>有效历史</th><th>钝化</th><th>消失</th><th>首次形成</th><th>二次</th><th>三次</th><th>四次+</th><th title="纠错信号次数 / 涉及结构单元数">纠错买回（信号/单元）</th><th title="纠错止损触发次数 / 退出结构单元数">纠错止损（信号/单元）</th><th>失败止损</th><th>买点</th><th>卖点</th><th>顶部配对</th><th>未配对卖点</th><th>止损结束</th><th>买后未配对</th></tr></thead><tbody id="statsbody"></tbody></table></div>
     <div class="stat-disclaimer">纠错买回、止损均展示信号次数与所关联的结构单元数。统计范围有限；顶部配对与止损结束分别统计。未配对卖点是历史窗口内尚无对应底部持仓的顶部信号，不允许跨周期强行配对。同结构买2/3不新建独立单元；新结构买1会建立新的独立单元。若同时存在多个单元，顶部卖点会结束所有仍持有单元，卖点数与退出交易数不必相等。配对是信号层模拟，不代表实际下单、组合回测或可成交性。存在买入后未出现顶部卖点或其他正式退出条件的情况，会标为“未配对”，不自动补卖点。</div></div>
   </details>
-  <details class="fold" id="stopfold"><summary>独立结构止损与未配对风险单元 <span class="faint" id="stopsbadge">按周期追溯时间</span></summary>
+  <details class="fold" id="stopfold"><summary>结构止损与未配对持仓 <span class="faint" id="stopsbadge">按周期追溯时间</span></summary>
    <div class="foldbody"><div id="stoprecords"></div><div id="openrecords"></div></div>
   </details>
   <details class="fold" id="mfold"><summary>全部周期信号对照 <span class="faint">6周期 × 4指数</span></summary>
-   <div class="foldbody matrixwrap"><table><thead><tr><th>周期</th><th>上证指数</th><th>深证成指</th><th>创业板指</th><th>科创50</th><th>共振</th></tr></thead><tbody id="matrixbody"></tbody></table></div>
+   <div class="foldbody matrixwrap" tabindex="0"><table><thead><tr><th>周期</th><th>上证指数</th><th>深证成指</th><th>创业板指</th><th>科创50</th><th>共振</th></tr></thead><tbody id="matrixbody"></tbody></table></div>
   </details>
   <details class="fold" id="history-fold"><summary>历史触发记录 <span class="faint">当前选中周期</span></summary><div class="foldbody" id="history"></div></details>
-  <details class="fold"><summary>计算规则与行情口径 <span class="faint">仅收盘K线触发</span></summary>
+  <details class="fold" id="methods"><summary>计算规则与行情口径 <span class="faint">仅收盘K线触发</span></summary>
    <div class="foldbody" style="font-size:12px;line-height:1.9;color:#718393">
-    <p>EMA(12,26)、DEA(9)；MACD柱=2×(DIF−DEA)。严格结构钝化：必须为两个最近相邻的同色MACD柱区域，中间至少3根连续非同色柱；第二同色区最低/最高<strong>收盘价</strong>突破前区最低/最高收盘价，但本区域最低/最高<strong>DIF极值</strong>没有突破前区DIF极值，才形成底/顶钝化。影线与最高最低价不参与突破判断，DIF相等不算背离，不能跳过较近区域。</p><p>底钝化后DIF首次由下降转上升（在第二绿区内或紧随其后的第一根翻色柱）是买点；若DIF跌至前区参考低点则失效，若颜色已变化仍未上拐则结束观察。推演价基于下一根完整收盘价反算EMA和DIF，并非行情预测；图上的虚线只表示条件临界价。</p>
+    <p>EMA(12,26)、DEA(9)；MACD柱=2×(DIF−DEA)。严格结构钝化：必须为两个最近相邻的同色MACD柱区域，中间至少3根连续非同色柱；第二同色区最低/最高<strong>收盘价</strong>突破前区最低/最高收盘价，但本区域最低/最高<strong>DIF极值</strong>没有突破前区DIF极值，才形成底/顶钝化。影线与最高最低价不参与突破判断，DIF相等不算背离，不能跳过较近区域。</p><p>底钝化后DIF首次由下降转上升（在第二绿区内或紧随其后的第一根翻色柱）是买点；若DIF跌至前区参考低点则失效，若颜色已变化仍未上拐则结束观察。推演价基于下一根完整收盘价反算EMA和DIF，并非行情预测；图上的虚线只表示条件临界价。波浪分组成功率待验证。</p>
     <p>九转比较每根收盘价与前第4根收盘价，连续同向计数至9；图上标注九转9，看盘时卡片右上角展示当前计数。九转不改变MACD操作信号。共振只统计同一周期、最近2根已完成K线内的同向DIF信号。</p>
     <p>90分钟K线按每天90/90/60交易分钟计算。120分钟按上午与下午各120分钟合成。四图共用同周期时间轴。空白表示该指数缺少同期行情，每张图的日期对应实际显示的K线。</p>
    </div>
@@ -764,7 +768,7 @@ function canvasSize(el){const b=el.getBoundingClientRect(),w=Math.max(160,Math.f
  if(el.width!==Math.round(w*ratio)||el.height!==Math.round(h*ratio)){el.width=Math.round(w*ratio);el.height=Math.round(h*ratio)}
  const ctx=el.getContext("2d");ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);return {ctx,w,h};
 }
-function plotText(ctx,str,x,y,color="#9ba7b3",size=10,align="left",weight="400"){ctx.font=weight+" "+size+"px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif";ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(str,x,y)}
+function plotText(ctx,str,x,y,color="#5f7177",size=10,align="left",weight="400"){ctx.font=weight+" "+size+"px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif";ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(str,x,y)}
 function dims(w,h){return {l:15,r:64,t:16,b:27,ww:w-79,hh:h-43}}
 function historyTimeline(period=selectedP){
  if(!historyTimelines.has(period)){
@@ -868,7 +872,7 @@ function drawPrice(i,data){const el=byId("k"+i);if(!el||el.getBoundingClientRect
  const {bars,nine,from,v,slots,window:range}=data,{l,r,t,b,ww,hh}=dims(w,h);
  const step=ww/range.times.length,xc=slot=>l+(slot+.5)*step;
  let mn=Math.min(...bars.map(b=>b.l)),mx=Math.max(...bars.map(b=>b.h));const ext=Math.max((mx-mn)*.12,mx*.0015);mn-=ext;mx+=ext;const y=n=>t+(mx-n)/(mx-mn)*hh;
- for(let j=0;j<=4;j++){const yy=t+hh*j/4;ctx.strokeStyle="#eef1f5";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(l,yy);ctx.lineTo(w-r,yy);ctx.stroke();plotText(ctx,valstr(mx-(mx-mn)*j/4,Math.abs(mx-mn)<1?3:2),w-7,yy+3,"#9da9b5",10,"right")}
+ for(let j=0;j<=4;j++){const yy=t+hh*j/4;ctx.strokeStyle="#eef1f5";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(l,yy);ctx.lineTo(w-r,yy);ctx.stroke();plotText(ctx,valstr(mx-(mx-mn)*j/4,Math.abs(mx-mn)<1?3:2),w-7,yy+3,"#556b71",11,"right")}
  // Highlight the active same-color comparison region, and project next-bar closing thresholds.
  if(range.isLatest&&bars.at(-1).t===range.endT&&v.active?.mode==="watch"){
   const startX=xc(slots[Math.max(0,v.active.regionStart-from)])-step/2;
@@ -988,9 +992,9 @@ function drawMacd(i,data){
   });
   ctx.stroke();
  }
- plotText(ctx,valstr(mx,2),w-7,dim.t+4,"#74899c",9,"right");
- plotText(ctx,"0",w-7,y(0)+3,"#74899c",9,"right");
- plotText(ctx,valstr(mn,2),w-7,h-dim.b+5,"#74899c",9,"right");
+ plotText(ctx,valstr(mx,2),w-7,dim.t+4,"#596e74",10,"right");
+ plotText(ctx,"0",w-7,y(0)+3,"#596e74",10,"right");
+ plotText(ctx,valstr(mn,2),w-7,h-dim.b+5,"#596e74",10,"right");
  const slot=range.times.indexOf(range.node?.t||hoverTime||range.event?.t);
  if(slot>=0){
   ctx.strokeStyle="#9aa9b8";ctx.setLineDash([3,3]);ctx.beginPath();
@@ -1122,9 +1126,10 @@ function replayGoNode(index){
  clearHover();
  render();
 }
-function replaySetMode(active){
+function replaySetMode(active, navigate=false){
  if(active===replayMode)return;
  replayMode=active;
+ if(navigate)window.history.pushState(null,"",active?"./replay":"./");
  clearHover();
  if(!replayMode)selectedP=marketPeriod;
  render();
@@ -1174,8 +1179,11 @@ function renderReplay(){
  for(const [id,active] of [["view-market",!replayMode],["view-replay",replayMode]]){
   const button=byId(id);
   button.classList.toggle("active",active);
-  button.setAttribute("aria-pressed",String(active));
+  if(active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current");
  }
+ const title=replayMode?"逐笔复盘":"行情看板";
+ byId("view-title").textContent=title;
+ document.title=title+" | 四指共振";
  byId("replay-panel").hidden=!replayMode;
  byId("replay-post").hidden=!replayMode;
  if(!replayMode)return;
@@ -1251,22 +1259,22 @@ function renderReplay(){
     '；两者差 '+(actual-later).toFixed(2)+' 个百分点');
   }else comparisons.push('纠错 '+leg.entryT.slice(0,10)+' → 止损 '+leg.exitT.slice(0,10)+'：'+replayPct(actual));
  }
- byId("replay-compare").innerHTML=(comparisons.length?comparisons.map(x=>'<div><b>纠错止损复盘：</b>'+esc(x)+'</div>').join(""):"<span>点击交易链节点可同步定位四张历史K线；未发生纠错止损时不会虚构退出。</span>")+
+ byId("replay-compare").innerHTML=(comparisons.length?comparisons.map(x=>'<div><b>纠错止损复盘：</b>'+esc(x)+'</div>').join(""):"")+
   '<div class="faint">纠错止损计入正式交易配对；止损后的顶部信号仅用于分析离场后的走势，不算实际退出。收益以信号收盘价计算，未计费用与滑点。</div>';
 }
 
 function cardHTML(i){
  const index=IDX[i],id=String(i);
- return '<article class="chart-card" id="card'+id+'">'+
-  '<header class="charthead"><div class="name">'+index.name+'<span class="code">'+IDXCODE[i]+'</span></div>'+
+ return '<article class="chart-card" tabindex="-1" id="card'+id+'">'+
+  '<header class="charthead"><h2 class="name">'+index.name+'<span class="code">'+IDXCODE[i]+'</span></h2>'+
   '<div class="badges"><span class="signpill" id="signal'+id+'" hidden></span><span class="signpill nine" id="nine'+id+'" hidden></span>'+
   '<button class="expand" type="button" data-i="'+id+'" aria-label="放大'+index.name+'K线" aria-pressed="false" title="放大K线">⤢</button></div>'+
   '<div class="price-row"><span class="closeprice" id="close'+id+'">—</span><span class="chg" id="change'+id+'"></span>'+
   '<time class="chart-time" id="time'+id+'"></time></div><div class="ohlc" id="ohlc'+id+'"></div></header>'+
-  '<div class="chartarea"><canvas class="kplot" id="k'+id+'" data-i="'+id+'" tabindex="-1" aria-label="'+index.name+'K线"></canvas>'+
+  '<div class="chartarea"><canvas role="img" class="kplot" id="k'+id+'" data-i="'+id+'" tabindex="-1" aria-describedby="ohlc'+id+'" aria-label="'+index.name+'K线"></canvas>'+
   '<div class="chart-history"><input class="history-slider" type="range" min="0" max="0" value="0" step="1" disabled aria-label="'+index.name+'历史时间轴"></div>'+
   '<div class="macd-head"><span class="macd-label">MACD (12, 26, 9)</span><span class="difline" id="difline'+id+'"></span></div>'+
-  '<canvas class="mplot" id="m'+id+'" data-i="'+id+'" aria-label="'+index.name+'MACD"></canvas></div>'+
+  '<canvas role="img" class="mplot" id="m'+id+'" data-i="'+id+'" aria-describedby="difline'+id+'" aria-label="'+index.name+'MACD"></canvas></div>'+
   '<div id="projection'+id+'"></div></article>';
 }
 function displayBarIndex(data){
@@ -1437,10 +1445,10 @@ function renderStats(){
  stops.sort((a,b)=>b.t.localeCompare(a.t));open.sort((a,b)=>b.entryT.localeCompare(a.entryT));
  byId("stopsbadge").textContent=stops.length+"次风险单元止损 / "+open.length+"个待退出单元";
  byId("stoprecords").innerHTML='<h3 class="stat-section-head">结构失败止损 · 按发生时间倒序</h3>'+
- (stops.length?'<div class="stats-scroll"><table class="event-table"><thead><tr><th>指数</th><th>周期</th><th>结构ID</th><th>买入K线</th><th>止损K线</th><th>买入收盘</th><th>止损收盘</th><th>DIF参考值</th><th>止损类型</th><th>持有根数</th></tr></thead><tbody>'+
+ (stops.length?'<div class="stats-scroll" tabindex="0"><table class="event-table"><thead><tr><th>指数</th><th>周期</th><th>结构ID</th><th>买入K线</th><th>止损K线</th><th>买入收盘</th><th>止损收盘</th><th>DIF参考值</th><th>止损类型</th><th>持有根数</th></tr></thead><tbody>'+
   stops.map(l=>'<tr><td>'+IDX[l.index].name+'</td><td>'+l.label+'</td><td>'+esc(l.structureId||"—")+'</td><td>'+l.entryT.replace("T"," ")+'</td><td>'+l.t.replace("T"," ")+'</td><td>'+valstr(l.entryClose)+'</td><td class="fail">'+valstr(l.close)+'</td><td>'+valstr(l.refDIF,4)+'</td><td>'+(l.type==="correctionStop"?"纠错止损":"结构止损")+'</td><td>'+(l.holdBars??0)+'</td></tr>').join("")+'</tbody></table></div>':'<p class="event-t">当前已加载历史范围内没有这类止损记录。</p>');
  byId("openrecords").innerHTML='<h3 class="stat-section-head">买入后未配对 · 逐指数/周期</h3>'+
- (open.length?'<div class="stats-scroll"><table class="event-table"><thead><tr><th>指数</th><th>周期</th><th>结构ID</th><th>结构保护</th><th>买入K线</th><th>买入收盘</th><th>最近K线</th><th>最新收盘</th><th>追加买点</th><th>入场类型</th><th>关联首次买入</th><th>状态</th></tr></thead><tbody>'+
+ (open.length?'<div class="stats-scroll" tabindex="0"><table class="event-table"><thead><tr><th>指数</th><th>周期</th><th>结构ID</th><th>结构保护</th><th>买入K线</th><th>买入收盘</th><th>最近K线</th><th>最新收盘</th><th>追加买点</th><th>入场类型</th><th>关联首次买入</th><th>状态</th></tr></thead><tbody>'+
   open.map(o=>'<tr><td>'+IDX[o.index].name+'</td><td>'+o.label+'</td><td>'+esc(o.structureId||"—")+'</td><td>'+(o.entryType==="correctionBuy"?"纠错独立DIF止损":getSignal(o.index,PERIODS.find(p=>p[1]===o.label)?.[0])?.structureLedger?.find(x=>x.structureId===o.structureId)?.endI===null?"参考DIF保护中":"结构保护已结束")+'</td><td>'+o.entryT.replace("T"," ")+'</td><td>'+valstr(o.entryClose)+'</td><td>'+o.lastT.replace("T"," ")+'</td><td>'+valstr(o.lastClose)+'</td><td>'+Math.max(0,o.buySignals.length-1)+'</td><td>'+(o.entryType==="correctionBuy"?"纠错买回":"常规买入")+'</td><td>'+(o.originalEntryT||o.entryT).replace("T"," ")+'</td><td class="important">未配对</td></tr>').join("")+'</tbody></table></div>':'<p class="event-t">当前历史窗口内没有尚未配对的买入头寸。</p>');
 }
 const HISTORY_NAMES={buy:"买1",secondBuy:"买2",thirdBuy:"买3",laterBuy:"多次买点",
@@ -1521,8 +1529,14 @@ function bindDashboard(){
  input.onchange=()=>{changeDensity(input.value);input.value=String(currentDensity())};
  input.onkeydown=ev=>{if(ev.key==="Enter"){ev.preventDefault();input.blur()}};
  byId("history-reset").onclick=()=>setHistoryEnd(historyTimeline().length-1);
- byId("view-market").onclick=()=>replaySetMode(false);
- byId("view-replay").onclick=()=>replaySetMode(true);
+ replayMode=location.pathname==="/replay";
+ for(const [id,active] of [["view-market",false],["view-replay",true]]){
+  byId(id).onclick=event=>{
+   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;
+   event.preventDefault();replaySetMode(active,true);
+  };
+ }
+ window.addEventListener("popstate",()=>replaySetMode(location.pathname==="/replay"));
  byId("replay-nodes").onclick=ev=>{
   const node=ev.target.closest("[data-node]");
   if(node)replayGoNode(Number(node.dataset.node));
@@ -1571,13 +1585,13 @@ function paintDataSource(directHits){
  byId("statusdot").className="dot "+(valid?"ok":"bad");
  byId("status").textContent=valid===24?"24/24周期有数据":valid?valid+"/24周期有数据":"行情暂不可用";
  byId("updated").textContent=recent15
-  ?"最新已完成15分K线 "+timestampLabel(recent15)+"（北京时间）"+(lagging.length?" · "+lagging.join("、")+"未同步":"")
+  ?"15分钟收盘 "+timestampLabel(recent15)+"（北京）"+(lagging.length?" · "+lagging.join("、")+"未同步":"")
   :"暂无已完成15分K线";
  const detail=directHits===16?"行情直连":directHits?"直连+归档补充":usedSnapshot?"归档快照":"行情源无响应";
  byId("sourceline").textContent="数据：东方财富公开指数K线 / 腾讯归档备用源 · "+detail+
  (Object.keys(historyCache).length?" · 历史库"+Object.keys(historyCache).join("/"):" · 历史扩展尚未载入");
  byId("chartfail").hidden=valid>0;
- byId("chartfail").textContent="行情接口和归档均暂不可用；不会使用模拟数据填充。";
+ byId("chartfail").textContent="暂时无法读取行情，请稍后点击刷新。";
 }
 
 let historyCache={},historyFetchTime=0,historyRequest=null,historyErrors=[];
