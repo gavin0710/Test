@@ -148,6 +148,8 @@ main:focus { outline: 0; }
 .replay-node.active { outline-offset: -2px; border-color: var(--teal); background: #e7f2eb; }
 .chart-card.review-focused { border-color: var(--teal); }
 .replay-metric { background: var(--wash); }
+.replay-metric b.positive { color: #af3745; }
+.replay-metric b.negative { color: #087553; }
 .study-heading { gap: 8px 18px; align-items: flex-end; }
 .study-title { display: grid; gap: 4px; }
 .asof { color: var(--quiet); font-size: 12px; }

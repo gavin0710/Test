@@ -1109,6 +1109,13 @@ function replayFiltered(){
    replayKind==="open"&&c.hasOpen||
    replayKind==="unpairedSell"&&c.unpairedSell));
 }
+function replayCaseLabel(c){
+ const outcome=c.unpairedSell?"卖点未配对":c.hasCorrectionStop?"含纠错止损":c.hasCorrection?"含纠错买回":c.hasStop?"结构止损":c.hasOpen?"待退出":"顶部退出";
+ // Distinct campaigns can exit on the same bar. Their first buy identifies the position.
+ const first=c.legs[0],time=c.unpairedSell?c.lastT:(first.originalEntryT||c.v.bars[c.root].t);
+ const signal=(c.unpairedSell?"":"首买 ")+timestampLabel(time);
+ return [IDX[c.index].short,c.label,signal,outcome].join(" · ");
+}
 function replayCurrent(){
  if(!replayMode)return null;
  const list=replayFiltered();
@@ -1205,7 +1212,7 @@ function renderReplay(){
   byId("replay-case").innerHTML='<option>筛选条件下没有可复盘案例</option>';
   byId("replay-prev").disabled=true;byId("replay-next").disabled=true;
   byId("replay-number").textContent="0笔";
-  byId("replay-overview").textContent="暂无历史案例";
+  byId("replay-overview").textContent="";
   byId("replay-nodes").innerHTML="";
   byId("replay-compare").innerHTML="";
   byId("replay-confluence").innerHTML="";
@@ -1217,8 +1224,8 @@ function renderReplay(){
  replayNodeIndex=Math.min(replayNodeIndex,c.nodes.length-1);
  const idx=all.findIndex(x=>x.id===c.id);
  byId("replay-number").textContent=(idx+1)+" / "+all.length+"笔";
- byId("replay-case").innerHTML=all.map((x,i)=>'<option value="'+esc(x.id)+'" '+(x.id===c.id?"selected":"")+'>'+
-  esc(IDX[x.index].short+" · "+x.label+" · "+x.lastT.slice(0,10)+" · "+(x.unpairedSell?"卖点未配对":x.hasCorrectionStop?"纠错止损":x.hasCorrection?"有纠错":x.hasStop?"结构止损":x.hasOpen?"未配对":"顶部退出"))+'</option>').join("");
+ byId("replay-case").innerHTML=all.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===c.id?"selected":"")+'>'+
+  esc(replayCaseLabel(x))+'</option>').join("");
  byId("replay-case").onchange=e=>replaySetCase(e.target.value);
  byId("replay-prev").disabled=idx<=0;byId("replay-next").disabled=idx>=all.length-1;
  byId("replay-prev").onclick=()=>replaySetCase(all[Math.max(0,idx-1)].id);
@@ -1233,7 +1240,7 @@ function renderReplay(){
   ["纠错止损",c.legs.filter(t=>t.exitType==="correctionStop").length+"次"],
   ["各段收益率简单相加",c.returns.length?replayPct(sum):"未配对"]
  ];
- byId("replay-overview").innerHTML=metrics.map(([k,v])=>'<div class="replay-metric"><span>'+esc(k)+'</span><b class="'+(typeof v==="string"&&v[0]==="+"?"positive":typeof v==="string"&&v[0]==="−"?"negative":"")+'">'+esc(v)+'</b></div>').join("");
+ byId("replay-overview").innerHTML=metrics.map(([k,v])=>'<div class="replay-metric"><span>'+esc(k)+'</span><b class="'+(typeof v==="string"&&v[0]==="+"?"positive":typeof v==="string"&&v[0]==="-"?"negative":"")+'">'+esc(v)+'</b></div>').join("");
  const chain=byId("replay-nodes");
  const left=chain.scrollLeft;
  chain.innerHTML=c.nodes.map((n,i)=>{

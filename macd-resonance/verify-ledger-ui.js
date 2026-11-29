@@ -309,6 +309,13 @@ const verifySuccessAnalysis=require("./verify-analysis-pages-ui.js");
    assert.equal(await nav.locator("[aria-current]").innerText(),"行情看板");
    await page.goForward();
    assert.equal(await nav.locator("[aria-current]").innerText(),"逐笔复盘");
+   const replayLabels=await page.locator("#replay-case option").allTextContents();
+   assert.equal(new Set(replayLabels).size,replayLabels.length,"Cases sharing an exit remain distinguishable by first entry");
+   assert(replayLabels.every(label=>label.includes("首买 ")));
+   assert(await page.evaluate(()=>{
+    const cases=replayBuildCases(),labels=cases.map(replayCaseLabel);
+    return labels.length===new Set(labels).size&&cases.filter(c=>c.unpairedSell).every(c=>replayCaseLabel(c).includes("卖点未配对"));
+   }),"The complete archive has identifiable open, closed, and unpaired cases");
    assert.equal(await page.locator(".confluence-item").count(),4);
    assert.equal(await page.locator(".chart-card .estimate").count(),0,"Historical replay has no next-candle prediction footers");
    assert.equal(await page.locator(".history-slider:visible,#history-reset:visible").count(),0,"Manual scrolling controls are hidden during replay");
