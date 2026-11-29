@@ -24,9 +24,22 @@ module.exports=async function verifyPrimary(page,viewport,data){
  const expensiveId=await page.locator('#early-chart').getAttribute('data-sample');assert(rows.find(r=>r.id===expensiveId).priceEdge<0);
  await page.locator('#research-horizon').selectOption('20');assert.equal(await delta(),move(expected({horizon:20}).mean));
  await page.locator('#research-cohort').selectOption('all');assert.equal(await delta(),move(expected({horizon:20,cohort:'all'}).mean));
+ const combinedRow=page.locator('#early-strategies [data-strategy=combined]');
+ const combined=extra=>model.summarize(model.evaluate(data,{period:'D',horizon:20,cohort:'all',...extra}),'combined');
+ assert.equal(await combinedRow.locator('td').first().textContent(),move(combined().mean));
+ assert.equal(await page.locator('#early-strategies tr').count(),4);
+ assert.equal(await page.locator('#early-period-focus').textContent(),'低9先入，否则等买1');
+ assert((await page.locator('#early-reading').textContent()).includes('按买1入场'));
+ const expectedGroups=model.entryBreakdown(model.evaluate(data,{period:'D',horizon:20,cohort:'all'}));
+ for(const g of expectedGroups.filter(g=>g.count)){
+  const cells=page.locator('#early-attribution [data-entry-group="'+g.key+'"] td');
+  assert.equal(await cells.first().textContent(),String(g.count));
+  assert.equal(await cells.last().textContent(),(g.contribution>0?'+':'')+g.contribution.toFixed(2));
+ }
  assert((await page.locator('#early-context').textContent()).includes('空仓0%'));
  await press(page.locator('.condition-fold>summary'));await page.locator('#research-higher').selectOption('up');
  assert.equal(await delta(),move(expected({horizon:20,cohort:'all',higher:'up'}).mean));
+ assert.equal(await combinedRow.locator('td').first().textContent(),move(combined({higher:'up'}).mean));
  await page.locator('#research-resonance').selectOption('two');assert.equal(await delta(),move(expected({horizon:20,cohort:'all',higher:'up',resonance:'two'}).mean));
  await page.locator('#scope').selectOption('four');await page.locator('#index').selectOption('0');await page.locator('#research-period').selectOption('120');
  assert.equal(await delta(),move(model.summarize(model.evaluate(data,{index:0,period:'120',scope:'four',horizon:20,cohort:'all',higher:'up',resonance:'two'})).mean));

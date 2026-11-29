@@ -2,7 +2,10 @@
 "use strict";
 const EarlyResearch=(()=>{
  const metrics=typeof module==='object'&&module.exports?require('./analysis-metrics.js'):SuccessAnalysis;
- const plans={standard:'等结构入场',nine:'钝化＋低9提前入场',watch:'钝化即入场'};
+ const plans={
+  standard:'等结构入场', nine:'钝化＋低9提前入场', watch:'钝化即入场',
+  combined:'低9先入，否则等买1'
+ };
  const definition={
   sample:'与主图至少60根行情要求一致，只从第60根起出现的首次底钝化建档，含后来形成结构、钝化失效及仍在等待的样本。低9方案只取有效钝化内、买1之前首次达到的低9；与买1同根或钝化前的低9不算提前。',
   entry:'各方案信号收盘确认后，按下一根已完成K线开盘价计算。时间标记沿用该根K线的归档标签；分钟标签为收盘时刻，周线为周K线日期标记；均取该根开盘价，不表示在标签所示时刻成交。',
@@ -81,7 +84,11 @@ const EarlyResearch=(()=>{
     return {kind,signal:point(signal),entry:point(i,1),exit:[bars[end][0],close,end],reason:stop?(stop.type==='invalid'?'钝化失效':stop.type==='expired'?'钝化观察结束':stop.type==='stop'?'结构止损':'顶部卖点'):complete?'共同终点收盘计价':'尚未到共同终点',
      result:complete?100*(close/entry-1):null,mae:100*(Math.min(...path)/entry-1),preMae:kind==='standard'||(formed!==null&&formed<i)?0:100*(Math.min(...prePath)/entry-1),closed:!!stop};
    };
-   const p=Object.fromEntries(Object.keys(plans).map(k=>[k,strategy(k)]));
+   const p={standard:strategy('standard'),nine:strategy('nine'),watch:strategy('watch')};
+   // strategy() exposes a signal only after its close is observable in this window.
+   // A qualifying nine precedes buy1. Later confirmation manages the existing entry.
+   const firstSignal=p.nine.signal?p.nine:p.standard;
+   p.combined={...firstSignal,kind:'combined',signalKind:firstSignal.signal?firstSignal.kind:null};
    const early=p.nine.entry,standard=p.standard.entry;
    const comparable=!!early&&!!standard;
    return [{...row,cohort,anchor,limit,available,complete,formedInWindow:formed,resolutionInWindow:resolution,context:ctx,endpoint:complete?point(limit):null,plans:p,
@@ -89,6 +96,29 @@ const EarlyResearch=(()=>{
     confirmationMove:formed!==null&&formed>0?100*(bars[formed][4]/bars[formed-1][4]-1):null,
     delta:complete?p.nine.result-p.standard.result:null}];
   });
+ }
+ function difference(row,kind){
+  return row.complete?row.plans[kind].result-row.plans.standard.result:null;
+ }
+ function entryBreakdown(rows){
+  const buckets={
+   both:{label:'低9先入，随后买1也入场',count:0,sum:0},
+   earlyOnly:{label:'仅低9入场，买1窗内未执行',count:0,sum:0},
+   standardOnly:{label:'两方案均按买1入场',count:0,sum:0},
+   cash:{label:'两方案均空仓',count:0,sum:0}
+  };
+  let total=0;
+  for(const row of rows){
+   if(!row.complete)continue;
+   const {nine,standard}=row.plans;
+   const key=nine.entry?(standard.entry?'both':'earlyOnly'):(standard.entry?'standardOnly':'cash');
+   buckets[key].count++;
+   buckets[key].sum+=difference(row,'combined');
+   total++;
+  }
+  return Object.entries(buckets).map(([key,{label,count,sum}])=>({
+   key,label,count,mean:count?sum/count:null,contribution:total?sum/total:null
+  }));
  }
  function summarize(rows,kind='nine'){
   const mature=rows.filter(r=>r.complete),entered=mature.filter(r=>r.plans[kind].entry),returns=mature.map(r=>r.plans[kind].result),trades=entered.map(r=>r.plans[kind].result);
@@ -98,9 +128,9 @@ const EarlyResearch=(()=>{
    meanWin:avg(wins),meanLoss:avg(losses),worst:returns.length?Math.min(...returns):null,mae:median(entered.map(r=>r.plans[kind].mae)),preMae:median(entered.map(r=>r.plans[kind].preMae)),
    formed:mature.filter(r=>r.formedInWindow!==null).length,failed:mature.filter(r=>r.resolutionInWindow&&r.resolutionInWindow.type!=='buy').length,
    unresolved:mature.filter(r=>!r.resolutionInWindow).length,lead:median(mature.map(r=>r.lead)),priceEdge:median(mature.map(r=>r.priceEdge)),paired:mature.filter(r=>r.priceEdge!==null).length,
-   delta:avg(mature.map(r=>r.delta)),positiveDelta:mature.filter(r=>r.delta>0).length,
+   delta:avg(mature.map(r=>difference(r,kind))),positiveDelta:mature.filter(r=>difference(r,kind)>0).length,
    closed:entered.filter(r=>r.plans[kind].closed).length,marked:entered.filter(r=>!r.plans[kind].closed).length};
  }
- return {plans,definition,buildRows,observations,evaluate,summarize,median,avg};
+ return {plans,definition,buildRows,observations,evaluate,summarize,difference,entryBreakdown,median,avg};
 })();
 if(typeof module==='object'&&module.exports)module.exports=EarlyResearch;

@@ -44,9 +44,29 @@ for(const scope of ['all','four','same'])for(const index of ['all',0,1,2,3])for(
   }
   if(row.complete){assert.equal(row.endpoint[2],row.anchor+horizon);assert.equal(row.delta,row.plans.nine.result-row.plans.standard.result);}
   if(row.priceEdge!==null){assert.equal(row.priceEdge,100*(row.plans.standard.entry[1]/row.plans.nine.entry[1]-1));assert(row.lead>0);}
+  const {combined,standard,nine}=row.plans;
+  const signals=[
+   {i:row.formed,kind:'standard'}, {i:row.nine,kind:'nine'}
+  ].filter(s=>s.i!==null&&s.i<=row.available).sort((a,b)=>a.i-b.i);
+  const first=signals[0];
+  assert.equal(combined.signalKind,first?.kind??null);
+  assert.deepEqual(combined.entry,first&&first.i<row.available?[bars[first.i+1][0],bars[first.i+1][1],first.i+1]:null);
+  const original=first?.kind==='nine'?nine:standard;
+  for(const field of ['exit','closed','reason','result'])assert.deepEqual(combined[field],original[field]);
+  if(cohort==='nine')assert.equal(combined.result,nine.result);
   observations++;
  }
  for(const kind of Object.keys(model.plans)){const s=model.summarize(rows,kind),done=rows.filter(r=>r.complete);assert.equal(s.evaluated,s.entered+s.cash);assert.equal(s.total,s.evaluated+s.pending);assert.equal(s.mean,done.length?done.reduce((a,r)=>a+r.plans[kind].result,0)/done.length:null);}
+ const combined=model.summarize(rows,'combined'),base=model.summarize(rows,'standard'),buckets=model.entryBreakdown(rows);
+ assert.equal(buckets.reduce((sum,b)=>sum+b.count,0),combined.evaluated);
+ for(const b of buckets){
+  if(!b.count)assert.equal(b.mean,null);
+  if(b.key==='cash'||b.key==='standardOnly')assert.equal(b.contribution,combined.evaluated?0:null);
+ }
+ if(combined.evaluated){
+  assert(Math.abs(combined.delta-(combined.mean-base.mean))<1e-10);
+  assert(Math.abs(buckets.reduce((sum,b)=>sum+b.contribution,0)-combined.delta)<1e-10);
+ }else assert(buckets.every(b=>b.contribution===null));
 }
 // Exact accounting examples: compare next opens; failed early trade remains while the standard plan stays in cash.
 const bars=Array.from({length:95},(_,i)=>[new Date(Date.UTC(2020,0,i+1)).toISOString().slice(0,10),100,110,95,100]);
@@ -58,5 +78,15 @@ row.formed=null;row.resolution={i:74,type:'invalid'};bars[75]=[bars[75][0],80,90
 value=model.evaluate(fixture,{horizon:5})[0];assert.equal(value.plans.nine.exit[1],80);assert.equal(value.plans.standard.result,0);assert.equal(value.delta,100*(80/90-1));assert(value.plans.nine.mae> -20,'The stop bar later low is not owned after an open exit');
 fixture.coverage[0].to=bars[72][0];value=model.evaluate(fixture,{horizon:5,scope:'four'})[0];assert.equal(value.formedInWindow,null);assert.equal(value.plans.nine.entry,null);assert.equal(value.plans.nine.result,null);assert.equal(value.resolutionInWindow,null);
 fixture.coverage[0].to=bars.at(-1)[0];row.nine=null;assert.equal(model.evaluate(fixture).length,0);value=model.evaluate(fixture,{cohort:'all',horizon:5})[0];assert.equal(value.plans.nine.result,0);assert.equal(model.summarize([value]).cash,1);
+// No early signal still trades buy1, including a buy1 on the first watch bar.
+row.formed=70;row.resolution={i:70,type:'buy'};row.exit=null;
+value=model.evaluate(fixture,{cohort:'all',horizon:5})[0];
+assert.equal(value.plans.combined.signalKind,'standard');assert.equal(value.plans.combined.entry[2],71);
+assert.equal(value.plans.nine.entry,null);assert.equal(model.difference(value,'combined'),0);
+// A nine on the last close is known, but its entry cannot be executed within the window.
+row.nine=75;row.formed=76;row.resolution={i:76,type:'buy'};
+value=model.evaluate(fixture,{cohort:'all',horizon:5})[0];
+assert.equal(value.plans.combined.signalKind,'nine');assert.equal(value.plans.combined.entry,null);assert.equal(value.plans.combined.result,0);
+assert(model.entryBreakdown([]).every(b=>b.mean===null&&b.contribution===null));
 assert.throws(()=>model.evaluate(fixture,{horizon:2}));
 console.log('EARLY_RESEARCH_PASS',JSON.stringify({watches,nines,prefixes,observations,nextOpen:true,failedSetupsIncluded:true,cashIncluded:true,noFuture:true}));
