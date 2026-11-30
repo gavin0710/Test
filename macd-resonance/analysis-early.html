@@ -34,8 +34,7 @@
       <div class="primary-filters">
         <label class="field">指数<select id="index"><option value="all">四指数合计</option></select></label>
         <label class="field">周期<select id="research-period"></select></label>
-        <label class="field">样本<select id="research-cohort"><option value="nine">钝化内首次低9</option><option value="all">全部底钝化</option></select></label>
-        <label class="field">观察终点<select id="research-horizon"><option value="5">后第5根</option><option value="10" selected>后第10根</option><option value="20">后第20根</option></select></label>
+        <label class="field">样本<select id="research-cohort"><option value="all">全部底钝化</option><option value="nine">钝化内首次低9</option></select></label>
       </div>
       <details class="condition-fold">
         <summary>更多筛选<span id="research-extra-count"></span></summary>
@@ -50,30 +49,26 @@
     </div>
 
     <section class="card inset result-panel" aria-labelledby="early-result-heading">
-      <div class="section-head"><h2 id="early-result-heading">收益对照</h2><span class="caption" id="early-summary"></span></div>
-      <div class="return-comparison">
-        <div class="delta-result"><span id="early-delta-label">提前方案减去等买1</span><div><strong id="early-delta">—</strong> <small>个百分点</small></div></div>
-        <dl class="return-pair">
-          <div><dt id="early-focus-name">低9提前入场</dt><dd id="early-focus-return">—</dd></div>
-          <div><dt>等买1</dt><dd id="early-base-return">—</dd></div>
-        </dl>
-      </div>
-      <p class="caption result-context" id="early-context"></p>
-      <div class="entry-metrics" id="early-metrics"></div>
-      <p class="caption" id="early-reading"></p>
-      <details class="rule-explanation">
-        <summary>收益差来自哪些机会</summary>
-        <div class="table-scroll" tabindex="0"><table class="study-table">
-          <thead><tr><th>窗内入场情况</th><th>机会数</th><th>组内平均差（百分点）</th><th>对总体贡献（百分点）</th></tr></thead><tbody id="early-attribution"></tbody>
-        </table></div>
-        <p class="caption">总体贡献等于组内平均差乘以该组在到期样本中的占比。</p>
-      </details>
-      <details class="rule-explanation">
-        <summary>各方案收益明细</summary>
-        <div class="table-scroll" tabindex="0"><table class="study-table research-compare">
-          <thead><tr><th>方案</th><th>平均收益</th><th>中位收益</th><th>盈利率／已入场</th><th>空仓／待评估</th><th>平均盈利／亏损</th><th>最差收益</th></tr></thead><tbody id="early-strategies"></tbody>
-        </table></div>
-        <p class="caption" id="early-exposure"></p>
+      <div class="section-head"><h2 id="early-result-heading">同一买1，两种入场</h2><span class="caption" id="early-summary"></span></div>
+      <p class="caption">只看低9先到、随后形成买1的已平仓交易。两种入场共用同一个退出价。</p>
+      <table class="paired-results" aria-label="同一买1的配对交易结果">
+        <thead><tr><th scope="col">入场规则</th><th scope="col">交易胜率</th><th scope="col">平均每笔收益</th></tr></thead>
+        <tbody id="early-paired"></tbody>
+      </table>
+      <p class="caption" id="early-flips"></p>
+    </section>
+
+    <section class="card inset" aria-labelledby="early-overall-heading">
+      <div class="section-head"><h2 id="early-overall-heading">加入低9后的整体表现</h2><span class="caption" id="early-resolved"></span></div>
+      <p class="caption" id="early-context"></p>
+      <div class="table-scroll" tabindex="0"><table class="study-table lifecycle-strategies">
+        <thead><tr><th>入场规则</th><th>盈利／已平仓</th><th>交易胜率</th><th>平均每笔收益</th><th>每次钝化平均收益</th></tr></thead>
+        <tbody id="early-strategies"></tbody>
+      </table></div>
+      <p id="early-extra" class="extra-outcome"></p>
+      <details class="rule-explanation"><summary>分母与成交口径</summary>
+        <p class="caption">盈利指退出价高于入场价。胜率和平均每笔收益只计已平仓交易；每次钝化平均收益还计入已结束的空仓机会，按零收益处理。未决机会单列。</p>
+        <p class="caption">此页两种入场和退出都取信号确认后的下一根开盘价。MACD操作基准页沿用信号收盘价。各机会等权，收益为指数价格变化，未扣交易费用和滑点。</p>
       </details>
     </section>
 
@@ -85,15 +80,15 @@
       <details class="rule-explanation">
         <summary>信号与成交价</summary>
         <div class="table-scroll" tabindex="0"><table class="study-table research-case-table">
-          <thead><tr><th>方案</th><th>信号收盘</th><th>入场开盘</th><th>退出／终点计价</th><th>价格收益</th></tr></thead><tbody id="early-case-plans"></tbody>
+          <thead><tr><th>方案</th><th>信号收盘</th><th>入场开盘</th><th>退出开盘</th><th>价格收益</th></tr></thead><tbody id="early-case-plans"></tbody>
         </table></div>
       </details>
     </section>
 
     <details class="card" id="early-period-panel">
-      <summary>六周期收益对照</summary>
+      <summary>六周期配对对照</summary>
       <div class="details-body table-scroll" tabindex="0"><table class="study-table research-periods">
-        <thead><tr><th>周期</th><th>到期／待评估</th><th>等买1</th><th id="early-period-focus">低9提前</th><th>钝化即入</th><th>差值（百分点）</th><th>窗内形成／失效或结束</th></tr></thead><tbody id="early-periods"></tbody>
+        <thead><tr><th>周期</th><th>已配对</th><th>等买1胜率</th><th>低9提前胜率</th><th>胜率差（百分点）</th><th>每笔收益差（百分点）</th></tr></thead><tbody id="early-periods"></tbody>
       </table></div>
     </details>
     <details class="card" id="early-records-panel">
@@ -101,7 +96,7 @@
       <div class="details-body">
         <p class="caption" id="early-record-caption"></p>
         <div class="table-scroll" tabindex="0"><table class="records research-records">
-          <thead><tr><th>指数</th><th>底钝化</th><th>首次低9</th><th>窗内结果</th><th>等买1收益</th><th id="early-record-focus">提前收益</th><th>差值（百分点）</th><th>K线</th></tr></thead><tbody id="early-records"></tbody>
+          <thead><tr><th>指数</th><th>底钝化</th><th>首次低9</th><th>结构结果</th><th>等买1收益</th><th>加入低9收益</th><th>退出开盘</th><th>K线</th></tr></thead><tbody id="early-records"></tbody>
         </table></div>
         <div class="case-footer" id="early-pagination"><button type="button" id="early-prev">上一页</button><span id="early-page"></span><button type="button" id="early-next">下一页</button></div>
       </div>
@@ -109,8 +104,6 @@
     <details class="card">
       <summary>样本来源与计算口径</summary>
       <div class="details-body">
-        <p class="caption">所选指数和周期内的全部底钝化，含后续未形成买1的机会。下方分布按所选历史范围统计。</p>
-        <div class="research-flow" id="early-flow"></div>
         <dl class="terms" id="early-rules"></dl>
         <div class="table-scroll" tabindex="0"><table class="sources"><thead><tr><th>周期</th><th>行情覆盖</th><th>每指数K线根数</th></tr></thead><tbody id="coverage"></tbody></table></div>
       </div>
