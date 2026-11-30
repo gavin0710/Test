@@ -28,65 +28,78 @@ for(const{id:period}of data.periods)for(let index=0;index<4;index++){
   const cut=Math.min(v.bars.length,anchor+2),prefixBars=v.bars.slice(0,cut),prefixResult=engine.calculate(prefixBars),copy=series.map(s=>({...s}));copy[index][period]={bars:prefixBars,result:prefixResult};
   const rebuilt=model.buildRows(copy,[{id:period}],engine).filter(r=>r.index===index),truncated={...data,nineHistory:data.nineHistory.map(s=>({...s}))};truncated.nineHistory[index][period]=data.nineHistory[index][period].slice(0,cut);
   for(const cohort of ['nine','all']){const a=model.evaluate(truncated,{period,index,cohort}),b=model.evaluate({...truncated,earlySamples:rebuilt},{period,index,cohort});
-  assert.deepEqual(a.map(r=>[r.id,r.nine,r.formedInWindow,r.resolutionInWindow,r.plans,r.priceEdge,r.lead]),b.map(r=>[r.id,r.nine,r.formedInWindow,r.resolutionInWindow,r.plans,r.priceEdge,r.lead]),'Future bars cannot change earlier eligible signals or prices');prefixes++;}
+  assert.deepEqual(a.map(r=>[r.id,r.nine,r.formed,r.resolution,r.terminal,r.complete,r.available,r.plans]),b.map(r=>[r.id,r.nine,r.formed,r.resolution,r.terminal,r.complete,r.available,r.plans]),'Future bars cannot change earlier eligible signals or prices');prefixes++;}
  }
 }
 assert.equal(watches,data.earlySamples.length);
-for(const scope of ['all','four','same'])for(const index of ['all',0,1,2,3])for(const horizon of [5,10,20])for(const cohort of ['nine','all']){
- const rows=model.evaluate(data,{scope,index,horizon,cohort});
- for(const row of rows){
-  const bars=data.nineHistory[row.index][row.period];if(cohort==='nine')assert(row.nine!==null&&row.nine<(row.resolution?.i??Infinity));
-  for(const [kind,p]of Object.entries(row.plans)){
-   if(p.entry){assert.equal(p.entry[2],p.signal[2]+1);assert.equal(p.entry[1],bars[p.entry[2]][1]);assert(p.entry[2]<=row.available);assert(metrics.day(p.entry[0])<=row.rangeEnd);
-    assert(p.exit[2]>=p.entry[2]);assert.equal(p.exit[1],bars[p.exit[2]][p.closed?1:4]);assert(p.mae<=1e-10);assert(p.preMae<=1e-10);
-    if(row.complete)assert.equal(p.result,100*(p.exit[1]/p.entry[1]-1));else assert.equal(p.result,null);
-   }else assert.equal(p.result,row.complete?0:null,'Cash is 0% only after a common observation endpoint exists');
+for(const scope of ['all','four','same'])for(const index of ['all',0,1,2,3])for(const cohort of ['all','nine']){
+ const rows=model.evaluate(data,{scope,index,cohort});
+ const expected={standard:[],combined:[]};
+ let resolved=0,paired=0,gained=0,lost=0,extra=0;
+ for(const r of rows){
+  const bars=data.nineHistory[r.index][r.period];
+  const events=data.earlySamples.find(e=>e.id===r.id);
+  const range=metrics.sampleRange(data,r.period,scope);
+  const visible=i=>i!==null&&bars[i]&&metrics.day(bars[i][0])<=range.to;
+  const first=visible(events.nine)?events.nine:null;
+  const buy=visible(events.formed)?events.formed:null;
+  if(cohort==='nine')assert.notEqual(first,null);
+  const last=events.resolution?.type==='buy'?events.exit:events.resolution;
+  const hasPosition=first!==null||buy!==null;
+  const finished=!!last&&visible(last.i+(hasPosition?1:0));
+  assert.equal(r.complete,finished);
+  if(finished)resolved++;
+  const returns={};
+  for(const [k,signal] of Object.entries({standard:buy,combined:first??buy})){
+   const plan=r.plans[k],entry=signal!==null&&visible(signal+1)?signal+1:null;
+   assert.deepEqual(plan.entry,entry===null?null:[bars[entry][0],bars[entry][1],entry]);
+   if(entry!==null&&finished){
+    const i=last.i+1;
+    assert.deepEqual(plan.exit,[bars[i][0],bars[i][1],i]);
+    assert(i>=entry);
+    returns[k]=100*(bars[i][1]/bars[entry][1]-1);
+    expected[k].push(returns[k]);
+   }else{returns[k]=null;assert.equal(plan.exit,null);}
+   assert.equal(plan.result,returns[k]);
   }
-  if(row.complete){assert.equal(row.endpoint[2],row.anchor+horizon);assert.equal(row.delta,row.plans.nine.result-row.plans.standard.result);}
-  if(row.priceEdge!==null){assert.equal(row.priceEdge,100*(row.plans.standard.entry[1]/row.plans.nine.entry[1]-1));assert(row.lead>0);}
-  const {combined,standard,nine}=row.plans;
-  const signals=[
-   {i:row.formed,kind:'standard'}, {i:row.nine,kind:'nine'}
-  ].filter(s=>s.i!==null&&s.i<=row.available).sort((a,b)=>a.i-b.i);
-  const first=signals[0];
-  assert.equal(combined.signalKind,first?.kind??null);
-  assert.deepEqual(combined.entry,first&&first.i<row.available?[bars[first.i+1][0],bars[first.i+1][1],first.i+1]:null);
-  const original=first?.kind==='nine'?nine:standard;
-  for(const field of ['exit','closed','reason','result'])assert.deepEqual(combined[field],original[field]);
-  if(cohort==='nine')assert.equal(combined.result,nine.result);
+  const shared=finished&&first!==null&&buy!==null;
+  assert.equal(r.paired,shared);
+  if(shared){
+   paired++;assert.deepEqual(r.plans.standard.exit,r.plans.combined.exit);
+   if(returns.standard<=0&&returns.combined>0)gained++;
+   if(returns.standard>0&&returns.combined<=0)lost++;
+  }else if(finished&&first!==null&&buy===null)extra++;
   observations++;
  }
- for(const kind of Object.keys(model.plans)){const s=model.summarize(rows,kind),done=rows.filter(r=>r.complete);assert.equal(s.evaluated,s.entered+s.cash);assert.equal(s.total,s.evaluated+s.pending);assert.equal(s.mean,done.length?done.reduce((a,r)=>a+r.plans[kind].result,0)/done.length:null);}
- const combined=model.summarize(rows,'combined'),base=model.summarize(rows,'standard'),buckets=model.entryBreakdown(rows);
- assert.equal(buckets.reduce((sum,b)=>sum+b.count,0),combined.evaluated);
- for(const b of buckets){
-  if(!b.count)assert.equal(b.mean,null);
-  if(b.key==='cash'||b.key==='standardOnly')assert.equal(b.contribution,combined.evaluated?0:null);
+ const s=model.compare(rows);
+ assert.deepEqual([s.count-s.pending,s.paired,s.gained,s.lost,s.extra.trades],[resolved,paired,gained,lost,extra]);
+ for(const [k,stats] of [['standard',s.allStandard],['combined',s.allCombined]]){
+  const values=expected[k],total=values.reduce((a,b)=>a+b,0),wins=values.filter(v=>v>0).length;
+  assert.deepEqual([stats.trades,stats.wins,stats.mean,stats.winRate,stats.perOpportunity],
+   [values.length,wins,values.length?total/values.length:null,values.length?wins/values.length:null,resolved?total/resolved:null]);
  }
- if(combined.evaluated){
-  assert(Math.abs(combined.delta-(combined.mean-base.mean))<1e-10);
-  assert(Math.abs(buckets.reduce((sum,b)=>sum+b.contribution,0)-combined.delta)<1e-10);
- }else assert(buckets.every(b=>b.contribution===null));
+ if(paired)assert(Math.abs(s.winDelta-(gained-lost)*100/paired)<1e-10);
 }
-// Exact accounting examples: compare next opens; failed early trade remains while the standard plan stays in cash.
-const bars=Array.from({length:95},(_,i)=>[new Date(Date.UTC(2020,0,i+1)).toISOString().slice(0,10),100,110,95,100]);
-bars[73]=[bars[73][0],90,100,85,95];bars[76]=[bars[76][0],105,112,100,108];bars[77]=[bars[77][0],108,115,105,110];
-const row={id:'fixture',index:0,period:'D',watch:70,nine:72,formed:75,resolution:{i:75,type:'buy'},exit:null,trend:'up',contextWatch:{},contextNine:{}};
-const fixture={asOf:bars.at(-1)[0]+'T18:00',coverage:[{period:'D',index:0,from:bars[0][0],to:bars.at(-1)[0]}],earlySamples:[row],nineHistory:[{D:bars}]};
-let value=model.evaluate(fixture,{horizon:5})[0];assert.equal(value.plans.nine.entry[1],90);assert.equal(value.plans.standard.entry[1],105);assert.equal(value.priceEdge,100*(105/90-1));assert.equal(value.lead,3);assert.equal(value.plans.nine.exit[1],110);
-row.formed=null;row.resolution={i:74,type:'invalid'};bars[75]=[bars[75][0],80,90,1,20];
-value=model.evaluate(fixture,{horizon:5})[0];assert.equal(value.plans.nine.exit[1],80);assert.equal(value.plans.standard.result,0);assert.equal(value.delta,100*(80/90-1));assert(value.plans.nine.mae> -20,'The stop bar later low is not owned after an open exit');
-fixture.coverage[0].to=bars[72][0];value=model.evaluate(fixture,{horizon:5,scope:'four'})[0];assert.equal(value.formedInWindow,null);assert.equal(value.plans.nine.entry,null);assert.equal(value.plans.nine.result,null);assert.equal(value.resolutionInWindow,null);
-fixture.coverage[0].to=bars.at(-1)[0];row.nine=null;assert.equal(model.evaluate(fixture).length,0);value=model.evaluate(fixture,{cohort:'all',horizon:5})[0];assert.equal(value.plans.nine.result,0);assert.equal(model.summarize([value]).cash,1);
-// No early signal still trades buy1, including a buy1 on the first watch bar.
-row.formed=70;row.resolution={i:70,type:'buy'};row.exit=null;
-value=model.evaluate(fixture,{cohort:'all',horizon:5})[0];
-assert.equal(value.plans.combined.signalKind,'standard');assert.equal(value.plans.combined.entry[2],71);
-assert.equal(value.plans.nine.entry,null);assert.equal(model.difference(value,'combined'),0);
-// A nine on the last close is known, but its entry cannot be executed within the window.
-row.nine=75;row.formed=76;row.resolution={i:76,type:'buy'};
-value=model.evaluate(fixture,{cohort:'all',horizon:5})[0];
-assert.equal(value.plans.combined.signalKind,'nine');assert.equal(value.plans.combined.entry,null);assert.equal(value.plans.combined.result,0);
-assert(model.entryBreakdown([]).every(b=>b.mean===null&&b.contribution===null));
-assert.throws(()=>model.evaluate(fixture,{horizon:2}));
-console.log('EARLY_RESEARCH_PASS',JSON.stringify({watches,nines,prefixes,observations,nextOpen:true,failedSetupsIncluded:true,cashIncluded:true,noFuture:true}));
+const bars=Array.from({length:130},(_,i)=>[new Date(Date.UTC(2020,0,i+1)).toISOString().slice(0,10),100,125,75,110]);
+const row={id:'fixture',index:0,period:'D',watch:70,nine:72,formed:75,resolution:{i:75,type:'buy'},exit:{i:120,type:'topSell'},trend:'up',contextWatch:{},contextNine:{}};
+const span={period:'D',index:0,from:bars[0][0],to:bars.at(-1)[0]};
+const fixture={asOf:bars.at(-1)[0]+'T18:00',coverage:[span],earlySamples:[row],nineHistory:[{D:bars}]};
+const sample=()=>model.evaluate(fixture,{scope:'four'})[0];
+bars[73][1]=90;bars[76][1]=105;
+let result=sample();
+assert(result.paired);assert.equal(result.available,121);assert.equal(result.plans.combined.exit[1],100);
+assert.equal(model.compare([result]).gained,1);
+span.to=bars[120][0];result=sample();assert(!result.complete&&!result.paired);assert.equal(result.plans.combined.result,null,'Exit signal at cutoff needs its next open');
+span.to=bars[72][0];result=sample();assert.equal(result.nine,72);assert.equal(result.formed,null);assert.equal(result.plans.combined.entry,null);
+span.to=bars[73][0];result=sample();assert.equal(result.plans.combined.entry[1],90);assert.equal(result.terminal,null);
+span.to=bars.at(-1)[0];row.exit=null;result=sample();assert(!result.complete);assert.equal(result.plans.standard.exit,null);
+row.formed=null;row.resolution={i:74,type:'invalid'};bars[75][1]=80;result=sample();
+assert.equal(result.plans.combined.exit[1],80);assert.equal(result.plans.standard.result,null);
+let totals=model.compare([result]);assert.equal(totals.allStandard.winRate,null);assert.equal(totals.allStandard.perOpportunity,0);assert.equal(totals.extra.losses,1);
+span.to=bars[74][0];assert(!sample().complete);
+row.nine=null;row.resolution.type='expired';result=sample();assert(result.complete);assert.equal(result.available,74);assert.equal(model.compare([result]).allCombined.cash,1);
+span.to=bars.at(-1)[0];row.formed=70;row.resolution={i:70,type:'buy'};row.exit={i:71,type:'stop'};
+result=sample();assert(!result.paired);assert.deepEqual(result.plans.combined,result.plans.standard);assert.equal(result.plans.standard.result,0);assert.equal(model.compare([result]).allStandard.winRate,0);
+row.resolution=null;row.formed=null;row.exit=null;result=sample();assert(!result.complete);assert.equal(model.compare([result]).allStandard.perOpportunity,null);
+assert.equal(model.compare([]).winDelta,null);assert.equal(model.compare([]).allCombined.mean,null);
+console.log('EARLY_RESEARCH_PASS',JSON.stringify({watches,nines,prefixes,observations,pairedExits:true,cashSeparately:true,noFuture:true}));
