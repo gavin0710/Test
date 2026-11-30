@@ -289,6 +289,9 @@ tbody tr:focus-within, tbody tr:hover { background: #f5f9f6; }
 }
 .paired-results :is(th,td) { padding: 11px 16px; text-align: right; }
 .paired-results th:first-child { width: 35%; text-align: left; }
+.paired-results thead { background: #123e39; }
+.paired-results tbody tr:not(.paired-change):hover { background: #1b534c; }
+.paired-results :is(th,td) { border-bottom: 0; }
 .paired-results thead th { color: #d1e6dc; font-size: 13px; font-weight: 500; }
 .paired-results tbody :is(th,td) { border-top: 1px solid #467068; }
 .paired-results tbody th { font-weight: 600; }
