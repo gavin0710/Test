@@ -5,7 +5,15 @@
 > 现有本文件保留完整规则、执行试验和历史结论；**START_HERE.md 是给新任务快速上手、了解最新页面待办及双任务协作流程的第一站**，之后仍须核查源代码与实时运行状态。
 
 
-**更新于北京时间 2026-11-29。低9辅助买1的研究页已在原域名发布。**
+**更新于北京时间 2026-11-30。行情看板、逐笔复盘和成功率研究已在原域名完成全站改版。**
+
+## 2026-11-30 导航、行情图表与复盘
+
+[行情看板](https://macd-resonance-monitor.vercel.app/)保留四指数六个周期的同步 K 线和 MACD。手机可直接定位到指数，周期、缩放、回最新共用一行工具区。登录后可以从主导航直达[逐笔复盘](https://macd-resonance-monitor.vercel.app/replay)或[成功率研究](https://macd-resonance-monitor.vercel.app/analysis.html)。研究目录突出 MACD 操作基准、低9提前入场和九转反转概率，五项延伸研究按需展开。
+
+复盘案例使用所属指数、周期、首次买入时间和退出状态区分，孤立卖点显示自身时间。正式站选择全部交易轮次后，共 501 个选项，501 个不同名称，四张 K 线可见，24 个指数周期均有行情。交易信号与研究计算沿用当期归档。
+
+[界面改版 #32](https://github.com/gavin0710/Test/pull/32) 和[复盘显示修正 #33](https://github.com/gavin0710/Test/pull/33) 均已合并。正式源码 `9b8f11517335b0190fcdaf5c93972eaac8cf6a2c`，Vercel 部署 `dpl_C3tjxDpg68SanhUySmXwRo2Augzj` 为 READY。逐项核对 29 个运行文件。[桌面与手机回归](https://github.com/gavin0710/Test/actions/runs/46316200756)通过，覆盖 320 像素宽度、四图同步、前进后退、研究筛选和复盘名称唯一性。[独立的正式站自动登录测试](https://github.com/gavin0710/Test/actions/runs/46316389642)缺少站点密码配置，本次使用已有授权浏览器会话完成线上验收。
 
 ## 2026-11-29 成功率研究页精简
 
