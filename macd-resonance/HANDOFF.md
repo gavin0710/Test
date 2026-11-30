@@ -9,7 +9,7 @@
 
 ## 2026-11-30 导航、行情图表与复盘
 
-[行情看板](https://macd-resonance-monitor.vercel.app/)保留四指数六个周期的同步 K 线和 MACD。手机可直接定位到指数，周期、缩放、回最新共用一行工具区。登录后可以从主导航直达[逐笔复盘](https://macd-resonance-monitor.vercel.app/replay)或[成功率研究](https://macd-resonance-monitor.vercel.app/analysis.html)。研究目录突出 MACD 操作基准、低9提前入场和九转反转概率，五项延伸研究按需展开。
+[行情看板](https://macd-resonance-monitor.vercel.app/)保留四指数六个周期的同步 K 线和 MACD。手机可直接定位到指数，周期、缩放和回最新集中在图表上方。登录后可以从主导航直达[逐笔复盘](https://macd-resonance-monitor.vercel.app/replay)或[成功率研究](https://macd-resonance-monitor.vercel.app/analysis.html)。研究目录突出 MACD 操作基准、低9提前入场和九转反转概率，五项延伸研究按需展开。
 
 复盘案例使用所属指数、周期、首次买入时间和退出状态区分，孤立卖点显示自身时间。正式站选择全部交易轮次后，共 501 个选项，501 个不同名称，四张 K 线可见，24 个指数周期均有行情。交易信号与研究计算沿用当期归档。
 
