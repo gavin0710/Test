@@ -1,7 +1,7 @@
 {
   "protocol": "daily-low9-contracting-histogram-v1",
   "start": "2026-12-02",
-  "asOf": "2026-12-01T15:18",
+  "asOf": "2026-12-02T00:47",
   "indices": [
     "上证指数",
     "深证成指",
