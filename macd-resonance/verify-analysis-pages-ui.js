@@ -11,7 +11,7 @@ module.exports=async function verifySuccessAnalysis(page,viewport){
  await press(page.getByRole('link',{name:'成功率研究',exact:true}));await wait();
  page.off('request',countArchive);
  assert.equal(hubArchiveRequests,0,'Research directory is usable without downloading the archive');
- assert.equal(new URL(page.url()).pathname,'/analysis.html');assert.equal(await page.locator('.analysis-link').count(),3);
+ assert.equal(new URL(page.url()).pathname,'/analysis.html');assert.equal(await page.locator('.analysis-link').count(),4);
  assert.equal(await page.locator('#buy-study,#nine-study,#legacy-study').count(),0,'Hub contains no hidden copies of studies');
  const visit=async id=>{await page.goto(base+'/analysis-'+id+'.html',{waitUntil:'domcontentloaded'});await wait();assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('#analysis-nav a[href*="/analysis-'+id+'.html"]').count(),0);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),id+' fits viewport');};
  const mainNav=page.getByRole('navigation',{name:'主导航'});
@@ -19,6 +19,28 @@ module.exports=async function verifySuccessAnalysis(page,viewport){
  await press(page.locator('.hub-more>summary'));
  assert.equal(await page.locator('.hub-more nav a').count(),5);
  await press(page.locator('.hub-more>summary'));
+ const forwardResponse=page.waitForResponse(r=>new URL(r.url()).pathname==='/analysis-forward-data.json');
+ await press(page.locator('.analysis-link[href="./analysis-forward.html"]'));await wait();
+ const forward=await(await forwardResponse).json(),fm=require('./analysis-forward');
+ assert.equal(await page.locator('#forward-results tr').count(),3);
+ const current=fm.report(fm.opportunities(forward));
+ assert((await page.locator('#forward-results [data-plan="gate"]').textContent()).includes(current.plans.gate.wins+' / '+current.plans.gate.trades));
+ await press(page.locator('#forward-history>summary'));
+ assert((await page.locator('#forward-history-results [data-plan="gate"]').textContent()).includes('69 / 124'));
+ await page.locator('#forward-history-scope').selectOption('archive');
+ assert((await page.locator('#forward-impact').textContent()).includes('1994-12-13'));
+ await page.locator('#forward-index').selectOption('1');assert.equal(new URL(page.url()).searchParams.get('index'),'1');
+ assert.equal(await page.locator('#forward-attribution tr').count(),8);
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Forward study fits viewport');
+ const wd='2026-12-02',fed=['2026-12-02','2026-12-03','2026-12-04','2026-12-07'];
+ const events=[[{type:'watch',watch:wd},{type:'low9',watch:wd,hist:[-3,-2]}],[{type:'buy',watch:wd}],[{type:'stop',watch:wd}],[]];
+ const days=fed.map((date,i)=>({date,seen:date+'T08:20:00Z',open:[95,95,104,102][i],events:events[i]}));
+ await page.route('**/analysis-forward-data.json',route=>route.fulfill({json:{...forward,days:[[],days,[],[]],coverage:forward.indices.map(()=>fed.at(-1))}}));
+ await page.reload();await wait();assert((await page.locator('#forward-records').textContent()).includes('结构止损'));assert((await page.locator('#forward-pairs').textContent()).includes('配对 1 笔'));
+ assert((await page.locator('#forward-results [data-plan="gate"]').textContent()).includes('1 / 1'));
+ await page.unroute('**/analysis-forward-data.json');
+
+ await page.goto(base+'/analysis.html');await wait();
  const analysis=await require('./verify-primary-research-ui')(page,viewport);
  await press(page.locator('.analysis-link[href="./analysis-nine.html"]'));await wait();
  assert((await page.locator('#asof').textContent()).includes(analysis.asOf.replace('T',' ')));

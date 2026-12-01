@@ -25,12 +25,12 @@ globalThis.fetch = async (url, ...args) => {
   if (String(url).startsWith('https://raw.')) {
     upstreamCalls++;
     const name = new URL(url).pathname.split('/').pop();
-    if (name === 'analysis-data.json') {
+    if (name === 'analysis-data.json' || name === 'analysis-forward-data.json') {
       if (analysisUpstream === 'unavailable' || (analysisUpstream === 'fallback' && String(url).includes('githubusercontent'))) return new Response('', { status: 503 });
       if (analysisUpstream === 'invalid') return new Response('{}');
-      return new Response(analysisBody, { headers: { 'Content-Type': 'application/json' } });
+      return new Response(name === 'analysis-data.json' ? analysisBody : readFileSync(name), { headers: { 'Content-Type': 'application/json' } });
     }
-    return new Response(readFileSync(resolve(name === 'analysis-data.json' ? '.' : 'data', name)), { headers: { 'Content-Type': 'application/json' } });
+    return new Response(readFileSync(resolve(name === 'analysis-forward-data.json' ? '.' : 'data', name)), { headers: { 'Content-Type': 'application/json' } });
   }
   return realFetch(url, ...args);
 };
@@ -63,7 +63,7 @@ try {
     assert.match(await response.text(), /name="password"/);
     assert.match(response.headers.get('Cache-Control'), /no-store/);
   }
-  for (const path of ['/api/latest', '/api/history?period=15', '/api/history?period=101', '/api/history?period=102', ...resources.staticFiles.filter(p => !p.endsWith('.html')).map(p => '/' + p), '/analysis-data.json', '/index', '/index.html/', '/api/access?__path=index.html', '/lib/site-access.cjs', '/vercel.json']) {
+  for (const path of ['/api/latest', '/api/history?period=15', '/api/history?period=101', '/api/history?period=102', ...resources.staticFiles.filter(p => !p.endsWith('.html')).map(p => '/' + p), '/analysis-data.json', '/analysis-forward-data.json', '/index', '/index.html/', '/api/access?__path=index.html', '/lib/site-access.cjs', '/vercel.json']) {
     const response = await get(path);
     assert.equal(response.status, 401, path);
     assert.doesNotMatch(await response.text(), /buildLedger|MACD_ACCESS_|signalStats/);
@@ -88,7 +88,7 @@ try {
   for (const flag of ['HttpOnly', 'Secure', 'SameSite=Strict', 'Path=/', 'Max-Age=604800']) assert(cookieHeader.includes(flag));
   const cookie = cookieHeader.split(';')[0];
   assert.deepEqual(Buffer.from(await (await get('/replay', cookie)).arrayBuffer()), readFileSync('index.html'));
-  for (const path of ['/', '/index.html', ...resources.staticFiles.map(p => '/' + p), '/analysis-data.json']) {
+  for (const path of ['/', '/index.html', ...resources.staticFiles.map(p => '/' + p), '/analysis-data.json','/analysis-forward-data.json']) {
     const response = await get(path, cookie);
     assert.equal(response.status, 200, path);
     assert.deepEqual(Buffer.from(await response.arrayBuffer()), readFileSync(path === '/' ? 'index.html' : path.slice(1)), path);
@@ -99,7 +99,7 @@ try {
     assert.equal(response.status, 200, path);
     assert.equal((await response.json()).data.length, 4, path);
   }
-  assert.equal(upstreamCalls, 5);
+  assert.equal(upstreamCalls, 6, 'Four price archives and two research archives are loaded through authenticated routes');
   // A new collector snapshot must become visible without reloading the handler.
   const nextArchive = JSON.parse(analysisBody);
   nextArchive.asOf = '2026-11-25T15:30';
@@ -113,6 +113,7 @@ try {
   assert.equal(analysisHead.headers.get('X-Analysis-As-Of'), nextArchive.asOf);
   for (const state of ['invalid', 'unavailable']) {
     analysisUpstream = state;
+    assert.equal((await get('/analysis-forward-data.json', cookie)).status, 503);
     assert.equal((await get('/analysis-data.json', cookie)).status, 503, 'Do not silently serve stale bundled analysis');
   }
   analysisUpstream = 'ok';

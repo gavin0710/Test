@@ -65,19 +65,21 @@ export default async function handler(req, res) {
     return res.status(401).json({ error: '请先输入访问密码', login: '/' });
   }
   if (!['GET', 'HEAD'].includes(req.method)) return res.status(405).setHeader('Allow', 'GET, HEAD').end();
-  if (path === '/analysis-data.json') {
+  if (path === '/analysis-data.json' || path === '/analysis-forward-data.json') {
     // Read the collector's current, atomically committed analysis archive.
     // A bundled snapshot would freeze statistics at the last site deployment.
     for (const host of ['raw.githubusercontent.com', 'raw.githack.com']) {
       try {
-        const upstream = await fetch(`https://${host}/gavin0710/Test/master/macd-resonance/analysis-data.json?ts=${Date.now()}`, {
+        const upstream = await fetch(`https://${host}/gavin0710/Test/master/macd-resonance${path}?ts=${Date.now()}`, {
           cache: 'no-store', signal: AbortSignal.timeout(9500)
         });
         if (!upstream.ok) throw new Error('Unavailable analysis archive');
         const body = await upstream.text(), payload = JSON.parse(body);
-        if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(payload.asOf) || payload.periods?.length !== 6 ||
-            payload.indices?.length !== 4 || payload.coverage?.length !== 24 ||
-            payload.sources?.length !== 4 || !Array.isArray(payload.samples)) throw new Error('Invalid analysis archive');
+        const validPayload = path === '/analysis-forward-data.json'
+          ? payload.protocol === 'daily-low9-contracting-histogram-v1' && payload.days?.length === 4 && !!payload.reference?.scopes?.all
+          : payload.periods?.length === 6 && payload.indices?.length === 4 && payload.coverage?.length === 24 &&
+            payload.sources?.length === 4 && Array.isArray(payload.samples);
+        if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(payload.asOf) || !validPayload) throw new Error('Invalid analysis archive');
         res.setHeader('Content-Type', 'application/json; charset=utf-8');
         res.setHeader('X-Analysis-As-Of', payload.asOf);
         return req.method === 'HEAD' ? res.status(200).end() : res.status(200).send(body);

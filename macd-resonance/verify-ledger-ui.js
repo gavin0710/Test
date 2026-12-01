@@ -12,7 +12,7 @@ const root=__dirname,files={
  "/api/history?period=15":path.join(root,"data","history-15.json"),
  "/api/history?period=101":path.join(root,"data","history-101.json"),
  "/api/history?period=102":path.join(root,"data","history-102.json"),
- ...Object.fromEntries([...staticFiles,"analysis-data.json"].map(name=>["/"+name,path.join(root,name)]))
+ ...Object.fromEntries([...staticFiles,"analysis-data.json","analysis-forward-data.json"].map(name=>["/"+name,path.join(root,name)]))
 };
 const server=http.createServer((req,res)=>{
  const item=files[req.url?.split("&ts=")[0]]||files[req.url?.split("?ts=")[0]]||files[new URL(req.url,"http://localhost").pathname];

@@ -103,3 +103,5 @@ result=sample();assert(!result.paired);assert.deepEqual(result.plans.combined,re
 row.resolution=null;row.formed=null;row.exit=null;result=sample();assert(!result.complete);assert.equal(model.compare([result]).allStandard.perOpportunity,null);
 assert.equal(model.compare([]).winDelta,null);assert.equal(model.compare([]).allCombined.mean,null);
 console.log('EARLY_RESEARCH_PASS',JSON.stringify({watches,nines,prefixes,observations,pairedExits:true,cashSeparately:true,noFuture:true}));
+
+require('./verify-forward-study.js');
