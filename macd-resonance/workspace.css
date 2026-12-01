@@ -308,3 +308,8 @@ tbody tr:focus-within, tbody tr:hover { background: #f5f9f6; }
   .paired-results thead th { font-size: 12px; }
   .paired-results small { font-size: 11px; }
 }
+
+.analysis-grid .forward-link { grid-column: 1 / -1; }
+.forward-records { min-width: 650px; }
+.forward-overview .research-flow { grid-template-columns: repeat(5, minmax(0,1fr)); }
+@media(max-width:600px) { .forward-overview .research-flow { grid-template-columns: repeat(3,minmax(0,1fr)); } }

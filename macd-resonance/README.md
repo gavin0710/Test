@@ -205,6 +205,10 @@ node macd-resonance/verify-success-refresh.js
 
 归档 `earlySchema:1/earlySamples` 与 `nineHistory` 同步刷新。`analysis-early.js` 负责建档和结算，`verify-early-analysis.js` 用原始引擎、真实历史截断和成交边界复算。桌面和手机验收入口为 `verify-primary-research-ui.js`。
 
+### 前瞻研究（日线）
+
+`analysis-forward.html` 登记首次低9且前一根MACD柱 &lt; 当根柱 &lt; 0 时提前买，未触发仍等原买1。北京时间2026-12-02起新出现的底钝化纳入前瞻。每次行情归档合并更新后，`refresh-forward-research.cjs` 将首见日线开盘、信号与登记时间追加至 `analysis-forward-data.json`。同一天的已登记记录不可改写，下一根开盘后才补录的关键信号单列迟录。前瞻统计和截至11月30日冻结的历史复核分开展示。复核原档来自提交 `d653f80af321962a690b443cb16895f23c21596c`，可将该版 `analysis-data.json` 传入导出的 `reference()` 完整复算，包括四指数公开发布后重新预热的对照。
+
 ## 九转9／10趋势跟踪
 
 按用户最新明确要求，只研究反转方向：**低9/低10后上涨，高9/高10后下跌**。先分别展示低9上涨率、高9下跌率，不再合并全部9概率或研究高9后上涨；再按上升/下降趋势分四组，接着展示对应方向的成功/失败图例，最后展示低10上涨、高10下跌，以及同批9和共同终点。持平不命中、待评估单列。反转在这里指固定N根终点的反向价格变化，不代表趋势已彻底反转。

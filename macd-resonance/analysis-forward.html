@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123a38">
+  <title>前瞻研究 | 四指共振</title>
+  <link rel="stylesheet" href="./analysis.css">
+  <link rel="stylesheet" href="./workspace.css">
+  <script src="./analysis-forward.js" defer></script>
+  <script src="./analysis-forward-view.js" defer></script>
+  <script src="./analysis-app.js" defer></script>
+</head>
+<body data-analysis="forward">
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+<header class="site-mast"><div class="site-bar">
+    <a class="site-brand" href="./"><span class="brand-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>四指共振</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="./">行情看板</a>
+      <a href="./replay">逐笔复盘</a>
+      <a href="./analysis.html" aria-current="page">成功率研究</a>
+    </nav>
+</div></header>
+
+<main id="main-content" tabindex="-1" class="wrap">
+  <header class="study-heading"><div class="study-title"><h1>前瞻研究</h1><span id="asof" class="asof"></span></div>
+    <nav class="analysis-tabs" id="analysis-nav" aria-label="其他研究专题"></nav>
+  </header>
+  <p class="context" id="status" role="status">正在读取前瞻记录…</p>
+  <div id="dashboard" hidden>
+    <section class="card inset forward-overview" aria-labelledby="forward-title">
+      <div class="section-head"><div><h2 id="forward-title">低9遇到绿柱缩短</h2><p class="caption">北京时间2026年12月1日登记，12月2日起纳入新发生的日线底钝化。</p></div>
+        <label class="field">指数<select id="forward-index"><option value="all">四指数合计</option></select></label>
+      </div>
+      <p>首次低9收盘时，若绿柱比前一根短，下一根开盘提前买；其余机会等DIF上拐买1。</p>
+      <div id="forward-counts" class="research-flow" aria-live="polite"></div>
+      <p class="caption" id="forward-state"></p>
+    </section>
+    <section class="card inset"><h2>前瞻交易结果</h2>
+      <div class="table-scroll" tabindex="0"><table class="study-table lifecycle-strategies"><thead><tr><th>入场规则</th><th>盈利／已平仓</th><th>胜率</th><th>平均每笔收益</th><th>每次机会平均收益</th></tr></thead><tbody id="forward-results"></tbody></table></div>
+      <p class="caption" id="forward-pairs"></p>
+    </section>
+    <section class="card inset"><h2>逐笔跟踪</h2>
+      <div class="table-scroll" tabindex="0"><table class="records forward-records"><thead><tr><th>指数／底钝化</th><th>首次低9／绿柱</th><th>买1确认</th><th>退出开盘</th><th>等买1收益</th><th>绿柱筛选收益</th><th>状态</th></tr></thead><tbody id="forward-records"></tbody></table></div>
+      <div class="case-footer" id="forward-pager" hidden><button type="button" id="forward-prev">上一页</button><span id="forward-page"></span><button type="button" id="forward-next">下一页</button></div>
+    </section>
+    <details class="card" id="forward-history"><summary>历史复核 · 截至2026年11月30日</summary><div class="details-body">
+      <div class="section-head"><h2>历史收益来自哪里</h2><label class="field">行情起点<select id="forward-history-scope"><option value="published">各指数公开发布起</option><option value="archive">完整归档</option></select></label></div>
+      <p class="caption" id="forward-origin"></p>
+      <div class="table-scroll" tabindex="0"><table class="study-table lifecycle-strategies"><thead><tr><th>入场规则</th><th>盈利／已平仓</th><th>胜率</th><th>平均每笔收益</th><th>每次机会平均收益</th></tr></thead><tbody id="forward-history-results"></tbody></table></div>
+      <p id="forward-impact" class="extra-outcome"></p>
+      <details class="rule-explanation"><summary>逐次提前买的收益差</summary>
+        <div class="table-scroll" tabindex="0"><table class="study-table"><thead><tr><th>指数</th><th>低9日期</th><th>等买1</th><th>提前买</th><th>差值（百分点）</th></tr></thead><tbody id="forward-attribution"></tbody></table></div>
+      </details>
+    </div></details>
+    <details class="card"><summary>登记规则与历史来源</summary><div class="details-body">
+      <dl class="terms">
+        <div><dt>触发</dt><dd>四指数日线。有效底钝化内、买1前的首次低9，要求前一根柱值 &lt; 当根柱值 &lt; 0。柱值为2×（DIF−DEA），沿用12、26、9参数。低9与买1同根时按买1。</dd></div>
+        <div><dt>退出</dt><dd>每个结构最多入场一次。形成买1后，共用该单元的止损或顶部卖点。提前买后钝化失效或观察结束，下一根开盘退出。</dd></div>
+        <div><dt>记账</dt><dd>只录入已收盘日线，保留首次登记的时间、信号和开盘价。关键事件在下一根归档日线开盘后补录的机会单列迟录。待退出和迟录不计入胜率或收益。</dd></div>
+        <div><dt>分母</dt><dd>胜率与平均每笔收益按已平仓交易计算；每次机会平均收益按三套规则均已结束的底钝化等权，空仓记零。指数价格未扣费、滑点，持仓可重叠。</dd></div>
+        <div><dt>行情起点</dt><dd>公开行情从上证指数1991-07-15、深证成指1995-01-23（试发布）、创业板指2010-06-01、科创50于2020-07-23（实时行情）起算，各自重新预热至少60根日线。</dd></div>
+        <div><dt>研究出处</dt><dd>绿柱收敛取自《量价时空》第9.2节的案例；上面的单根判定为本研究量化定义。</dd></div>
+      </dl>
+      <nav class="extension-links" aria-label="指数发布资料"><a href="https://www.sse.com.cn/aboutus/publication/factbook/documents/c/10170564/files/300a2dcef0f0452794683bd1bfbf65b0.pdf#page=44">上证指数年鉴</a><a href="https://www.stats.gov.cn/zs/tjll/tjzs/202308/t20230817_1942104.html">深证成指发布日期</a><a href="https://www.szse.cn/disclosure/notice/general/t20100531_500454.html">创业板指发布公告</a><a href="https://www.sse.com.cn/aboutus/mediacenter/conference/c/c_20200619_5130972.shtml">科创50发布公告</a></nav>
+    </div></details>
+  </div>
+</main></body></html>

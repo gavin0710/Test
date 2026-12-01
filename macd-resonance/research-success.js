@@ -166,4 +166,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { buildSnapshot, readSeries, nineAge, resonance, refreshSnapshot };
+module.exports = { buildSnapshot, readSeries, loadEngine, nineAge, resonance, refreshSnapshot };

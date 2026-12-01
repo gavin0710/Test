@@ -25,7 +25,7 @@ module.exports=async function verifyPrimary(page,viewport){
   assert((await page.locator('#early-resolved').textContent()).includes(s.pending+' 次未决'));
   assert((await page.locator('#early-extra').textContent()).includes(s.extra.trades+' 笔'));
  }
- assert.equal(await page.locator('#analysis-nav a').count(),2);
+ assert.equal(await page.locator('#analysis-nav a').count(),3);
  assert.equal(await page.locator('#research-horizon').count(),0);
  assert.equal(await page.locator('#early-periods tr').count(),6);
  await verify();await chartReady();
