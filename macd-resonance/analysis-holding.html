@@ -42,6 +42,7 @@
     </section>
     <nav class="holding-study-links" aria-label="三项研究"><a href="#weekly">周线确认退出</a><a href="#capital">分次建仓</a><a href="#alert">低9预警</a></nav>
     <section class="card inset" id="weekly"><h2>周线能筛掉误退吗？</h2>
+      <p class="comparison-note" id="stop-verdict" aria-live="polite"></p>
       <p class="caption">原结构保护期结束后，日线DIF首次跌破最初参考低点，当晚只判断一次。周线方案要求最近已收完一周的DIF低于上周，触发后次日开盘退出。</p>
       <div class="table-scroll" tabindex="0"><table class="study-table"><thead><tr><th>退出规则</th><th>提前退出</th><th>盈利／平仓</th><th>平均每笔</th><th>最差单笔</th></tr></thead><tbody id="stop-results"></tbody></table></div>
       <p id="stop-impact" class="holding-finding"></p>
@@ -49,11 +50,12 @@
     </section>
     <section class="card inset" id="capital"><div class="section-head"><h2>要给第二个买1留仓位吗？</h2>
       <label class="field">账户起点<select id="budget-period"><option value="common">四指数共同历史</option><option value="full">各指数公开发布起</option></select></label></div>
+      <p class="comparison-note" id="budget-verdict" aria-live="polite"></p>
       <p class="caption" id="budget-scope"></p>
       <div class="table-scroll" tabindex="0"><table class="study-table"><thead><tr><th>建仓规则</th><th>账户累计收益</th><th>最大回撤</th><th>日均仓位</th><th>买入／加仓</th></tr></thead><tbody id="budget-results"></tbody></table></div>
-      <p id="budget-impact" class="holding-finding"></p>
     </section>
     <section class="card inset" id="alert"><h2>低9能提前提醒多少个买1？</h2>
+      <p class="comparison-note" id="alert-verdict" aria-live="polite"></p>
       <div id="alert-results" class="holding-strip"></div><p id="alert-impact" class="holding-finding"></p><p id="alert-pnl" class="caption"></p>
       <div class="table-scroll" tabindex="0"><table class="study-table"><thead><tr><th>指数</th><th>有预警／买1</th><th>确认／预警</th><th>提前交易日中位</th></tr></thead><tbody id="alert-indices"></tbody></table></div>
       <a class="holding-entry" href="./analysis-forward.html#execution-log"><span>查看前瞻执行记录</span><span aria-hidden="true">→</span></a>

@@ -21,9 +21,29 @@ module.exports=async function verifySuccessAnalysis(page,viewport){
  await press(page.locator('.hub-more>summary'));
  require('./verify-holding-study');
  const frozen=require('./analysis-holding-data.json');
+ const reference=require('./analysis-forward-data.json').reference.scopes.all.published.summary.plans;
+ const weekly=frozen.groups.all.stops, capital=frozen.budgets.common;
+ for(const [study,baseValue,nextValue,digits] of [
+  ['early',reference.base.opportunity,reference.any.opportunity,3],['gate',reference.base.opportunity,reference.gate.opportunity,3],
+  ['weekly',weekly.original.mean,weekly.weekly.mean,2],['split',capital.full.ret,capital.split.ret,2]
+ ]){
+  const tr=page.locator('#strategy-verdicts [data-study="'+study+'"]');
+  assert.equal(await tr.locator('strong').textContent(),nextValue<baseValue?'更差':'更好');
+  assert((await tr.textContent()).includes(Math.abs(nextValue-baseValue).toFixed(digits)+'个百分点'));
+ }
+ assert.equal(await page.locator('#strategy-verdicts [data-study="alert"] strong').textContent(),'持平');
+ if(viewport.width<600){
+  await page.setViewportSize({width:320,height:730});
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Verdict table fits 320px');
+  await page.setViewportSize(viewport);
+ }
+
  await press(page.getByRole('link',{name:'26笔顶部卖点亏损复盘'}));await wait();
  assert.equal(await page.locator('#holding-case option').count(),26);
  assert.equal(await page.locator('#case-list tr').count(),26);
+ assert.equal(await page.locator('#stop-verdict strong').textContent(),'更差');
+ assert((await page.locator('#budget-verdict').textContent()).includes('低4.25个百分点'));
+ assert.equal(await page.locator('#alert-verdict strong').textContent(),'持平');
  for(const trade of frozen.cases){
   await page.locator('#holding-case').selectOption(trade.id);
   assert.equal(new URL(page.url()).searchParams.get('case'),trade.id);
@@ -41,6 +61,7 @@ module.exports=async function verifySuccessAnalysis(page,viewport){
  assert.equal(await page.locator('#stop-list tr').count(),59);
  assert((await page.locator('#budget-results').textContent()).includes('+13.73%'));
  await page.locator('#budget-period').selectOption('full');assert((await page.locator('#budget-results').textContent()).includes('+62.78%'));
+ assert((await page.locator('#budget-verdict').textContent()).includes('低5.41个百分点'));
  assert((await page.locator('#alert-results').textContent()).includes('30 / 125'));
  if(viewport.width<600){
   await page.setViewportSize({width:320,height:730});
@@ -54,10 +75,13 @@ module.exports=async function verifySuccessAnalysis(page,viewport){
  const forward=await(await forwardResponse).json(),fm=require('./analysis-forward');
  assert.equal(await page.locator('#forward-results tr').count(),3);
  const current=fm.report(fm.opportunities(forward));
+ if(!current.closed)assert.equal(await page.locator('#forward-state strong').textContent(),'待验证');
  assert((await page.locator('#forward-results [data-plan="gate"]').textContent()).includes(current.plans.gate.wins+' / '+current.plans.gate.trades));
  await press(page.locator('#forward-history>summary'));
  assert((await page.locator('#forward-history-results [data-plan="gate"]').textContent()).includes('69 / 124'));
+ assert.equal(await page.locator('#forward-history-verdict strong').textContent(),'更差');
  await page.locator('#forward-history-scope').selectOption('archive');
+ assert.equal(await page.locator('#forward-history-verdict strong').textContent(),'更好');
  assert((await page.locator('#forward-impact').textContent()).includes('1994-12-13'));
  await page.locator('#forward-index').selectOption('1');assert.equal(new URL(page.url()).searchParams.get('index'),'1');
  assert.equal(await page.locator('#forward-attribution tr').count(),8);
@@ -68,6 +92,7 @@ module.exports=async function verifySuccessAnalysis(page,viewport){
  await page.route('**/analysis-forward-data.json',route=>route.fulfill({json:{...forward,days:[[],days,[],[]],coverage:forward.indices.map(()=>fed.at(-1))}}));
  await page.reload();await wait();assert((await page.locator('#forward-records').textContent()).includes('结构止损'));assert((await page.locator('#forward-pairs').textContent()).includes('配对 1 笔'));
  assert((await page.locator('#forward-results [data-plan="gate"]').textContent()).includes('1 / 1'));
+ assert.equal(await page.locator('#forward-state strong').textContent(),'更好');
  await page.unroute('**/analysis-forward-data.json');
  const futureDays=['2026-12-07','2026-12-08','2026-12-09'].map((date,i)=>({date,seen:date+'T08:20:00Z',open:100,events:[[{type:'watch',watch:'2026-12-07'},{type:'low9',watch:'2026-12-07',hist:[-3,-2]}],[{type:'buy',watch:'2026-12-07'}],[]][i]}));
  await page.route('**/analysis-forward-data.json',route=>route.fulfill({json:{...forward,days:[[],futureDays,[],[]],coverage:forward.indices.map(()=>futureDays.at(-1).date)}}));
@@ -84,6 +109,7 @@ module.exports=async function verifySuccessAnalysis(page,viewport){
  await press(page.locator('.analysis-link[href="./analysis-nine.html"]'));await wait();
  assert((await page.locator('#asof').textContent()).includes(analysis.asOf.replace('T',' ')));
  assert.equal(await page.locator('#buy-study,#shape-study,#wait-study,#history-study,#legacy-study').count(),0,'Nine page is independent');
+ assert.equal(await page.locator('.comparison-note strong').textContent(),'收益增益待验证');
  const stats=(stage='nine',trend='all',side='all',extra={})=>nine.summarize(nine.evaluate(analysis,{stage,trend,side,period:'D',horizon:10,goal:'reversal',...extra}));
  const score=(t,s)=>page.locator('#nine-scorecards button[data-nine-trend="'+t+'"][data-nine-side="'+s+'"] strong');
  for(const t of ['up','down'])for(const s of ['low','high'])assert.equal(await score(t,s).textContent(),pct(stats('nine',t,s)));

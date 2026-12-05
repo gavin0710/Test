@@ -32,12 +32,12 @@
       <div class="section-head"><div><h2 id="forward-title">低9遇到绿柱缩短</h2><p class="caption">北京时间2026年12月1日登记，12月2日起纳入新发生的日线底钝化。</p></div>
         <label class="field">指数<select id="forward-index"><option value="all">四指数合计</option></select></label>
       </div>
-      <p>首次低9收盘时，若绿柱比前一根短，下一根开盘提前买；其余机会等DIF上拐买1。</p>
+      <p class="comparison-note" id="forward-state" aria-live="polite"></p>
+      <p>首次低9收盘时，若绿柱比前一根短，下一根开盘提前买。其余机会等DIF上拐买1。</p>
       <div id="forward-counts" class="research-flow" aria-live="polite"></div>
-      <p class="caption" id="forward-state"></p>
     </section>
     <section class="card inset"><h2>前瞻交易结果</h2>
-      <div class="table-scroll" tabindex="0"><table class="study-table lifecycle-strategies"><thead><tr><th>入场规则</th><th>盈利／已平仓</th><th>胜率</th><th>平均每笔收益</th><th>每次机会平均收益</th></tr></thead><tbody id="forward-results"></tbody></table></div>
+      <div class="table-scroll" tabindex="0"><table class="study-table lifecycle-strategies"><thead><tr><th>入场规则</th><th>盈利／已平仓</th><th>胜率</th><th>平均每笔收益</th><th>每次机会平均收益</th><th>相对等买1</th></tr></thead><tbody id="forward-results"></tbody></table></div>
       <p class="caption" id="forward-pairs"></p>
     </section>
     <section class="card inset"><h2>逐笔跟踪</h2>
@@ -53,8 +53,9 @@
     </section>
     <details class="card" id="forward-history"><summary>历史复核 · 截至2026年11月30日</summary><div class="details-body">
       <div class="section-head"><h2>历史收益来自哪里</h2><label class="field">行情起点<select id="forward-history-scope"><option value="published">各指数公开发布起</option><option value="archive">完整归档</option></select></label></div>
+      <p class="comparison-note" id="forward-history-verdict"></p>
       <p class="caption" id="forward-origin"></p>
-      <div class="table-scroll" tabindex="0"><table class="study-table lifecycle-strategies"><thead><tr><th>入场规则</th><th>盈利／已平仓</th><th>胜率</th><th>平均每笔收益</th><th>每次机会平均收益</th></tr></thead><tbody id="forward-history-results"></tbody></table></div>
+      <div class="table-scroll" tabindex="0"><table class="study-table lifecycle-strategies"><thead><tr><th>入场规则</th><th>盈利／已平仓</th><th>胜率</th><th>平均每笔收益</th><th>每次机会平均收益</th><th>相对等买1</th></tr></thead><tbody id="forward-history-results"></tbody></table></div>
       <p id="forward-impact" class="extra-outcome"></p>
       <details class="rule-explanation"><summary>逐次提前买的收益差</summary>
         <div class="table-scroll" tabindex="0"><table class="study-table"><thead><tr><th>指数</th><th>低9日期</th><th>等买1</th><th>提前买</th><th>差值（百分点）</th></tr></thead><tbody id="forward-attribution"></tbody></table></div>

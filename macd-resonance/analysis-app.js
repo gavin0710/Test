@@ -11,6 +11,23 @@ const AnalysisCatalog = [
  {id:"history-compare",href:"analysis-history-compare.html",title:"历史范围对照",extensionOf:"early"},
  {id:"trades",href:"analysis-trades.html",title:"原交易与卖点统计",extensionOf:"macd"}
 ];
+// Returns are percentage values. Compare the unrounded observations before formatting their difference.
+const AnalysisVerdict = {
+ compare(base, variant, digits=2) {
+  if(!Number.isFinite(base)||!Number.isFinite(variant))return {label:'待验证',gap:null};
+  const delta=variant-base;
+  if(Math.abs(delta)<=1e-10)return {label:'持平',gap:'相同'};
+  const absolute=Math.abs(delta),amount=absolute.toFixed(digits);
+  const magnitude=Number(amount)===0?'不足'+(10**-digits).toFixed(digits):amount;
+  return {label:delta>0?'更好':'更差',gap:(delta>0?'高':'低')+magnitude+'个百分点'};
+ },
+ show(node,label,detail) {
+  const lead=document.createElement('strong');
+  lead.textContent=label;
+  node.replaceChildren(lead,document.createTextNode(detail));
+  node.dataset.result=label;
+ }
+};
 if(typeof module==="object"&&module.exports)module.exports=AnalysisCatalog;
 if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",async()=>{
  const el=id=>document.getElementById(id),page=document.body.dataset.analysis;
@@ -23,6 +40,19 @@ if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",as
    for(const link of document.querySelectorAll(".analysis-link, .hub-more a"))link.search=location.search;
   }
   return;
+ }
+ const observations={
+  nine:'高9后下跌、低9后上涨的概率可作观察，尚无对照交易验证最终收益。',
+  'buy-baseline':'这里统计买1后固定根数的上涨率，策略收益基准见MACD操作基准。',
+  'buy-patterns':'这里比较不同形态的上涨率，尚未按原退出规则验证组合能否多赚。',
+  'buy-confirm':'这里比较等待金叉前后的价格方向，最终交易收益尚待同一退出规则验证。',
+  'history-compare':'这里比较样本范围对上涨率的影响，交易规则相同。',
+  trades:'这里对照已发生信号的胜率，尚未模拟采用不同筛选后整套策略的收益。'
+ };
+ if(observations[page]){
+  const note=document.createElement('p');note.className='comparison-note';
+  AnalysisVerdict.show(note,page==='buy-baseline'||page==='history-compare'?'基准观察':'收益增益待验证',observations[page]);
+  document.querySelector('.study-heading').after(note);
  }
  const parent=AnalysisCatalog.find(p=>p.id===page)?.extensionOf;
  el("analysis-nav").innerHTML=AnalysisCatalog.filter(p=>p.primary&&p.id!==page)
