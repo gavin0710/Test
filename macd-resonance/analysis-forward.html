@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="./analysis.css">
   <link rel="stylesheet" href="./workspace.css">
   <script src="./analysis-forward.js" defer></script>
-  <script src="./analysis-forward-view.js" defer></script>
+  <script src="./analysis-execution-log.js" defer></script><script src="./analysis-forward-view.js" defer></script>
   <script src="./analysis-app.js" defer></script>
 </head>
 <body data-analysis="forward">
@@ -43,6 +43,13 @@
     <section class="card inset"><h2>逐笔跟踪</h2>
       <div class="table-scroll" tabindex="0"><table class="records forward-records"><thead><tr><th>指数／底钝化</th><th>首次低9／绿柱</th><th>买1确认</th><th>退出开盘</th><th>等买1收益</th><th>绿柱筛选收益</th><th>状态</th></tr></thead><tbody id="forward-records"></tbody></table></div>
       <div class="case-footer" id="forward-pager" hidden><button type="button" id="forward-prev">上一页</button><span id="forward-page"></span><button type="button" id="forward-next">下一页</button></div>
+    </section>
+    <section class="card inset"><h2>低9预警与买1执行</h2>
+      <p class="caption">从2026年12月7日起新出现的底钝化，按买1前是否有低9分组。记录本机实际执行情况。</p>
+      <div id="execution-log" aria-live="polite"></div>
+    </section>
+    <section class="card inset"><h2>持仓与预警研究</h2><nav class="holding-study-links" aria-label="历史对照">
+      <a href="./analysis-holding.html#weekly">周线确认退出</a><a href="./analysis-holding.html#capital">分次建仓</a><a href="./analysis-holding.html#alert">低9预警</a></nav>
     </section>
     <details class="card" id="forward-history"><summary>历史复核 · 截至2026年11月30日</summary><div class="details-body">
       <div class="section-head"><h2>历史收益来自哪里</h2><label class="field">行情起点<select id="forward-history-scope"><option value="published">各指数公开发布起</option><option value="archive">完整归档</option></select></label></div>

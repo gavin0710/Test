@@ -4,6 +4,7 @@ const AnalysisCatalog = [
  {id:"early",href:"analysis-early.html",title:"低9提前入场",primary:true},
  {id:"nine",href:"analysis-nine.html",title:"九转反转概率",primary:true},
  {id:"forward",href:"analysis-forward.html",title:"前瞻研究",primary:true},
+ {id:"holding",href:"analysis-holding.html",title:"顶部卖点亏损复盘",extensionOf:"macd"},
  {id:"buy-baseline",href:"analysis-buy-baseline.html",title:"买1方向基准明细",extensionOf:"macd"},
  {id:"buy-patterns",href:"analysis-buy-patterns.html",title:"形态与指标组合",extensionOf:"early"},
  {id:"buy-confirm",href:"analysis-buy-confirm.html",title:"等待金叉扩展研究",extensionOf:"early"},
@@ -27,6 +28,11 @@ if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",as
  el("analysis-nav").innerHTML=AnalysisCatalog.filter(p=>p.primary&&p.id!==page)
   .map(p=>'<a href="./'+p.href+'"'+(p.id===parent?' aria-current="location"':'')+'>'+p.title+'</a>').join("");
  try{
+  if(page==="holding"){
+   const response=await fetch("./analysis-holding-data.json");
+   if(!response.ok)throw Error("HTTP "+response.status);
+   const frozen=await response.json();el("dashboard").hidden=false;mountHoldingStudy(frozen);el("status").hidden=true;return;
+  }
   if(page==="forward"){
    const response=await fetch("./analysis-forward-data.json",{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);
    mountForwardStudy(await response.json());el("dashboard").hidden=false;el("status").hidden=true;return;
@@ -49,6 +55,7 @@ if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",as
     history.replaceState(null,"",location.pathname+"?"+query.toString()+location.hash);
     for(const link of document.querySelectorAll('#analysis-nav a, .extension-links a, .site-nav a[href*="analysis.html"]')){
      const next=new URLSearchParams(query);
+     if(link.pathname.endsWith('/analysis-holding.html'))continue;
      if(/analysis-(early|macd)\.html$/.test(link.pathname))next.delete('n');
      link.search=next.toString();
     }
