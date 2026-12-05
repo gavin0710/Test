@@ -101,7 +101,7 @@ const HoldingView=(()=>{
       el('budget-results').innerHTML=Object.keys(names).map(k=>row([names[k],pct(b[k].ret),pct(b[k].maxDD),number(b[k].exposure,1)+'%',b[k].trades+' / '+b[k].adds])).join('');
       const change=AnalysisVerdict.compare(b.full.ret,b.split.ret),dd=b.split.maxDD-b.full.maxDD;
       const risk=dd===0?'最大回撤持平':'最大回撤'+(dd>0?'收窄':'扩大')+number(Math.abs(dd))+'个百分点';
-      AnalysisVerdict.show(el('budget-verdict'),change.label,'分两次建仓比首次买1用足该指数额度，账户累计收益'+change.gap+'，'+risk+'。');
+      AnalysisVerdict.show(el('budget-verdict'),change.label,'与首次买1用足该指数额度相比，分两次建仓的账户累计收益'+change.gap+'，'+risk+'。');
     }
     el('budget-period').addEventListener('change',capital);capital();
     const a=g.alert;
