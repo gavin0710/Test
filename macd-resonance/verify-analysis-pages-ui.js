@@ -19,6 +19,36 @@ module.exports=async function verifySuccessAnalysis(page,viewport){
  await press(page.locator('.hub-more>summary'));
  assert.equal(await page.locator('.hub-more nav a').count(),5);
  await press(page.locator('.hub-more>summary'));
+ require('./verify-holding-study');
+ const frozen=require('./analysis-holding-data.json');
+ await press(page.getByRole('link',{name:'26笔顶部卖点亏损复盘'}));await wait();
+ assert.equal(await page.locator('#holding-case option').count(),26);
+ assert.equal(await page.locator('#case-list tr').count(),26);
+ for(const trade of frozen.cases){
+  await page.locator('#holding-case').selectOption(trade.id);
+  assert.equal(new URL(page.url()).searchParams.get('case'),trade.id);
+  for(const [side,signal,fill] of [['buy',trade.signal,trade.entry],['sell',trade.sellSignal,trade.exit]]){
+   const label=await page.locator('#'+side+'-plot svg').getAttribute('aria-label');
+   assert(label.includes(signal)&&label.includes(fill[0]));
+   assert((await page.locator('#'+side+'-caption').textContent()).includes(fill[1].toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})));
+  }
+ }
+ await press(page.locator('#holding-prev'));assert.equal(new URL(page.url()).searchParams.get('case'),frozen.cases[24].id);
+ await page.reload();await wait();assert.equal(await page.locator('#holding-case').inputValue(),frozen.cases[24].id);
+ await press(page.locator('#case-directory>summary'));await press(page.locator('#case-list button').first());
+ assert.equal(await page.locator('#holding-case').inputValue(),frozen.cases[0].id);
+ assert((await page.locator('#stop-results').textContent()).includes('35 / 122'));
+ assert.equal(await page.locator('#stop-list tr').count(),59);
+ assert((await page.locator('#budget-results').textContent()).includes('+13.73%'));
+ await page.locator('#budget-period').selectOption('full');assert((await page.locator('#budget-results').textContent()).includes('+62.78%'));
+ assert((await page.locator('#alert-results').textContent()).includes('30 / 125'));
+ if(viewport.width<600){
+  await page.setViewportSize({width:320,height:730});
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Trade charts fit 320px');
+  assert((await page.locator('#sell-plot').boundingBox()).y>(await page.locator('#buy-plot').boundingBox()).y);
+  await page.setViewportSize(viewport);
+ }
+ await page.goto(base+'/analysis.html');await wait();
  const forwardResponse=page.waitForResponse(r=>new URL(r.url()).pathname==='/analysis-forward-data.json');
  await press(page.locator('.analysis-link[href="./analysis-forward.html"]'));await wait();
  const forward=await(await forwardResponse).json(),fm=require('./analysis-forward');
@@ -39,6 +69,15 @@ module.exports=async function verifySuccessAnalysis(page,viewport){
  await page.reload();await wait();assert((await page.locator('#forward-records').textContent()).includes('结构止损'));assert((await page.locator('#forward-pairs').textContent()).includes('配对 1 笔'));
  assert((await page.locator('#forward-results [data-plan="gate"]').textContent()).includes('1 / 1'));
  await page.unroute('**/analysis-forward-data.json');
+ const futureDays=['2026-12-07','2026-12-08','2026-12-09'].map((date,i)=>({date,seen:date+'T08:20:00Z',open:100,events:[[{type:'watch',watch:'2026-12-07'},{type:'low9',watch:'2026-12-07',hist:[-3,-2]}],[{type:'buy',watch:'2026-12-07'}],[]][i]}));
+ await page.route('**/analysis-forward-data.json',route=>route.fulfill({json:{...forward,days:[[],futureDays,[],[]],coverage:forward.indices.map(()=>futureDays.at(-1).date)}}));
+ await page.reload();await wait();
+ const execution=page.locator('#execution-log select');
+ assert.equal(await execution.inputValue(),'');await execution.selectOption('open');
+ await page.reload();await wait();assert.equal(await execution.inputValue(),'open');
+ assert((await page.locator('#execution-log').textContent()).includes('按期开盘 1 / 已记录 1'));
+ await execution.selectOption('');await page.unroute('**/analysis-forward-data.json');
+
 
  await page.goto(base+'/analysis.html');await wait();
  const analysis=await require('./verify-primary-research-ui')(page,viewport);

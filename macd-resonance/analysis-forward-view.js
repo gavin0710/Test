@@ -44,7 +44,7 @@ function mountForwardStudy(data){
   table('forward-results',s);
   const p=s.paired;
   el('forward-pairs').textContent=p.n?'同一退出价配对 '+p.n+' 笔。等买1胜率 '+rate(p.base.rate)+'、平均每笔 '+move(p.base.mean)+'；筛选提前买胜率 '+rate(p.gate.rate)+'、平均每笔 '+move(p.gate.mean)+'。':'同一买1、同一退出价的已平仓配对为 0 笔。';
-  page=0;records();history();
+  page=0;records();history();mountExecutionLog(el('execution-log'),data,rows);
   const query=index==='all'?'':'?index='+index;window.history.replaceState(null,'',location.pathname+query+location.hash);
   for(const a of document.querySelectorAll('#analysis-nav a'))a.search=query;
  }

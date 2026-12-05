@@ -9,7 +9,7 @@ const files = {
   '/replay': ['index.html', 'text/html; charset=utf-8'],
   '/analysis': ['analysis.html', 'text/html; charset=utf-8'],
   '/analysis.html': ['analysis.html', 'text/html; charset=utf-8'],
-  ...Object.fromEntries(resources.staticFiles.map(file => ['/' + file, [file, file.endsWith('.html') ? 'text/html; charset=utf-8' : file.endsWith('.css') ? 'text/css; charset=utf-8' : 'application/javascript; charset=utf-8']]))
+  ...Object.fromEntries(resources.staticFiles.map(file => ['/' + file, [file, file.endsWith('.html') ? 'text/html; charset=utf-8' : file.endsWith('.css') ? 'text/css; charset=utf-8' : file.endsWith('.json') ? 'application/json; charset=utf-8' : 'application/javascript; charset=utf-8']]))
 };
 const fileCache = new Map();
 

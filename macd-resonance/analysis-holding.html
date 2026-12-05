@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123a38">
+  <title>顶部卖点亏损复盘 | 四指共振</title>
+  <link rel="stylesheet" href="./analysis.css">
+  <link rel="stylesheet" href="./workspace.css">
+  <script src="./analysis-holding.js" defer></script>
+  <script src="./analysis-app.js" defer></script>
+</head>
+<body data-analysis="holding">
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+<header class="site-mast"><div class="site-bar">
+    <a class="site-brand" href="./"><span class="brand-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>四指共振</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="./">行情看板</a>
+      <a href="./replay">逐笔复盘</a>
+      <a href="./analysis.html" aria-current="page">成功率研究</a>
+    </nav>
+</div></header>
+
+<main id="main-content" tabindex="-1" class="wrap holding-page">
+  <header class="study-heading"><div class="study-title"><h1>顶部卖点亏损复盘</h1><span id="asof" class="asof"></span></div>
+    <nav class="analysis-tabs" id="analysis-nav" aria-label="研究专题"></nav></header>
+  <p class="context" id="status" role="status">正在读取逐笔复盘…</p>
+  <div id="dashboard" hidden>
+    <section class="card inset" aria-labelledby="case-title">
+      <div class="holding-toolbar">
+        <div><h2 id="case-title">逐笔买卖图</h2><p id="case-scope" class="caption"></p></div>
+        <div class="holding-picker"><label class="field">选择交易<select id="holding-case"></select></label>
+          <div class="holding-arrows"><button type="button" id="holding-prev" aria-label="上一笔交易">上一笔</button><button type="button" id="holding-next" aria-label="下一笔交易">下一笔</button></div></div>
+      </div>
+      <div class="holding-strip" id="case-stats" aria-live="polite"></div>
+      <div class="holding-charts"><figure><figcaption id="buy-caption"></figcaption><div id="buy-plot" class="holding-plot"></div></figure>
+        <figure><figcaption id="sell-caption"></figcaption><div id="sell-plot" class="holding-plot"></div></figure></div>
+      <p id="case-context" class="caption"></p>
+      <details class="rule-explanation" id="case-directory"><summary>全部26笔明细</summary>
+        <div class="table-scroll" tabindex="0"><table class="study-table"><thead><tr><th>指数／买入开盘</th><th>卖出开盘</th><th>持有交易日</th><th>收益</th></tr></thead><tbody id="case-list"></tbody></table></div>
+      </details>
+    </section>
+    <nav class="holding-study-links" aria-label="三项研究"><a href="#weekly">周线确认退出</a><a href="#capital">分次建仓</a><a href="#alert">低9预警</a></nav>
+    <section class="card inset" id="weekly"><h2>周线能筛掉误退吗？</h2>
+      <p class="caption">原结构保护期结束后，日线DIF首次跌破最初参考低点，当晚只判断一次。周线方案要求最近已收完一周的DIF低于上周，触发后次日开盘退出。</p>
+      <div class="table-scroll" tabindex="0"><table class="study-table"><thead><tr><th>退出规则</th><th>提前退出</th><th>盈利／平仓</th><th>平均每笔</th><th>最差单笔</th></tr></thead><tbody id="stop-results"></tbody></table></div>
+      <p id="stop-impact" class="holding-finding"></p>
+      <details class="rule-explanation"><summary>逐笔检查提前退出</summary><div class="table-scroll" tabindex="0"><table class="study-table"><thead><tr><th>指数／买入</th><th>日线触发</th><th>使用的周线收盘</th><th>次日退出</th><th>原收益</th><th>提前退出收益</th></tr></thead><tbody id="stop-list"></tbody></table></div></details>
+    </section>
+    <section class="card inset" id="capital"><div class="section-head"><h2>要给第二个买1留仓位吗？</h2>
+      <label class="field">账户起点<select id="budget-period"><option value="common">四指数共同历史</option><option value="full">各指数公开发布起</option></select></label></div>
+      <p class="caption" id="budget-scope"></p>
+      <div class="table-scroll" tabindex="0"><table class="study-table"><thead><tr><th>建仓规则</th><th>账户累计收益</th><th>最大回撤</th><th>日均仓位</th><th>买入／加仓</th></tr></thead><tbody id="budget-results"></tbody></table></div>
+      <p id="budget-impact" class="holding-finding"></p>
+    </section>
+    <section class="card inset" id="alert"><h2>低9能提前提醒多少个买1？</h2>
+      <div id="alert-results" class="holding-strip"></div><p id="alert-impact" class="holding-finding"></p><p id="alert-pnl" class="caption"></p>
+      <div class="table-scroll" tabindex="0"><table class="study-table"><thead><tr><th>指数</th><th>有预警／买1</th><th>确认／预警</th><th>提前交易日中位</th></tr></thead><tbody id="alert-indices"></tbody></table></div>
+      <a class="holding-entry" href="./analysis-forward.html#execution-log"><span>查看前瞻执行记录</span><span aria-hidden="true">→</span></a>
+    </section>
+    <details class="card"><summary>数据与成交口径</summary><div class="details-body"><dl class="terms">
+      <div><dt>样本</dt><dd>四个指数从各自公开发布日起重算日线指标，预热至少60根。各结构独立匹配底钝化、首次DIF上拐买1和原退出。交易可重叠。复盘固定到2026年11月30日。</dd></div>
+      <div><dt>图表</dt><dd>两幅图标出信号日收盘、下一交易日开盘及其后最多5根日线。MACD按完整历史递推。最大浮盈和最大浮亏取开仓至卖出前的日内高低点，含卖出开盘。</dd></div>
+      <div><dt>周线</dt><dd>从公开发布后的日线合成，使用12、26周EMA之差。周一到周四用上个已结束交易周，周五收盘可用当周。遇节假日缩短周，最迟到下一周确认。</dd></div>
+      <div><dt>资金</dt><dd>四指数各分配初始资金的25%，互不调拨。账户起点全部持现，收盘信号后次日开盘先退后买，按收盘市值计算回撤与平均仓位。分两次时，首笔使用一半现金，持仓中的首个独立买1投入余款，每份按各自原规则退出，全部退出后开始新一轮。尚未发布的指数份额持现。</dd></div>
+      <div><dt>价格</dt><dd>全部为指数点位模拟，可持有小数份额。现金零利息，未扣ETF跟踪差异、手续费和滑点。逐笔收益等权，账户收益按实际占用的模拟资金计算。</dd></div>
+    </dl></div></details>
+  </div>
+</main></body></html>
