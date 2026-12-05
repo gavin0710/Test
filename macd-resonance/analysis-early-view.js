@@ -39,6 +39,18 @@ function mountEarlyStudy(data){
   const o=options(),period=el('research-period').value,all=model.evaluate(data,o);
   rows=all.filter(r=>r.period===period).sort((a,b)=>b.time.localeCompare(a.time)||a.index-b.index);
   const s=model.compare(rows);
+  const verdict=el('early-verdict'),closed=s.count-s.pending;
+  const change=AnalysisVerdict.compare(s.allStandard.perOpportunity,s.allCombined.perOpportunity,3);
+  const allDaily=period==='D'&&o.index==='all'&&o.scope==='all'&&o.cohort==='all'&&o.trend==='all'&&o.higher==='all'&&o.resonance==='all'&&!o.minBars;
+  if(allDaily){
+   const ref=verdict.dataset,publicResult=AnalysisVerdict.compare(Number(ref.publishedBase),Number(ref.publishedAny),3);
+   const archiveText=change.gap?'当前完整归档含发布前行情，按同一指标'+change.gap+'。':'当前完整归档暂无已结束机会。';
+   AnalysisVerdict.show(verdict,publicResult.label,'公开发布后的四指数日线中，低9提前买比等买1的每次机会平均收益'+publicResult.gap+'（截至'+ref.through+'）。'+archiveText);
+  }else if(!closed||(!s.allCombined.trades&&!s.allStandard.trades)){
+   AnalysisVerdict.show(verdict,'待验证','当前筛选尚无已平仓交易可比较。');
+  }else{
+   AnalysisVerdict.show(verdict,change.label,'在当前筛选的'+closed+'次已结束底钝化中，低9提前买比等买1的每次机会平均收益'+change.gap+'，空仓记零。');
+  }
   el('early-summary').textContent=s.paired+' 笔配对交易';
   el('early-paired').innerHTML=pairRow('等DIF上拐买1','standard',s.standard)+pairRow('低9提前买','combined',s.combined)+
    '<tr class="paired-change" data-pair="difference"><th scope="row">提前买的差值</th><td>'+signed(s.winDelta)+'</td><td>'+signed(s.meanDelta)+'</td></tr>';

@@ -314,3 +314,25 @@ body{font-size:16px;line-height:1.55}.wrap{padding-top:24px}h1{margin-bottom:8px
   .holding-charts figure {padding:10px 7px 2px}
   .holding-charts figcaption div {display:grid}
 }
+
+.comparison-note {margin:10px 0 14px;padding:9px 13px;border-left:3px solid #50766a;background:#f0f5f2;color:#243f37;text-align:left;font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+.comparison-note strong {margin-right:.7em;font-weight:750;white-space:nowrap}
+.comparison-note[data-result="更差"] {border-left-color:#9a6647;background:#f8f3ed;color:#573e2c}
+.comparison-note[data-result="待验证"],.comparison-note[data-result="收益增益待验证"] {border-left-color:#899789;background:#f3f4f0;color:#485548}
+.verdict-index {margin-bottom:18px;scroll-margin-top:12px}
+.verdict-index .section-head {align-items:baseline}
+.verdict-index .caption {margin:.3em 0 .7em}
+.verdict-table {width:100%;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
+.verdict-table th,.verdict-table td {padding:8px 10px 8px 0;border-bottom:1px solid #dce5df;vertical-align:top}
+.verdict-table thead th {color:#52665c;font-size:12px;font-weight:600}
+.verdict-table tbody tr:last-child>* {border-bottom:0}
+.verdict-table tbody th {font-weight:600}
+.verdict-table a {color:#175c50;text-decoration:underline;text-underline-offset:3px}
+.verdict-table td:nth-child(2) {white-space:nowrap}
+.verdict-table td:last-child {padding-right:0}
+@media(max-width:650px){
+ .verdict-table {font-size:13px}
+ .verdict-table th,.verdict-table td {padding-right:7px}
+ .verdict-table th:nth-child(1) {width:32%}
+ .verdict-table th:nth-child(2) {width:13%}
+}

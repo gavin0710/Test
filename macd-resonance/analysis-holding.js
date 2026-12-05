@@ -91,16 +91,21 @@ const HoldingView=(()=>{
     const g=data.groups.all, keys=['original','daily','weekly'],stopNames=['原结构退出','日线额外退出','日线触发＋周线DIF向下'];
     el('stop-results').innerHTML=keys.map((k,i)=>{const s=g.stops[k];return row([stopNames[i],s.changed,s.wins+' / '+s.n,pct(s.mean),pct(s.worst)]);}).join('');
     const w=g.stops.weekly;
-    el('stop-impact').textContent='周线确认保留了'+w.changed+' / '+g.stops.daily.changed+'笔提前退出。与原退出相比，'+w.improved+'笔改善，'+w.worse+'笔变差。改善合计'+number(w.saved,1)+'个百分点，牺牲合计'+number(w.givenUp,1)+'个百分点，按逐笔差额相加。';
+    const stopVerdict=AnalysisVerdict.compare(g.stops.original.mean,w.mean);
+    AnalysisVerdict.show(el('stop-verdict'),stopVerdict.label,'周线确认后提前退出，平均每笔收益比原退出'+stopVerdict.gap+'。');
+    el('stop-impact').textContent='周线确认保留了'+w.changed+' / '+g.stops.daily.changed+'笔提前退出，其中'+w.improved+'笔改善、'+w.worse+'笔变差。';
     el('stop-list').innerHTML=data.decisions.map(t=>row([esc(data.indices[t.index])+'　'+t.entry,t.date,t.week+' '+(t.down?'↓':'↑'),t.next,pct(t.original),pct(t.result)])).join('');
     function capital() {
       const b=data.budgets[el('budget-period').value], names={full:'首次买1全仓',split:'首笔半仓＋第二个买1补足',half:'首次买1半仓，余款持现'};
       el('budget-scope').textContent=b.full.start+' 至 '+b.full.end+'。四指数各占初始资金25%，期末按收盘计入未平仓持仓。';
       el('budget-results').innerHTML=Object.keys(names).map(k=>row([names[k],pct(b[k].ret),pct(b[k].maxDD),number(b[k].exposure,1)+'%',b[k].trades+' / '+b[k].adds])).join('');
-      el('budget-impact').textContent='分两次相对首次全仓，累计收益差 '+signed(b.split.ret-b.full.ret)+' 个百分点，最大回撤收窄 '+number(b.split.maxDD-b.full.maxDD)+' 个百分点。相对只用半仓，加仓使累计收益多 '+number(b.split.ret-b.half.ret)+' 个百分点。';
+      const change=AnalysisVerdict.compare(b.full.ret,b.split.ret),dd=b.split.maxDD-b.full.maxDD;
+      const risk=dd===0?'最大回撤持平':'最大回撤'+(dd>0?'收窄':'扩大')+number(Math.abs(dd))+'个百分点';
+      AnalysisVerdict.show(el('budget-verdict'),change.label,'分两次建仓比首次买1用足该指数额度，账户累计收益'+change.gap+'，'+risk+'。');
     }
     el('budget-period').addEventListener('change',capital);capital();
     const a=g.alert;
+    AnalysisVerdict.show(el('alert-verdict'),'持平','低9只作提醒时，买卖时点和仓位都相同，规则收益差为0。能否少漏买，留待前瞻执行记录验证。');
     el('alert-results').innerHTML=strip([['买1预警覆盖',a.alertedBuys+' / '+a.buys],['低9后确认',a.alertedBuys+' / '+a.alerts],['提前交易日中位',a.median+'天']]);
     el('alert-impact').textContent=a.watches+'次底钝化中出现'+a.alerts+'次有效预警，'+a.failures+'次最终失效或观察结束。提前量为'+a.min+'至'+a.max+'个交易日。其余'+(a.buys-a.alertedBuys)+'个买1没有提前预警。';
     el('alert-pnl').textContent='仍按买1入场并持有至原退出，有预警组盈利 '+a.alertedWins+' / '+a.alertedClosed+'，无预警组盈利 '+a.unalertedWins+' / '+a.unalertedClosed+'。两组来自不同交易，不能据此推算提前买的收益差。';
