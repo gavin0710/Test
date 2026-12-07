@@ -12,6 +12,18 @@ module.exports=async function verifyPrimary(page,viewport){
  const move=v=>v===null?'—':signed(v)+'%';
  async function verify(options={}){
   const opts={period:'D',...options},s=model.compare(model.evaluate(data,opts));
+  const verdict=page.locator('#early-verdict');
+  if(!Object.keys(options).length){
+   const published=require('./analysis-forward-data.json').reference.scopes.all.published.summary.plans;
+   assert.equal(Number(await verdict.getAttribute('data-published-base')),published.base.opportunity);
+   assert.equal(Number(await verdict.getAttribute('data-published-any')),published.any.opportunity);
+   assert.equal(await verdict.locator('strong').textContent(),'更差');
+   assert((await verdict.textContent()).includes('当前完整归档含发布前行情'));
+  }else{
+   const delta=s.allCombined.perOpportunity-s.allStandard.perOpportunity;
+   const label=!s.allCombined.trades&&!s.allStandard.trades?'待验证':Math.abs(delta)<=1e-10?'持平':delta>0?'更好':'更差';
+   assert.equal(await verdict.locator('strong').textContent(),label);
+  }
   assert.equal(await page.locator('#early-summary').textContent(),s.paired+' 笔配对交易');
   for(const [k,p] of [['standard',s.standard],['combined',s.combined]]){
    const row=page.locator('[data-pair="'+k+'"]');
