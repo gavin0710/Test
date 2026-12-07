@@ -1,0 +1,661 @@
+{
+  "schema": 1,
+  "checkedAtBeijing": "2026-12-08T00:12",
+  "sourceCommit": "eb3c9f0c13944b8605f484496c1355224071082a",
+  "repository": "gavin0710/Test",
+  "branch": "master",
+  "baseUrl": "https://macd-resonance-monitor.vercel.app",
+  "expectedLastCompletedChinaTradingDate": "2026-12-07",
+  "calendar": {
+    "verifiedUrls": [
+      "https://www.sse.com.cn/disclosure/dealinstruc/closed/c/c_20251222_10802510.shtml",
+      "https://www.szse.cn/disclosure/notice/general/t20251222_618087.html"
+    ],
+    "from": "2026-05-25",
+    "to": "2026-12-07",
+    "expectedSessions": 134,
+    "eachIndex": {
+      "actualSessions": 134,
+      "missingSessions": [],
+      "unexpectedSessions": [],
+      "sessionsNotHaving16Bars": []
+    }
+  },
+  "archive": {
+    "asOfBeijing": "2026-12-07T17:11",
+    "coverage": [
+      {
+        "period": "15",
+        "index": 0,
+        "from": "2026-05-25T09:45",
+        "to": "2026-12-07T15:00",
+        "bars": 2144,
+        "sessions": 134
+      },
+      {
+        "period": "15",
+        "index": 1,
+        "from": "2026-05-25T09:45",
+        "to": "2026-12-07T15:00",
+        "bars": 2144,
+        "sessions": 134
+      },
+      {
+        "period": "15",
+        "index": 2,
+        "from": "2026-05-25T09:45",
+        "to": "2026-12-07T15:00",
+        "bars": 2144,
+        "sessions": 134
+      },
+      {
+        "period": "15",
+        "index": 3,
+        "from": "2026-05-25T09:45",
+        "to": "2026-12-07T15:00",
+        "bars": 2144,
+        "sessions": 134
+      },
+      {
+        "period": "60",
+        "index": 0,
+        "from": "2026-05-25T10:30",
+        "to": "2026-12-07T15:00",
+        "bars": 536,
+        "sessions": 134
+      },
+      {
+        "period": "60",
+        "index": 1,
+        "from": "2026-05-25T10:30",
+        "to": "2026-12-07T15:00",
+        "bars": 536,
+        "sessions": 134
+      },
+      {
+        "period": "60",
+        "index": 2,
+        "from": "2026-05-25T10:30",
+        "to": "2026-12-07T15:00",
+        "bars": 536,
+        "sessions": 134
+      },
+      {
+        "period": "60",
+        "index": 3,
+        "from": "2026-05-25T10:30",
+        "to": "2026-12-07T15:00",
+        "bars": 536,
+        "sessions": 134
+      },
+      {
+        "period": "90",
+        "index": 0,
+        "from": "2026-05-25T11:00",
+        "to": "2026-12-07T15:00",
+        "bars": 402,
+        "sessions": 134
+      },
+      {
+        "period": "90",
+        "index": 1,
+        "from": "2026-05-25T11:00",
+        "to": "2026-12-07T15:00",
+        "bars": 402,
+        "sessions": 134
+      },
+      {
+        "period": "90",
+        "index": 2,
+        "from": "2026-05-25T11:00",
+        "to": "2026-12-07T15:00",
+        "bars": 402,
+        "sessions": 134
+      },
+      {
+        "period": "90",
+        "index": 3,
+        "from": "2026-05-25T11:00",
+        "to": "2026-12-07T15:00",
+        "bars": 402,
+        "sessions": 134
+      },
+      {
+        "period": "120",
+        "index": 0,
+        "from": "2026-05-25T11:30",
+        "to": "2026-12-07T15:00",
+        "bars": 268,
+        "sessions": 134
+      },
+      {
+        "period": "120",
+        "index": 1,
+        "from": "2026-05-25T11:30",
+        "to": "2026-12-07T15:00",
+        "bars": 268,
+        "sessions": 134
+      },
+      {
+        "period": "120",
+        "index": 2,
+        "from": "2026-05-25T11:30",
+        "to": "2026-12-07T15:00",
+        "bars": 268,
+        "sessions": 134
+      },
+      {
+        "period": "120",
+        "index": 3,
+        "from": "2026-05-25T11:30",
+        "to": "2026-12-07T15:00",
+        "bars": 268,
+        "sessions": 134
+      },
+      {
+        "period": "D",
+        "index": 0,
+        "from": "1990-12-19",
+        "to": "2026-12-07",
+        "bars": 8779,
+        "sessions": 8779
+      },
+      {
+        "period": "D",
+        "index": 1,
+        "from": "1991-04-03",
+        "to": "2026-12-07",
+        "bars": 8732,
+        "sessions": 8732
+      },
+      {
+        "period": "D",
+        "index": 2,
+        "from": "2010-06-01",
+        "to": "2026-12-07",
+        "bars": 4011,
+        "sessions": 4011
+      },
+      {
+        "period": "D",
+        "index": 3,
+        "from": "2019-12-31",
+        "to": "2026-12-07",
+        "bars": 1680,
+        "sessions": 1680
+      },
+      {
+        "period": "W",
+        "index": 0,
+        "from": "1990-12-21",
+        "to": "2026-12-04",
+        "bars": 1826,
+        "sessions": 1826
+      },
+      {
+        "period": "W",
+        "index": 1,
+        "from": "1991-04-06",
+        "to": "2026-12-04",
+        "bars": 1808,
+        "sessions": 1808
+      },
+      {
+        "period": "W",
+        "index": 2,
+        "from": "2010-06-04",
+        "to": "2026-12-04",
+        "bars": 846,
+        "sessions": 846
+      },
+      {
+        "period": "W",
+        "index": 3,
+        "from": "2020-01-03",
+        "to": "2026-12-04",
+        "bars": 355,
+        "sessions": 355
+      }
+    ],
+    "sources": [
+      {
+        "file": "data/latest.json",
+        "generatedAt": "2026-12-07T09:11:18.296475+00:00",
+        "sha256": "0ffa54d83af13e9a031804ec7851b20bcf89e092c5dd76422805400d74fb9098"
+      },
+      {
+        "file": "data/history-15.json",
+        "generatedAt": "2026-12-07T09:11:18.314402+00:00",
+        "sha256": "a368dc336ac7e2955469253d77a5d2afa97384083f3c920333bd5de28798c7d1"
+      },
+      {
+        "file": "data/history-101.json",
+        "generatedAt": "2026-12-07T02:33:58.268916+00:00",
+        "sha256": "9f04c9cfcbe43a4cb75c4dac2057e314723e810f9424c0d84b1d7cc82b437d6b"
+      },
+      {
+        "file": "data/history-102.json",
+        "generatedAt": "2026-12-07T02:34:22.961419+00:00",
+        "sha256": "92e3e33897712ea85fece895cbdfcc8fa311ef61dbae20326cc50fde97ed31f6"
+      }
+    ],
+    "analysisSha256": "a74d1312c09bedd6a1c8fde6fea2a15a5fe8f720ca1db32607c06fa6b209ca98",
+    "rawDailyHistoryTo": "2026-12-04",
+    "effectiveDailyAfterLatestMergeTo": "2026-12-07",
+    "completedWeeklyTo": "2026-12-04",
+    "currentWeekSnapshotExcluded": true,
+    "sourceProviders": "Eastmoney/Tencent actual archived OHLC; this maintenance did not change or backfill prices"
+  },
+  "workflows": {
+    "market": {
+      "id": 417533958,
+      "state": "active",
+      "cron": "*/15 1-7 * * 1-5",
+      "recentScheduleRuns": [
+        {
+          "id": 47786837123,
+          "event": "schedule",
+          "createdAtUtc": "2026-12-07T09:07:47Z",
+          "conclusion": "success",
+          "url": "https://github.com/gavin0710/Test/actions/runs/47786837123"
+        },
+        {
+          "id": 47345484471,
+          "event": "schedule",
+          "createdAtUtc": "2026-12-04T13:36:49Z",
+          "conclusion": "success",
+          "url": "https://github.com/gavin0710/Test/actions/runs/47345484471"
+        },
+        {
+          "id": 47244401676,
+          "event": "schedule",
+          "createdAtUtc": "2026-12-04T01:32:55Z",
+          "conclusion": "success",
+          "url": "https://github.com/gavin0710/Test/actions/runs/47244401676"
+        },
+        {
+          "id": 46982154641,
+          "event": "schedule",
+          "createdAtUtc": "2026-12-02T22:10:12Z",
+          "conclusion": "success",
+          "url": "https://github.com/gavin0710/Test/actions/runs/46982154641"
+        },
+        {
+          "id": 46695056200,
+          "event": "schedule",
+          "createdAtUtc": "2026-12-01T16:45:34Z",
+          "conclusion": "success",
+          "url": "https://github.com/gavin0710/Test/actions/runs/46695056200"
+        },
+        {
+          "id": 46387964461,
+          "event": "schedule",
+          "createdAtUtc": "2026-11-30T09:09:55Z",
+          "conclusion": "success",
+          "url": "https://github.com/gavin0710/Test/actions/runs/46387964461"
+        }
+      ],
+      "scheduleCoverage": "Only six schedule runs visible between 2026-11-30 and 2026-12-07, including delayed starts outside nominal UTC hours. This is not evidence of continuous 15-minute triggering. Source archive is complete by last completed trading date.",
+      "latestRunId": 47786837123,
+      "latestArchiveCommit": "eb3c9f0c13944b8605f484496c1355224071082a"
+    },
+    "weekly": {
+      "id": 417963040,
+      "state": "active",
+      "runId": 47736166072,
+      "event": "schedule",
+      "createdAtUtc": "2026-12-07T02:31:19Z",
+      "conclusion": "success"
+    },
+    "modified": false
+  },
+  "production": {
+    "projectId": "prj_WkQ8vyxZEjIUpmlsNlBIunDAeZd3",
+    "teamId": "team_gt1sFj8KUvzE67cKTRUq9UvK",
+    "deploymentId": "dpl_GgH9JGvkRdn9k48Yw1ZWd5cQpn4n",
+    "state": "READY",
+    "gitCommit": "3ee96c3bae922eedbcfe3deea9d8f014ea84deb2",
+    "aliasVerified": true,
+    "runtimeSourceHashes": {
+      "rows": [
+        {
+          "file": "index.html",
+          "sha1": "5b325f9c579d606efb7f69b0d2cb81acc9f42425",
+          "remote": "5b325f9c579d606efb7f69b0d2cb81acc9f42425"
+        },
+        {
+          "file": "analysis.html",
+          "sha1": "990181d2194300d412992e004b42e7a02088234a",
+          "remote": "990181d2194300d412992e004b42e7a02088234a"
+        },
+        {
+          "file": "analysis-macd.html",
+          "sha1": "1ddafd89d5353503e1ddaacd3477d997204d5334",
+          "remote": "1ddafd89d5353503e1ddaacd3477d997204d5334"
+        },
+        {
+          "file": "analysis-early.html",
+          "sha1": "16ff878580fa920f7c70ad8727b14c3ca95067bb",
+          "remote": "16ff878580fa920f7c70ad8727b14c3ca95067bb"
+        },
+        {
+          "file": "analysis-nine.html",
+          "sha1": "2a3319810dcd1643bbdff876290be8b1dba87e35",
+          "remote": "2a3319810dcd1643bbdff876290be8b1dba87e35"
+        },
+        {
+          "file": "analysis-forward.html",
+          "sha1": "91be911c6700993cc17586b4faaee58ed493f733",
+          "remote": "91be911c6700993cc17586b4faaee58ed493f733"
+        },
+        {
+          "file": "analysis-holding.html",
+          "sha1": "a3672311b91607b99a1c932920fd760a434ace1d",
+          "remote": "a3672311b91607b99a1c932920fd760a434ace1d"
+        },
+        {
+          "file": "analysis-buy-baseline.html",
+          "sha1": "abcc3a48f1526953b42d475f08d10901e99a1032",
+          "remote": "abcc3a48f1526953b42d475f08d10901e99a1032"
+        },
+        {
+          "file": "analysis-buy-patterns.html",
+          "sha1": "f4835966c3201c457c9e917e746befae92502be6",
+          "remote": "f4835966c3201c457c9e917e746befae92502be6"
+        },
+        {
+          "file": "analysis-buy-confirm.html",
+          "sha1": "c9f7f241047b494159a71d542199b422084f9d68",
+          "remote": "c9f7f241047b494159a71d542199b422084f9d68"
+        },
+        {
+          "file": "analysis-history-compare.html",
+          "sha1": "9e7b95a5878054fd5951da12d493980b2ec674e0",
+          "remote": "9e7b95a5878054fd5951da12d493980b2ec674e0"
+        },
+        {
+          "file": "analysis-trades.html",
+          "sha1": "37f19da8282d7d5f8eda551376fac0f945e587ec",
+          "remote": "37f19da8282d7d5f8eda551376fac0f945e587ec"
+        },
+        {
+          "file": "analysis.css",
+          "sha1": "f13ee9b2203886c5b1b75c66f0f29c9801195b38",
+          "remote": "f13ee9b2203886c5b1b75c66f0f29c9801195b38"
+        },
+        {
+          "file": "workspace.css",
+          "sha1": "daf1fcc0b28ee09f078351acaffcbf74ec38e8ef",
+          "remote": "daf1fcc0b28ee09f078351acaffcbf74ec38e8ef"
+        },
+        {
+          "file": "analysis-app.js",
+          "sha1": "d5548f433928af0194e3f7353f9bf9726890d46d",
+          "remote": "d5548f433928af0194e3f7353f9bf9726890d46d"
+        },
+        {
+          "file": "analysis-metrics.js",
+          "sha1": "2732c0ff3cb08bfc6328ceb19361119b998b40bc",
+          "remote": "2732c0ff3cb08bfc6328ceb19361119b998b40bc"
+        },
+        {
+          "file": "analysis-patterns.js",
+          "sha1": "b218b9c756e924d2c902a9c166f71ce85507bf9d",
+          "remote": "b218b9c756e924d2c902a9c166f71ce85507bf9d"
+        },
+        {
+          "file": "analysis-nine.js",
+          "sha1": "17048a7cbb1ddd393d9c901e7652f7f97cab1cd8",
+          "remote": "17048a7cbb1ddd393d9c901e7652f7f97cab1cd8"
+        },
+        {
+          "file": "analysis-nine-charts.js",
+          "sha1": "d8fca1b840c5757c87750fd9b993844d38b2b1a6",
+          "remote": "d8fca1b840c5757c87750fd9b993844d38b2b1a6"
+        },
+        {
+          "file": "analysis-trades.js",
+          "sha1": "53b056e5f2126be46b89fb854026169d01ed87e9",
+          "remote": "53b056e5f2126be46b89fb854026169d01ed87e9"
+        },
+        {
+          "file": "analysis-early.js",
+          "sha1": "a680f73b8e33b1cbdf9bc22dd707fb820f265376",
+          "remote": "a680f73b8e33b1cbdf9bc22dd707fb820f265376"
+        },
+        {
+          "file": "analysis-early-view.js",
+          "sha1": "0df7b4dd8ce19fc6f30b352c2a72df89721ebe33",
+          "remote": "0df7b4dd8ce19fc6f30b352c2a72df89721ebe33"
+        },
+        {
+          "file": "analysis-research-charts.js",
+          "sha1": "31421e348b35f59e0d4eeeabcec883bb5cb667e4",
+          "remote": "31421e348b35f59e0d4eeeabcec883bb5cb667e4"
+        },
+        {
+          "file": "analysis-macd.js",
+          "sha1": "fcfc161c5d23bbf3b532ff95bfbc6958e5982b3e",
+          "remote": "fcfc161c5d23bbf3b532ff95bfbc6958e5982b3e"
+        },
+        {
+          "file": "analysis-forward.js",
+          "sha1": "fa745b0742bb638d8e819c6ee1089a0b19c0300c",
+          "remote": "fa745b0742bb638d8e819c6ee1089a0b19c0300c"
+        },
+        {
+          "file": "analysis-forward-view.js",
+          "sha1": "7082c0dc8b4878272e6abd9155917c2afbc573f7",
+          "remote": "7082c0dc8b4878272e6abd9155917c2afbc573f7"
+        },
+        {
+          "file": "analysis-holding.js",
+          "sha1": "aaeefc93f57778e012f4d71d034a23264f02bf1e",
+          "remote": "aaeefc93f57778e012f4d71d034a23264f02bf1e"
+        },
+        {
+          "file": "analysis-holding-data.json",
+          "sha1": "ef4c078444f5a94a1c76e705a034bd0c32141270",
+          "remote": "ef4c078444f5a94a1c76e705a034bd0c32141270"
+        },
+        {
+          "file": "analysis-execution-log.js",
+          "sha1": "7eb5f50ecd8c7f3849d9f6b327f6b6b3e4a29445",
+          "remote": "7eb5f50ecd8c7f3849d9f6b327f6b6b3e4a29445"
+        },
+        {
+          "file": "analysis-data.json",
+          "sha1": "5a2c1cefd98f271cc4ec366576dce8cede2b66c1",
+          "remote": "56ecb3ecd365e20785409b2b86a4af221091431b"
+        },
+        {
+          "file": "analysis-forward-data.json",
+          "sha1": "0905864e613bc32d8857d463c08b8b90fc68c88d",
+          "remote": "9375881e8b6c21de06f6cbc48d3621d7201663e2"
+        },
+        {
+          "file": "api/access.js",
+          "sha1": "b4c7e3c8ec99d7c79b29a2115b9fd44cb0396e7c",
+          "remote": "b4c7e3c8ec99d7c79b29a2115b9fd44cb0396e7c"
+        },
+        {
+          "file": "lib/site-access.cjs",
+          "sha1": "d65b91b85dad9c9323a20b4412a1ae107e616bfc",
+          "remote": "d65b91b85dad9c9323a20b4412a1ae107e616bfc"
+        },
+        {
+          "file": "lib/analysis-resources.cjs",
+          "sha1": "5821e45ab768376301b19180a0b5f20ec5f2d0af",
+          "remote": "5821e45ab768376301b19180a0b5f20ec5f2d0af"
+        },
+        {
+          "file": "api/latest.js",
+          "sha1": "8d7a3878fc5e788247ab926c19a6f9c3b494a02c",
+          "remote": "8d7a3878fc5e788247ab926c19a6f9c3b494a02c"
+        },
+        {
+          "file": "api/history.js",
+          "sha1": "36d234a1c066fc8775f375552c6bd5635838fa28",
+          "remote": "36d234a1c066fc8775f375552c6bd5635838fa28"
+        },
+        {
+          "file": "vercel.json",
+          "sha1": "5178f00a845dfda7c8ce2c3f33fd8fb0db2e7601",
+          "remote": "5178f00a845dfda7c8ce2c3f33fd8fb0db2e7601"
+        }
+      ],
+      "mismatches": [
+        {
+          "file": "analysis-data.json",
+          "sha1": "5a2c1cefd98f271cc4ec366576dce8cede2b66c1",
+          "remote": "56ecb3ecd365e20785409b2b86a4af221091431b"
+        },
+        {
+          "file": "analysis-forward-data.json",
+          "sha1": "0905864e613bc32d8857d463c08b8b90fc68c88d",
+          "remote": "9375881e8b6c21de06f6cbc48d3621d7201663e2"
+        }
+      ]
+    },
+    "dynamicArchiveFiles": [
+      "analysis-data.json",
+      "analysis-forward-data.json"
+    ],
+    "dynamicArchiveDifferenceExpected": true,
+    "anonymousHttp": [
+      {
+        "path": "/",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
+        "bytes": 2605,
+        "sha256": "9705ef64cb5a16545dc32f99c2d508888dee3ca3f99d4219617fae211d9bbf50",
+        "date": "Mon, 07 Dec 2026 16:11:09 GMT",
+        "loginGate": true,
+        "body": null
+      },
+      {
+        "path": "/api/latest",
+        "status": 401,
+        "contentType": "application/json; charset=utf-8",
+        "bytes": 48,
+        "sha256": "32a95e4db00f03513b8929314740224ffa5034ce02375f4558ded92a687aa316",
+        "date": "Mon, 07 Dec 2026 16:11:09 GMT",
+        "loginGate": false,
+        "body": "{\"error\":\"请先输入访问密码\",\"login\":\"/\"}"
+      },
+      {
+        "path": "/api/history?period=15",
+        "status": 401,
+        "contentType": "application/json; charset=utf-8",
+        "bytes": 48,
+        "sha256": "32a95e4db00f03513b8929314740224ffa5034ce02375f4558ded92a687aa316",
+        "date": "Mon, 07 Dec 2026 16:11:09 GMT",
+        "loginGate": false,
+        "body": "{\"error\":\"请先输入访问密码\",\"login\":\"/\"}"
+      },
+      {
+        "path": "/api/history?period=101",
+        "status": 401,
+        "contentType": "application/json; charset=utf-8",
+        "bytes": 48,
+        "sha256": "32a95e4db00f03513b8929314740224ffa5034ce02375f4558ded92a687aa316",
+        "date": "Mon, 07 Dec 2026 16:11:09 GMT",
+        "loginGate": false,
+        "body": "{\"error\":\"请先输入访问密码\",\"login\":\"/\"}"
+      },
+      {
+        "path": "/api/history?period=102",
+        "status": 401,
+        "contentType": "application/json; charset=utf-8",
+        "bytes": 48,
+        "sha256": "32a95e4db00f03513b8929314740224ffa5034ce02375f4558ded92a687aa316",
+        "date": "Mon, 07 Dec 2026 16:11:09 GMT",
+        "loginGate": false,
+        "body": "{\"error\":\"请先输入访问密码\",\"login\":\"/\"}"
+      }
+    ],
+    "authenticatedApiAndUi": "NOT VERIFIED: no MACD_SITE_PASSWORD in this run and existing browser tabs showed the password gate. No authentication bypass attempted.",
+    "latestProductionAcceptance": {
+      "runId": 47758574030,
+      "conclusion": "failure",
+      "reason": "MACD_SITE_PASSWORD Actions secret empty; failed at published-resource authentication, desktop/mobile step skipped"
+    },
+    "runtimeErrorClusters": "Vercel get_runtime_errors since 7d returned no clusters",
+    "runtimeErrorLogs": "Vercel get_runtime_logs since 30m (production/error/fatal) returned no records; original 1h query exceeded plan retention and was corrected",
+    "newDeployment": false
+  },
+  "validation": {
+    "localTests": {
+      "verify-engine": [
+        "PASS: 6921 assertions: close-price divergence, 3 opposite bars, linked buy-sell trade, enabled correction stop, four-chart replay, late JSONP lifecycle"
+      ],
+      "verify-ledger": [
+        "LEDGER_REAL_HISTORY_ALL_PASS"
+      ],
+      "verify-collect": [
+        "Ran 7 tests in 1.051s",
+        "OK"
+      ],
+      "verify-analysis": [
+        "MACD_SUCCESS_ANALYSIS_PASS {\"series\":24,\"samples\":487,\"asOf\":\"2026-12-07T17:11\"}"
+      ],
+      "verify-access": [
+        "PASS: password gate, assets, APIs, cookies, expiry, rotation, origin checks, throttling and fail-closed configuration"
+      ],
+      "verify-minute-backfill": []
+    },
+    "ledger": {
+      "series": 24,
+      "buy1Structures": 299,
+      "completedUnitSegments": 255,
+      "openRiskUnits": 74
+    },
+    "minuteFrozenSourcesCheck": "backfill-minute-history.py --check passed; four indices, preserved 576 baseline rows, independently checked 492 hourly closes each in frozen 2026-11-20 sample",
+    "githubCurrentArchive": {
+      "runId": 47863059319,
+      "url": "https://github.com/gavin0710/Test/actions/runs/47863059319",
+      "event": "workflow_dispatch",
+      "headSha": "eb3c9f0c13944b8605f484496c1355224071082a",
+      "conclusion": "success",
+      "createdAtUtc": "2026-12-07T16:10:14Z",
+      "completedAtUtc": "2026-12-07T16:11:34Z",
+      "engineAssertions": 6921,
+      "desktop": {
+        "width": 1500,
+        "height": 960,
+        "passed": true
+      },
+      "mobile": {
+        "width": 390,
+        "height": 844,
+        "passed": true
+      },
+      "narrowViewport320Passed": true,
+      "scope": "Archived actual OHLC, not authenticated production HTTP or UI",
+      "logPassLines": [
+        "2026-12-07T16:10:25.2182697Z PASS: 6921 assertions: close-price divergence, 3 opposite bars, linked buy-sell trade, enabled correction stop, four-chart replay, late JSONP lifecycle",
+        "2026-12-07T16:10:25.6759625Z LEDGER_REAL_HISTORY_SUMMARY {\"periods\":24,\"buy1\":299,\"closed\":255,\"open\":74,\"stops\":45,\"topExits\":180}",
+        "2026-12-07T16:10:25.6789158Z LEDGER_REAL_HISTORY_ALL_PASS",
+        "2026-12-07T16:10:27.8552300Z MACD_SUCCESS_ANALYSIS_PASS {\"series\":24,\"samples\":487,\"asOf\":\"2026-12-07T17:11\"}",
+        "2026-12-07T16:10:29.9738999Z SUCCESS_REFRESH_PASS: archive cutoff, new OHLC, reproducibility and failed-write preservation",
+        "2026-12-07T16:10:30.6573668Z BUY1_PATTERNS_PASS {\"anchors\":299,\"delayedConfirmations\":168,\"comparisons\":900,\"causalHigherTimeframe\":true,\"repricedEntry\":true,\"scopeCensoring\":true}",
+        "2026-12-07T16:10:31.8382538Z NINE_ANALYSIS_PASS {\"series\":24,\"sequences\":1253,\"comparisons\":135,\"scopeCensoring\":true,\"repricedTen\":true,\"pairedEndpoints\":true,\"frozenTrend\":true}",
+        "2026-12-07T16:10:33.3000390Z NINE_CHARTS_PASS {\"chartChecks\":24678,\"exactOHLC\":true,\"exactEndpoints\":true,\"recentSuccessFailure\":true}",
+        "2026-12-07T16:10:34.1818361Z EARLY_RESEARCH_PASS {\"watches\":496,\"nines\":95,\"prefixes\":96,\"observations\":2370,\"pairedExits\":true,\"cashSeparately\":true,\"noFuture\":true}",
+        "2026-12-07T16:10:34.1845370Z FORWARD_STUDY_PASS: registration cutoff, next opens, failed watches, late signals, frozen records and launch-date sensitivity",
+        "2026-12-07T16:10:55.3561469Z HOLDING_STUDY_PASS 26 paired buy/sell charts, 59 weekly decisions, funding and alert denominators",
+        "2026-12-07T16:10:57.6589761Z PRIMARY_RESEARCH_UI_PASS {\"viewport\":{\"width\":1500,\"height\":960},\"pairedExits\":true,\"failedSetups\":true,\"closedTradeWinRate\":true,\"conditions\":true,\"charts\":true}",
+        "2026-12-07T16:11:05.0955872Z ANALYSIS_PAGES_UI_PASS {\"viewport\":{\"width\":1500,\"height\":960},\"pages\":9,\"realPngExamples\":8,\"actualTenPrice\":true,\"reversalTargets\":true,\"legacyDeepLink\":true}",
+        "2026-12-07T16:11:05.0961604Z LEDGER_UI_PASS {\"viewport\":{\"width\":1500,\"height\":960},\"buy\":\"2024-01-16\",\"stop\":\"2024-01-22\",\"structures\":47,\"trades\":255,\"renderedRows\":255,\"open\":74,\"shownOpen\":74,\"hasStructureColumn\":true,\"validPaths\":true,\"daySignalBuys\":7,\"dayUnitBuys\":22,\"daySignalStops\":7,\"dayUnitStops\":22,\"dailyDisplay\":\"日线1990-12-19～2026-12-07116146820925994327 / 227 / 22203182291518556.29%+20.06%+8.25%3145\",\"stopRows\":7,\"stopUnits\":22,\"historyCount\":1190,\"rawEvents\":1205,\"vanish\":true,\"unpaired\":145,\"expectedUnpaired\":145,\"projectionPanels\":[{\"i\":0,\"mode\":\"none\",\"shown\":false,\"expected\":false},{\"i\":1,\"mode\":\"none\",\"shown\":false,\"expected\":false},{\"i\":2,\"mode\":\"candidate\",\"shown\":false,\"expected\":false},{\"i\":3,\"mode\":\"none\",\"shown\":false,\"expected\":false}]}",
+        "2026-12-07T16:11:21.5893909Z PRIMARY_RESEARCH_UI_PASS {\"viewport\":{\"width\":390,\"height\":844},\"pairedExits\":true,\"failedSetups\":true,\"closedTradeWinRate\":true,\"conditions\":true,\"charts\":true}",
+        "2026-12-07T16:11:29.4272423Z ANALYSIS_PAGES_UI_PASS {\"viewport\":{\"width\":390,\"height\":844},\"pages\":9,\"realPngExamples\":8,\"actualTenPrice\":true,\"reversalTargets\":true,\"legacyDeepLink\":true}",
+        "2026-12-07T16:11:29.4283583Z LEDGER_UI_PASS {\"viewport\":{\"width\":390,\"height\":844},\"buy\":\"2024-01-16\",\"stop\":\"2024-01-22\",\"structures\":47,\"trades\":255,\"renderedRows\":255,\"open\":74,\"shownOpen\":74,\"hasStructureColumn\":true,\"validPaths\":true,\"daySignalBuys\":7,\"dayUnitBuys\":22,\"daySignalStops\":7,\"dayUnitStops\":22,\"dailyDisplay\":\"日线1990-12-19～2026-12-07116146820925994327 / 227 / 22203182291518556.29%+20.06%+8.25%3145\",\"stopRows\":7,\"stopUnits\":22,\"historyCount\":1190,\"rawEvents\":1205,\"vanish\":true,\"unpaired\":145,\"expectedUnpaired\":145,\"projectionPanels\":[{\"i\":0,\"mode\":\"none\",\"shown\":false,\"expected\":false},{\"i\":1,\"mode\":\"none\",\"shown\":false,\"expected\":false},{\"i\":2,\"mode\":\"candidate\",\"shown\":false,\"expected\":false},{\"i\":3,\"mode\":\"none\",\"shown\":false,\"expected\":false}]}"
+      ]
+    }
+  },
+  "changes": "Documentation and maintenance evidence only. No strategy parameters, runtime code, prices, collection workflows, permissions, or deployment changed.",
+  "nextSteps": [
+    "Use the existing site password through a secure environment / MACD_SITE_PASSWORD Actions secret to verify authenticated production API and desktop/mobile four-chart UI.",
+    "Continue checking actual schedule triggering and completed-day archive coverage without changing existing cron or permissions."
+  ]
+}
