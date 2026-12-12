@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123a38">
+  <title>DIF 破位与新买1 | 四指共振</title>
+  <link rel="stylesheet" href="./analysis.css">
+  <link rel="stylesheet" href="./workspace.css">
+  <script src="./analysis-holding.js" defer></script>
+  <script src="./analysis-second.js" defer></script>
+  <script src="./analysis-app.js" defer></script>
+</head>
+<body data-analysis="second">
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+<header class="site-mast"><div class="site-bar">
+    <a class="site-brand" href="./"><span class="brand-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>四指共振</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="./">行情看板</a>
+      <a href="./replay">逐笔复盘</a>
+      <a href="./analysis.html" aria-current="page">成功率研究</a>
+    </nav>
+</div></header>
+
+<main id="main-content" tabindex="-1" class="wrap holding-page second-page">
+  <header class="study-heading"><div class="study-title"><h1>DIF 破位与新买1</h1><span id="asof" class="asof"></span></div>
+    <nav class="analysis-tabs" id="analysis-nav" aria-label="研究专题"></nav></header>
+  <p class="context" id="status" role="status">正在核对信号和成交记录…</p>
+  <div id="dashboard" hidden>
+    <section class="card inset" id="second-account">
+      <div class="section-head"><h2>等新买1，能多赚吗？</h2>
+        <div class="re-controls">
+          <label class="field">账户起点<select id="second-period"><option value="common">四指数共同历史</option><option value="full">各指数发布起</option></select></label>
+          <label class="field">单边成本<select id="second-cost"><option value="gross">不计成本</option><option value="net">模拟 0.10%</option></select></label>
+        </div>
+      </div>
+      <p class="comparison-note" id="second-verdict" aria-live="polite"></p>
+      <div class="table-scroll" tabindex="0"><table class="study-table risk-table re-main"><thead><tr>
+        <th>交易规则</th><th>累计收益</th><th>较现行</th><th>最大回撤</th><th>平均仓位</th><th>首次入场</th><th>加仓</th><th>早期收益</th><th>早期较现行</th>
+      </tr></thead><tbody id="second-results"></tbody></table></div>
+      <p id="second-range" class="caption"></p>
+      <p id="second-earlier" class="holding-finding"></p>
+      <details class="rule-explanation" id="second-rules"><summary>新买1如何识别，资金从哪里来</summary>
+        <dl class="terms">
+          <div><dt>破位</dt><dd>原买1的结构保护结束后，在原卖点前，日线 DIF 首次跌破该结构原参考低点。</dd></div>
+          <div><dt>新买1</dt><dd>同一指数在旧买1后重新出现底钝化，在旧买1的原退出前确认新的独立买1。同结构的买2、买3不算。多笔旧买1指向同一个新信号时只买一次。</dd></div>
+          <div><dt>破位条件</dt><dd>不限破位时，只要同指数还有未退出的旧买1就跟踪新结构。限定破位时，新钝化须晚于旧结构的破位日。若再限定首个，每个旧结构只跟踪破位后最先确认的新买1，即使新信号因资金占用未成交。</dd></div>
+          <div><dt>只买新信号</dt><dd>持续追踪全部原买1，包括账户没有买入的信号。只买符合条件的新买1，按新结构自己的止损或顶部卖点退出。持有同指数时跳过其他信号。</dd></div>
+          <div><dt>两种资金</dt><dd>首笔半仓会从入场起留出一半现金。破位减半则先用足该指数额度，破位后卖出一半份额。各自仅用余款加一次，两笔独立退出。</dd></div>
+          <div><dt>两个时点</dt><dd>选新底钝化时，首次底钝化就买。若钝化失效或观察结束，退出加仓部分。选新买1时，跳过未确认的钝化，等第一个有效新买1。没等到则现金不动。</dd></div>
+          <div><dt>账户</dt><dd>四指数各占初始资金25%，各自滚动。所有信号收盘确认、下一开盘执行，同日先退后买。成本按每笔实际成交金额双向分别计收，期末持仓按收盘估值。指数点位模拟，未计ETF跟踪差异。</dd></div>
+        </dl>
+        <div class="table-scroll" tabindex="0"><table class="study-table risk-table"><thead><tr><th>其他对照</th><th>累计收益</th><th>最大回撤</th><th>加仓</th></tr></thead><tbody id="second-controls"></tbody></table></div>
+      </details>
+    </section>
+    <section class="card inset" id="second-check">
+      <div class="section-head"><h2>收益是否依赖一笔交易？</h2>
+        <label class="field">复盘规则<select id="second-method"><option value="only">破位后首个新买1</option><option value="after">破位后任一新买1</option><option value="repeat">不限破位的新买1</option></select></label>
+      </div>
+      <div class="asof" id="second-scope"></div>
+      <div id="second-impact" class="risk-breakdown"></div>
+      <p class="holding-finding" id="second-sensitivity"></p>
+      <details class="rule-explanation"><summary>逐笔取消交易，重新计算账户</summary>
+        <p class="caption">每次只跳过该笔新买1，保留原信号历史。空出的资金可用于后续买点。此表不扣成本。</p>
+        <div class="table-scroll risk-list" tabindex="0"><table class="study-table risk-table"><thead><tr><th>指数／信号日</th><th>该笔收益</th><th>跳过后账户收益</th><th>较现行</th><th>跳过后最大回撤</th></tr></thead><tbody id="second-omit"></tbody></table></div>
+      </details>
+    </section>
+    <section class="card inset" id="second-charts">
+      <div class="section-head"><h2>新买1逐笔图</h2>
+        <label class="field">查看范围<select id="second-group"><option value="common">共同期成交</option><option value="full">发布起成交</option><option value="all">全部去重信号</option></select></label>
+      </div>
+      <p class="caption" id="second-count"></p>
+      <div class="re-picker"><select aria-label="选择DIF 破位与新买1" id="second-case"></select>
+        <div class="holding-arrows"><button id="second-prev" type="button">上一笔</button><button id="second-next" type="button">下一笔</button></div>
+      </div>
+      <p class="holding-finding" id="second-path"></p>
+      <div class="holding-charts">
+        <figure><figcaption id="second-buy-caption"></figcaption><div id="second-buy" class="holding-plot"></div></figure>
+        <figure><figcaption id="second-sell-caption"></figcaption><div id="second-sell" class="holding-plot"></div></figure>
+      </div>
+      <p id="second-context" class="caption"></p>
+    </section>
+    <section class="card inset" id="second-loss">
+      <div class="section-head"><h2>26笔亏损能改善多少？</h2><a href="./analysis-holding.html">原买卖图 →</a></div>
+      <p class="holding-finding" id="loss-outcome"></p>
+      <div class="table-scroll" tabindex="0"><table class="study-table risk-table"><thead><tr><th>规则</th><th>26笔平均</th><th>亏转盈</th><th>改善／恶化</th><th>原盈利缩水</th><th>122笔平均</th></tr></thead><tbody id="second-loss-table"></tbody></table></div>
+      <p class="caption">逐笔等额比较，含未加仓的机会。原盈利共69笔。交易区间可重叠，均未扣费。只买新信号会跳过原买点，单列在账户表中。</p>
+      <details class="rule-explanation"><summary>破位后再次背离，等确认有用吗？</summary><p class="holding-finding" id="second-watch"></p></details>
+      <details class="rule-explanation"><summary>按破位时的趋势看恢复情况</summary>
+        <p class="caption">破位日收盘的60日均线与5个交易日前比较。恢复指原退出开盘高于破位次日开盘。加仓收益按59个原结构等权，无新信号记零。重复指向同一新买点时，此处保留每个原结构。</p>
+        <div class="table-scroll" tabindex="0"><table class="study-table risk-table"><thead><tr><th>60日均线</th><th>恢复／破位</th><th>新底钝化</th><th>新买1</th><th>钝化介入均值</th><th>确认介入均值</th></tr></thead><tbody id="second-trend"></tbody></table></div>
+        <p class="caption">上行组只有4笔，暂不能判断趋势筛选有无增益。</p>
+      </details>
+    </section>
+  </div>
+</main></body></html>

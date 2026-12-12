@@ -4,6 +4,7 @@ const AnalysisCatalog = [
  {id:"early",href:"analysis-early.html",title:"低9提前入场",primary:true},
  {id:"nine",href:"analysis-nine.html",title:"九转反转概率",primary:true},
  {id:"forward",href:"analysis-forward.html",title:"前瞻研究",primary:true},
+ {id:"second",href:"analysis-second.html",title:"DIF 破位与新买1",extensionOf:"macd"},
  {id:"reentry",href:"analysis-reentry.html",title:"DIF 破位后的买回与减仓",extensionOf:"macd"},
  {id:"holding",href:"analysis-holding.html",title:"顶部卖点亏损复盘",extensionOf:"macd"},
  {id:"buy-baseline",href:"analysis-buy-baseline.html",title:"买1方向基准明细",extensionOf:"macd"},
@@ -59,11 +60,11 @@ if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",as
  el("analysis-nav").innerHTML=AnalysisCatalog.filter(p=>p.primary&&p.id!==page)
   .map(p=>'<a href="./'+p.href+'"'+(p.id===parent?' aria-current="location"':'')+'>'+p.title+'</a>').join("");
  try{
-  if(page==="holding"||page==="reentry"){
+  if(["holding","reentry","second"].includes(page)){
    const response=await fetch("./analysis-holding-data.json");
    if(!response.ok)throw Error("HTTP "+response.status);
    const frozen=await response.json();el("dashboard").hidden=false;
-   if(page==="holding")mountHoldingStudy(frozen);else mountReentry(frozen);
+   if(page==="holding")mountHoldingStudy(frozen);else if(page==="second")mountSecondStudy(frozen);else mountReentry(frozen);
    el("status").hidden=true;return;
   }
   if(page==="forward"){

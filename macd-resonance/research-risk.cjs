@@ -86,6 +86,7 @@ function evaluate(rows,histories,engines,budget,commonStart) {
       full:budget(histories,ledger,histories[0][0][0],'full')};
   }
   return {settings,reports,trades,after:afterBreak(trades,histories),
+    second:require('./research-second.cjs').build(rows,histories,trades,commonStart),
     reentry:require('./research-reentry.cjs').build(trades,histories,engines,commonStart)};
 }
 module.exports={evaluate,scan,summarize};

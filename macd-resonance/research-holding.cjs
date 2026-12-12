@@ -154,13 +154,25 @@ function build(input) {
   const budgets={};
   for(const [period,start] of [['common',commonStart],['full',histories[0][0][0]]])
     budgets[period]=Object.fromEntries(['full','split','half'].map(mode=>[mode,budget(histories,trades,start,mode)]));
+  const risk=require('./research-risk.cjs').evaluate(rows,histories,results,budget,commonStart);
+  // Attach charts only after the account simulation and signal selection are final.
+  const examples={};
+  for(const r of rows){
+    const p=r.plans.standard;
+    if(!p.exit)continue;
+    const id=r.index+'-'+p.signal[0];
+    if(!risk.second.repeat[id])continue;
+    examples[id]={buy:window(r.index,r.formed),sell:window(r.index,r.terminal.i),sellSignal:histories[r.index][r.terminal.i][0],
+      watch:histories[r.index][r.watch][0],entry:p.entry.slice(0,2),exit:p.exit.slice(0,2)};
+  }
+  risk.second.examples=examples;
   return {version:1,source,blob,asOf:archive.asOf,indices:archive.indices,
     summary:{closed:done.length,open:trades.length-done.length,losses:losses.length,stops:losses.length-cases.length,
       mean:mean(cases.map(c=>c.net)),medianDays:median(cases.map(c=>c.days)),
       lossShare:100*sum(cases.map(c=>c.net))/sum(losses.map(t=>t.result)),dates:new Set(cases.map(c=>c.exit[0])).size,
       pendingWithSignal:trades.filter(t=>!t.settled&&t.alt).length},
     cases,windows,groups,budgets,
-    risk:require('./research-risk.cjs').evaluate(rows,histories,results,budget,commonStart),
+    risk,
     decisions:done.filter(t=>t.alt).map(t=>({index:t.index,entry:t.entry,exit:t.exit,
       original:t.result,...t.alt})).sort((a,b)=>a.date.localeCompare(b.date)||a.index-b.index)};
 }

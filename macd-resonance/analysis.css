@@ -386,3 +386,18 @@ body{font-size:16px;line-height:1.55}.wrap{padding-top:24px}h1{margin-bottom:8px
  .re-main td[data-result] {white-space:normal;min-width:88px;line-height:1.4}
  .re-main th:first-child {min-width:72px}
 }
+
+.second-page .caption {margin:10px 0 2px}
+.second-page .holding-finding {margin:8px 0 12px}
+.second-page .section-head a {font-size:14px;font-weight:620}
+.second-page .field {max-width:100%;min-width:0;flex-wrap:wrap}
+.second-page .field select {min-width:0;max-width:100%}
+.second-page .risk-breakdown {margin-top:12px}
+.second-page .rule-explanation .table-scroll {margin-top:12px}
+.second-page #second-path {font-variant-numeric:tabular-nums}
+#previous-studies>summary {padding:13px 0;font-size:14px;line-height:1.5}
+@media(max-width:680px){
+ #second-case {width:100%;font-size:13px}
+ .second-page .re-main th:first-child {min-width:94px}
+ .second-page .field select {font-size:14px}
+}
