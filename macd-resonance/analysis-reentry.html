@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123a38">
+  <title>DIF 破位后的买回与减仓 | 四指共振</title>
+  <link rel="stylesheet" href="./analysis.css">
+  <link rel="stylesheet" href="./workspace.css">
+  <script src="./analysis-reentry.js" defer></script>
+  <script src="./analysis-app.js" defer></script>
+</head>
+<body data-analysis="reentry">
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+<header class="site-mast"><div class="site-bar">
+    <a class="site-brand" href="./"><span class="brand-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>四指共振</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="./">行情看板</a>
+      <a href="./replay">逐笔复盘</a>
+      <a href="./analysis.html" aria-current="page">成功率研究</a>
+    </nav>
+</div></header>
+
+<main id="main-content" tabindex="-1" class="wrap holding-page reentry-page">
+  <header class="study-heading"><div class="study-title"><h1>DIF 破位后的买回与减仓</h1><span id="asof" class="asof"></span></div>
+    <nav class="analysis-tabs" id="analysis-nav" aria-label="研究专题"></nav></header>
+  <p class="context" id="status" role="status">正在核对历史交易…</p>
+  <div id="dashboard" hidden>
+    <section class="card inset" aria-labelledby="account-title">
+      <div class="section-head"><h2 id="account-title">账户收益与回撤</h2>
+        <div class="re-controls">
+          <label class="field">起点<select id="re-period"><option value="common">四指数共同历史</option><option value="full">各指数发布起</option></select></label>
+          <label class="field">单边成本<select id="re-fees"><option value="gross">不计成本</option><option value="net">模拟 0.10%</option></select></label>
+        </div>
+      </div>
+      <p class="comparison-note" id="re-verdict" aria-live="polite"></p>
+      <div class="table-scroll" tabindex="0"><table class="study-table risk-table re-main"><thead><tr>
+        <th>持仓处理</th><th>累计收益</th><th>较现行</th><th>最大回撤</th><th>平均仓位</th><th>买1</th><th>破位操作</th><th>买回</th>
+      </tr></thead><tbody id="re-accounts"></tbody></table></div>
+      <p class="caption" id="re-scope"></p>
+      <details class="rule-explanation">
+        <summary>如何卖出、买回与计算成本</summary>
+        <dl class="terms">
+          <div><dt>信号</dt><dd>原结构有效时按原止损执行。保护结束后，首次日线 DIF 跌破原买1参考低点才进入对照。收盘确认，次日开盘执行。原卖点优先。</dd></div>
+          <div><dt>买回</dt><dd>破位清仓。分别在 DIF 首次上拐、DIF 重新高于原参考低点时，用卖出所得买回一次，随后等原卖点。按份额连乘两段收益，不相加。</dd></div>
+          <div><dt>连续3日</dt><dd>从首次破位当天算起，连续3个交易日的收盘 DIF 均低于原参考低点才清仓。中途收复即取消本次卖出，之后沿用原规则。</dd></div>
+          <div><dt>减半</dt><dd>破位卖出一半份额，剩余持有到原卖点。卖出所得留作现金，期间不补仓。</dd></div>
+          <div><dt>资金</dt><dd>四指数各占初始资金25%，互不调拨，现金不计息。空仓时接受新买1并用足该指数额度，已有持仓则跳过。同一开盘先卖再买，新买1取代待买回的旧信号。未发布的指数额度持现。</dd></div>
+          <div><dt>成本</dt><dd>压力测试假设每次买卖各扣成交金额的0.10%，包括原策略的交易。仅用于检查成本敏感性。指数点位模拟，允许小数份额，未模拟ETF跟踪差异。期末持仓按收盘估值。</dd></div>
+        </dl>
+      </details>
+    </section>
+    <section class="card inset" id="exposure">
+      <div class="section-head"><h2>减半仓的回撤优势来自哪里？</h2><span class="asof">相同平均仓位 · 未扣成本</span></div>
+      <p id="explanation" class="holding-finding"></p>
+      <details class="rule-explanation"><summary>两个起点的仓位对照</summary>
+        <div class="table-scroll" tabindex="0"><table class="study-table risk-table"><thead><tr><th>历史范围</th><th>平均仓位</th><th>处理方式</th><th>累计收益</th><th>最大回撤</th></tr></thead><tbody id="equal-exposure"></tbody></table></div>
+        <p class="caption">从第一天起只用部分资金执行现行策略，剩余资金持现。按整段历史事后配平日均仓位，用于分辨减仓和择时的影响。两种方法的逐日仓位仍可不同，匹配比例不作为交易参数。</p>
+        <p id="re-half" class="holding-finding"></p>
+      </details>
+    </section>
+    <section class="card inset" id="walk" aria-labelledby="walk-title">
+      <div class="section-head"><h2 id="walk-title">买回时，价格更低了吗？</h2>
+        <div class="re-controls">
+          <label class="field">买回条件<select id="re-rule"><option value="recover">收复原低点</option><option value="turn">首次上拐</option></select></label>
+          <label class="field">范围<select id="re-group"><option value="funded">共同期账户</option><option value="all">全部破位</option></select></label>
+        </div>
+      </div>
+      <p class="holding-finding" id="re-finding"></p>
+      <div class="re-picker">
+        <select id="re-case" aria-label="选择原买1交易"></select>
+        <div class="holding-arrows"><button type="button" id="re-prev">上一笔</button><button type="button" id="re-next">下一笔</button></div>
+      </div>
+      <div class="re-detail" aria-live="polite">
+        <div>
+          <div class="re-plot" id="re-plot"></div>
+          <p class="caption" id="re-dates"></p>
+        </div>
+        <aside>
+          <div id="re-leg"></div>
+          <p class="holding-finding" id="re-impact"></p>
+          <a id="re-original" href="./analysis-holding.html">回看原买卖图 →</a>
+        </aside>
+      </div>
+      <p class="caption">逐笔复盘及下方对照均不扣成本。共同期账户只列模拟账户中完成的买回，全部破位按独立买1列示，同日可有多笔。</p>
+    </section>
+    <section class="card inset" aria-labelledby="paired-title">
+      <div class="section-head"><h2 id="paired-title">同一批122笔买1</h2><a href="./analysis-holding.html#weekly">原 DIF 止损复盘 →</a></div>
+      <p class="comparison-note" id="re-paired-verdict"></p>
+      <div class="table-scroll" tabindex="0"><table class="study-table risk-table re-main"><thead><tr>
+        <th>持仓处理</th><th>平均每笔</th><th>较现行</th><th>盈利笔数</th><th>原盈利转亏</th><th>26笔改善／恶化</th><th>26笔平均</th><th>最差单笔</th>
+      </tr></thead><tbody id="re-pairs"></tbody></table></div>
+      <p class="caption">每笔等权，持仓可重叠。69笔原盈利、26笔顶部退出亏损和27笔原结构止损合计122笔，另3笔未平仓。破位组共59笔。</p>
+      <details class="rule-explanation"><summary>连续3天破位，能识别应该退出的交易吗？</summary><p id="re-confirm" class="holding-finding"></p></details>
+    </section>
+  </div>
+</main></body></html>

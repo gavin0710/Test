@@ -36,6 +36,7 @@
       <div class="holding-charts"><figure><figcaption id="buy-caption"></figcaption><div id="buy-plot" class="holding-plot"></div></figure>
         <figure><figcaption id="sell-caption"></figcaption><div id="sell-plot" class="holding-plot"></div></figure></div>
       <p id="case-context" class="caption"></p>
+      <a class="reentry-from-case" id="reentry-from-case" href="./analysis-reentry.html#walk">查看这笔破位后的卖出与买回图 →</a>
       <details class="rule-explanation" id="case-alternatives"><summary>这笔交易换一种退出规则会怎样？</summary>
         <div class="table-scroll" tabindex="0"><table class="study-table risk-table"><thead><tr><th>退出规则</th><th>收盘触发</th><th>退出开盘</th><th>点位</th><th>收益</th><th>与原交易差值</th></tr></thead><tbody id="case-exits"></tbody></table></div>
       </details>
@@ -43,7 +44,7 @@
         <div class="table-scroll" tabindex="0"><table class="study-table"><thead><tr><th>指数／买入开盘</th><th>卖出开盘</th><th>持有交易日</th><th>收益</th></tr></thead><tbody id="case-list"></tbody></table></div>
       </details>
     </section>
-    <nav class="holding-study-links" aria-label="持仓研究"><a href="#risk">退出规则对照</a><a href="#weekly">DIF破位复盘</a><a href="#capital">分次建仓</a><a href="#alert">低9预警</a></nav>
+    <nav class="holding-study-links" aria-label="持仓研究"><a href="./analysis-reentry.html">破位后买回与减仓</a><a href="#risk">退出规则对照</a><a href="#weekly">DIF破位复盘</a><a href="#capital">分次建仓</a><a href="#alert">低9预警</a></nav>
     <section class="card inset" id="risk" aria-labelledby="risk-title">
       <div class="section-head"><h2 id="risk-title">原结构保护结束后，要提前卖吗？</h2>
         <label class="field">对照范围<select id="risk-view"><option value="common">账户 · 四指数共同历史</option><option value="full">账户 · 各指数发布起</option><option value="pairs">逐笔 · 同一批122笔</option></select></label></div>
