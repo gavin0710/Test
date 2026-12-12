@@ -24,11 +24,14 @@
     <h1>成功率研究</h1>
     <section class="card inset verdict-index" id="strategy-verdicts" aria-labelledby="verdict-heading">
       <div class="section-head"><h2 id="verdict-heading">相对现行策略的结论</h2><span class="asof">公开发布后日线 · 截至 2026-11-30</span></div>
-      <p class="caption">现行策略在底钝化后等DIF上拐买1，按原结构止损或顶部卖点退出。提前买按全部已结束机会取均值，空仓记零。指数点位模拟，未扣费用和滑点。</p>
+      <p class="caption">现行策略在底钝化后等DIF上拐买1，按原结构止损或顶部卖点退出。账户对比从2020年7月23日起，四指各占25%。提前买按已结束机会取均值，空仓记零。指数点位模拟，未扣费用和滑点。</p>
       <table class="verdict-table"><thead><tr><th scope="col">研究</th><th scope="col">收益</th><th scope="col">差多少</th></tr></thead><tbody>
+        <tr data-study="weekly"><th scope="row"><a href="./analysis-holding.html#weekly">持续保留原 DIF 止损</a></th><td><strong>更差</strong></td><td>账户收益低15.35个百分点，平均每笔低8.67个百分点，周线确认结果相同</td></tr>
+        <tr data-study="price"><th scope="row"><a href="./analysis-holding.html#risk">跌破本轮低点退出</a></th><td><strong>更差</strong></td><td>账户收益低18.75个百分点，最大回撤收窄14.57个百分点</td></tr>
+        <tr data-study="time"><th scope="row"><a href="./analysis-holding.html#risk">保护结束后第20个交易日亏损退出</a></th><td><strong>更差</strong></td><td>账户收益低1.71个百分点，最大回撤收窄3.06个百分点</td></tr>
+        <tr data-study="trail"><th scope="row"><a href="./analysis-holding.html#risk">浮盈达10%后回吐一半退出</a></th><td><strong>更差</strong></td><td>账户收益低9.17个百分点，最大回撤不变。改从各指数发布起计算则更好</td></tr>
         <tr data-study="early"><th scope="row"><a href="./analysis-early.html">低9先买</a></th><td><strong>更差</strong></td><td>每次机会平均收益低0.019个百分点</td></tr>
         <tr data-study="gate"><th scope="row"><a href="./analysis-forward.html#forward-history">低9且绿柱缩短才提前买</a></th><td><strong>更差</strong></td><td>每次机会平均收益低0.006个百分点，前瞻待验证</td></tr>
-        <tr data-study="weekly"><th scope="row"><a href="./analysis-holding.html#weekly">日线DIF跌破参考低点后用周线确认退出</a></th><td><strong>更差</strong></td><td>平均每笔收益低8.67个百分点</td></tr>
         <tr data-study="split"><th scope="row"><a href="./analysis-holding.html#capital">分两次建仓</a></th><td><strong>更差</strong></td><td>相对首次用足单个指数额度，账户累计收益低4.25个百分点，最大回撤收窄8.43个百分点</td></tr>
         <tr data-study="alert"><th scope="row"><a href="./analysis-holding.html#alert">低9只作预警</a></th><td><strong>持平</strong></td><td>仍按买1入场，规则收益差为0。能否少漏买待验证</td></tr>
       </tbody></table>

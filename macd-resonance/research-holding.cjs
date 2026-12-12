@@ -160,6 +160,7 @@ function build(input) {
       lossShare:100*sum(cases.map(c=>c.net))/sum(losses.map(t=>t.result)),dates:new Set(cases.map(c=>c.exit[0])).size,
       pendingWithSignal:trades.filter(t=>!t.settled&&t.alt).length},
     cases,windows,groups,budgets,
+    risk:require('./research-risk.cjs').evaluate(rows,histories,results,budget,commonStart),
     decisions:done.filter(t=>t.alt).map(t=>({index:t.index,entry:t.entry,exit:t.exit,
       original:t.result,...t.alt})).sort((a,b)=>a.date.localeCompare(b.date)||a.index-b.index)};
 }

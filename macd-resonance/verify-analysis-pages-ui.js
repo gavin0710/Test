@@ -23,6 +23,12 @@ module.exports=async function verifySuccessAnalysis(page,viewport){
  const frozen=require('./analysis-holding-data.json');
  const reference=require('./analysis-forward-data.json').reference.scopes.all.published.summary.plans;
  const weekly=frozen.groups.all.stops, capital=frozen.budgets.common;
+ const reports=frozen.risk.reports;
+ for(const k of ['dif','price','time','trail']){
+  const item=page.locator('#strategy-verdicts [data-study="'+(k==='dif'?'weekly':k)+'"]');
+  assert((await item.textContent()).includes(Math.abs(reports[k].common.ret-reports.base.common.ret).toFixed(2)+'个百分点'));
+  assert.equal(await item.locator('strong').textContent(),'更差');
+ }
  for(const [study,baseValue,nextValue,digits] of [
   ['early',reference.base.opportunity,reference.any.opportunity,3],['gate',reference.base.opportunity,reference.gate.opportunity,3],
   ['weekly',weekly.original.mean,weekly.weekly.mean,2],['split',capital.full.ret,capital.split.ret,2]
@@ -41,11 +47,38 @@ module.exports=async function verifySuccessAnalysis(page,viewport){
  await press(page.getByRole('link',{name:'26笔顶部卖点亏损复盘'}));await wait();
  assert.equal(await page.locator('#holding-case option').count(),26);
  assert.equal(await page.locator('#case-list tr').count(),26);
+ for(const v of ['common','full','pairs']){
+  await page.locator('#risk-view').selectOption(v);
+  const rows=page.locator('#risk-results tbody tr');
+  assert.equal(await rows.count(),5);
+  for(const [i,k] of ['base','dif','price','time','trail'].entries()){
+   const val=v==='pairs'?reports[k].mean:reports[k][v].ret;
+   const verdict=i===0?'基准':v==='full'&&k==='trail'?'更好':'更差';
+   assert.equal(await rows.nth(i).locator('strong').innerText(),verdict);
+   assert((await rows.nth(i).textContent()).includes(val.toFixed(2)+'%'));
+  }
+ }
+ assert((await page.locator('#dif-groups').textContent()).includes('34笔转亏'));
+ assert((await page.locator('#stop-impact').textContent()).includes('202个交易日'));
+ await press(page.locator('#risk-audit>summary'));
+ for(const k of ['dif','price','time','trail']){
+  await page.locator('#risk-rule').selectOption(k);
+  assert.equal(await page.locator('#risk-trades tr').count(),reports[k].changed);
+ }
+ await press(page.locator('#risk-audit>summary'));
+ await press(page.locator('#case-alternatives>summary'));
  assert.equal(await page.locator('#stop-verdict strong').textContent(),'更差');
  assert((await page.locator('#budget-verdict').textContent()).includes('低4.25个百分点'));
  assert.equal(await page.locator('#alert-verdict strong').textContent(),'持平');
  for(const trade of frozen.cases){
   await page.locator('#holding-case').selectOption(trade.id);
+  const risk=frozen.risk.trades.find(t=>t.id===trade.id);
+  assert((await page.locator('#case-context').textContent()).includes(risk.release));
+  for(const [i,k] of ['base','dif','price','time','trail'].entries()){
+   const d=risk.tests[k];
+   const line=await page.locator('#case-exits tr').nth(i).textContent();
+   assert(line.includes(d?.next??trade.exit[0])&&line.includes((d?.result??trade.net).toFixed(2)+'%'));
+  }
   assert.equal(new URL(page.url()).searchParams.get('case'),trade.id);
   for(const [side,signal,fill] of [['buy',trade.signal,trade.entry],['sell',trade.sellSignal,trade.exit]]){
    const label=await page.locator('#'+side+'-plot svg').getAttribute('aria-label');
