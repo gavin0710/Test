@@ -74,6 +74,12 @@ const ReentryView=(()=>{
     const confirmed=trades.filter(t=>byId[t.id].confirm);
     const falseSell=confirmed.filter(t=>byId[t.id].returns.confirm<t.result).length;
     el('re-confirm').textContent='首次破位中有'+confirm.acted+'笔连续3天未收复，按第三天确认卖出，其中'+falseSell+'笔比按原规则持有更差。这个条件只排除了'+(trades.length-confirm.acted)+'笔破位，仍有'+confirm.flipped+'笔原盈利转亏。';
+    const matched=r.half.common.matched,h=r.half.common,f=r.half.full;
+    el('explanation').textContent='共同期平均仓位同为'+num(h.exposure)+'%时，破位减半仓比一直少投一部分资金的收益'+diff(h.ret-matched.ret)+'。最大回撤仅收窄'+num(h.dd-matched.dd)+'个百分点。换到各指数发布起，最大回撤反而扩大'+num(f.matched.dd-f.dd)+'个百分点。';
+    el('equal-exposure').innerHTML=[['共同期',h],['发布起',f]].map(([label,s])=>{
+      const line=(name,v)=>'<tr><th scope="row">'+label+'</th><td>'+num(v.exposure)+'%</td><td>'+name+'</td><td>'+pct(v.ret)+'</td><td>'+pct(v.dd)+'</td></tr>';
+      return line('期初投入'+num(100*s.matched.fraction)+'%',s.matched)+line('破位减半仓',s);
+    }).join('');
     const dd=r.half.revert.map(s=>s.dd-r.base.common.dd);
     el('re-half').textContent='共同期账户逐次撤销一次减仓，保留同一笔买入并按原规则持有。'+dd.length+'次重算中最大回撤均收窄，幅度为'+num(Math.min(...dd))+'至'+num(Math.max(...dd))+'个百分点。减仓后平均仓位也从'+num(r.base.common.exposure)+'%降至'+num(r.half.common.exposure)+'%。此处未扣成本。';
     let current=[];

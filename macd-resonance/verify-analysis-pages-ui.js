@@ -56,6 +56,8 @@ module.exports=async function verifySuccessAnalysis(page,viewport){
  assert.equal(await page.locator('#re-case').inputValue(),'1-2021-09-30');
  assert((await page.locator('#re-impact').textContent()).includes('低4.31个百分点'));
  assert.equal(await page.locator('#re-pairs tr').count(),6);
+ assert.equal(await page.locator('#equal-exposure tr').count(),4);
+ assert((await page.locator('#explanation').textContent()).includes('仅收窄0.30个百分点'));
  for(const period of ['common','full'])for(const fees of ['gross','net']){
   await page.locator('#re-period').selectOption(period);
   await page.locator('#re-fees').selectOption(fees);

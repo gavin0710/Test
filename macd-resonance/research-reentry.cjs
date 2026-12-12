@@ -63,7 +63,7 @@ function compare(trades,byId,k) {
 // Four self-financing sleeves. Closing orders execute first. When a new independent buy1 and an
 // old re-entry compete for the same free cash, take the new signal and retire the pending re-entry.
 // A half position blocks a new same-index buy. No netting across indices or assumed funding.
-function account(histories,trades,byId,k,start,fee=0) {
+function account(histories,trades,byId,k,start,fee=0,observations=null) {
   const sessions=histories.map(h=>new Map(h.map(b=>[b[0],b])));
   const dates=[...new Set(histories.flatMap(h=>h.map(b=>b[0])).filter(d=>d>=start))].sort();
   const entries=histories.map(()=>new Map());
@@ -110,12 +110,35 @@ function account(histories,trades,byId,k,start,fee=0) {
       if(s.cash<0||s.qty<0||!Number.isFinite(s.qty))throw Error('Invalid balance');
       gross+=s.qty*s.mark;value+=s.qty*s.mark+s.cash;
     }
+    if(observations)observations.push([gross,value]);
     book=value;peak=Math.max(peak,book);dd=Math.min(dd,ret(book,peak));invested+=gross/book;
   }
   return {start,end:dates.at(-1),ret:ret(book,1),dd,exposure:100*invested/dates.length,
     buys,sales,rebought,replaced,open:sleeves.filter(s=>s.qty>0).length,
     sleeves:sleeves.map(s=>ret(s.cash+s.mark*s.qty,.25)),log};
 }
+// Ex-post exposure attribution only. Scale the original funded account once at inception,
+// keep the rest in cash and match the half-rule's time-averaged daily invested fraction.
+// The matched fraction uses the full sample. It is never passed into any trading decision.
+function matchExposure(observations,target) {
+  function mix(fraction) {
+    let peak=1,dd=0,exposure=0,nav=1;
+    for(const [invested,book] of observations) {
+      nav=1-fraction+fraction*book;
+      exposure+=fraction*invested/nav;
+      peak=Math.max(peak,nav);dd=Math.min(dd,ret(nav,peak));
+    }
+    return {fraction,exposure:100*exposure/observations.length,ret:ret(nav,1),dd};
+  }
+  if(target<0||target>mix(1).exposure+eps)throw Error('Exposure cannot be matched without leverage');
+  let bottom=0,top=1;
+  for(let n=0;n<48;n++){
+    const mid=(top+bottom)/2;
+    if(mix(mid).exposure<target)bottom=mid;else top=mid;
+  }
+  return mix((top+bottom)/2);
+}
+
 function example(t,e,bars,v) {
   const i=bars.findIndex(b=>b[0]===e.sold.signal);
   const to=[e.sold,e.turn,e.recover,e.confirm].filter(Boolean).map(q=>bars.findIndex(b=>b[0]===q.date));
@@ -126,11 +149,11 @@ function example(t,e,bars,v) {
 
 function build(trades,histories,engines,commonStart) {
   const byId=Object.fromEntries(trades.filter(t=>t.tests.dif).map(t=>[t.id,events(t,histories[t.index],engines[t.index].dif)]));
-  const reports={},fee=.001;
+  const reports={},fee=.001,original={common:[],full:[]};
   for(const k of keys){
     const s=reports[k]={pairs:compare(trades,byId,k)};
     for(const [scope,start] of [['common',commonStart],['full',histories[0][0][0]]]){
-      const {log,...stats}=account(histories,trades,byId,k,start);
+      const {log,...stats}=account(histories,trades,byId,k,start,0,k==='base'?original[scope]:null);
       const stress=account(histories,trades,byId,k,start,fee);
       s[scope]={...stats,net:stress.ret,netDD:stress.dd};
       if(scope==='common')s.orders=log;
@@ -143,6 +166,10 @@ function build(trades,histories,engines,commonStart) {
       const a=account(histories,trades,{...byId,[o.id]:null},key,commonStart);
       return {id:o.id,ret:a.ret,dd:a.dd};
     });
+  }
+  for(const scope of ['common','full']){
+    const half=reports.half[scope];
+    half.matched=matchExposure(original[scope],half.exposure);
   }
   const windows={};
   for(const t of trades.filter(t=>byId[t.id])){

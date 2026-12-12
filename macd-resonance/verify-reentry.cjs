@@ -51,6 +51,11 @@ for(const t of risk.trades){
     close(e.returns[k],100*(qty*originalExit-t.cost)/t.cost);
   }
 }
+for(const [scope,expected,drawdown] of [['common',10.174871154902254,-26.810879671081757],['full',46.20700631521964,-37.6926518839333]]){
+  const h=reports.half[scope],m=h.matched;
+  close(m.exposure,h.exposure);close(m.ret,expected);close(m.dd,drawdown);
+  close(m.ret,reports.base[scope].ret*m.fraction);
+}
 const r=reports.recover,base=reports.base.common;
 assert.equal(r.orders.filter(o=>o.type==='back'&&byId[o.id].recover.price<byId[o.id].sold.price).length,1);
 assert.equal(r.pairs.cheaper,16);assert.equal(reports.turn.pairs.cheaper,20);
