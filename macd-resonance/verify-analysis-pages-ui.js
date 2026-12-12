@@ -44,6 +44,56 @@ module.exports=async function verifySuccessAnalysis(page,viewport){
   await page.setViewportSize(viewport);
  }
 
+ const secondData=frozen.risk.second;
+ for(const key of ['repeat','after','only','cutBuy','cutWatch','reserveBuy','reserveWatch']){
+  const tr=page.locator('#strategy-verdicts [data-study="'+key+'"]');
+  const diff=secondData.reports[key].common.ret-secondData.reports.base.common.ret;
+  assert((await tr.textContent()).includes((diff>0?'高':'低')+Math.abs(diff).toFixed(2)+'个百分点'));
+ }
+ await press(page.locator('[data-study="only"] a'));await wait();
+ await page.locator('#second-buy svg').waitFor();
+ assert.equal(await page.locator('#second-case option').count(),5);
+ assert.equal(await page.locator('#second-case').inputValue(),'2-2023-12-21');
+ assert((await page.locator('#second-impact').textContent()).includes('+0.81%'));
+ assert((await page.locator('#second-context').textContent()).includes('原账户未持有对应旧仓'));
+ assert((await page.locator('#loss-outcome').textContent()).includes('0.98个百分点'));
+ for(const scope of ['common','full'])for(const cost of ['gross','net']){
+  await page.locator('#second-period').selectOption(scope);
+  await page.locator('#second-cost').selectOption(cost);
+  const rows=page.locator('#second-results tr');
+  assert.equal(await rows.count(),9);
+  assert.equal(await page.locator('#second-case option').count(),secondData.reports.only[scope].buys);
+  for(const [i,key] of ['base','repeat','after','only','cutBuy','cutWatch','reserveBuy','reserveWatch','dif'].entries()){
+   const v=secondData.reports[key][scope],row=await rows.nth(i).textContent();
+   for(const n of cost==='net'?[v.net,v.netDD]:[v.ret,v.dd])assert(row.includes(n.toFixed(2)+'%'));
+  }
+ }
+ await page.locator('#second-group').selectOption('all');
+ assert.equal(await page.locator('#second-case option').count(),22);
+ for(const [key,count] of [['after',41],['repeat',76]]){
+  await page.locator('#second-method').selectOption(key);
+  await page.locator('#second-group').selectOption('all');
+  assert.equal(await page.locator('#second-case option').count(),count);
+ }
+ const checked=await page.evaluate(list=>{
+  const pick=document.getElementById('second-case');
+  return list.map(([id,signal,entry,sell,exit])=>{
+   pick.value=id;pick.dispatchEvent(new Event('change'));
+   return [[signal,entry,'buy'],[sell,exit,'sell']].every(([signal,fill,side])=>{
+    const svg=document.querySelector('#second-'+side+' svg'),label=svg.getAttribute('aria-label');
+    return label.includes(signal)&&label.includes(fill)&&!svg.outerHTML.includes('NaN');
+   });
+  });
+ },Object.entries(secondData.examples).map(([id,e])=>[id,id.slice(2),e.entry[0],e.sellSignal,e.exit[0]]));
+ assert(checked.length===76&&checked.every(Boolean));
+ if(viewport.width<600){
+  await page.setViewportSize({width:320,height:730});
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Second buy fits 320px');
+  await page.setViewportSize(viewport);
+ }
+ console.log('SECOND_UI_PASS',viewport.width,'76 buy and sell chart pairs, 4 account views, loss attribution');
+ await page.goto(base+'/analysis.html');await wait();
+ await press(page.locator('#previous-studies>summary'));
  const re=frozen.risk.reentry;
  for(const k of ['turn','recover','confirm','half']){
   const tr=page.locator('#strategy-verdicts [data-study="'+k+'"]');
