@@ -150,3 +150,4 @@ if(process.argv[2]){
   }
 }
 console.log('RISK_STUDY_PASS 122 pairs, 27 original stops unchanged, 4 independent exits and 2 account windows');
+require('./verify-reentry.cjs');

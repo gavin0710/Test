@@ -102,7 +102,9 @@ const HoldingView=(()=>{
     const fill=(id,items)=>{el(id).innerHTML=items.map(row).join('');};
     el('risk-definitions').innerHTML=variants.map(k=>'<div><dt>'+names[k]+'</dt><dd>'+definitions[k]+'</dd></div>').join('');
     function caseExits(c) {
-      const t=byId.get(c.id);
+      const t=byId.get(c.id),link=el('reentry-from-case');
+      link.hidden=!t.tests.dif;
+      link.href='./analysis-reentry.html?case='+encodeURIComponent(c.id)+'#walk';
       el('case-context').textContent=data.indices[c.index]+' · 底钝化 '+c.watch+' · '+(c.nine?'低9 '+c.nine:'确认前无低9')+'。'+
         t.release+' 连续三根红柱，原保护结束。'+(c.alt?c.alt.date+' DIF跌破参考低点，若次日开盘卖出，收益为'+pct(c.alt.result)+'。':'至原卖点，DIF未再跌破参考低点。');
       fill('case-exits',keys.map(k=>{

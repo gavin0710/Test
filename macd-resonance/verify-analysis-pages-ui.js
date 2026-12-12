@@ -44,6 +44,60 @@ module.exports=async function verifySuccessAnalysis(page,viewport){
   await page.setViewportSize(viewport);
  }
 
+ const re=frozen.risk.reentry;
+ for(const k of ['turn','recover','confirm','half']){
+  const tr=page.locator('#strategy-verdicts [data-study="'+k+'"]');
+  const delta=re.reports[k].common.ret-re.reports.base.common.ret;
+  assert((await tr.textContent()).includes((delta>0?'高':'低')+Math.abs(delta).toFixed(2)+'个百分点'));
+ }
+ await press(page.locator('[data-study="recover"] a'));await wait();
+ await page.locator('#re-plot svg').waitFor();
+ assert.equal(await page.locator('#re-case option').count(),6);
+ assert.equal(await page.locator('#re-case').inputValue(),'1-2021-09-30');
+ assert((await page.locator('#re-impact').textContent()).includes('低4.31个百分点'));
+ assert.equal(await page.locator('#re-pairs tr').count(),6);
+ for(const period of ['common','full'])for(const fees of ['gross','net']){
+  await page.locator('#re-period').selectOption(period);
+  await page.locator('#re-fees').selectOption(fees);
+  const benefit=period==='common'?(fees==='gross'?'高0.36':'高0.04'):'低';
+  assert((await page.locator('#re-verdict').textContent()).includes(benefit));
+  const rows=page.locator('#re-accounts tr');
+  assert.equal(await rows.count(),6);
+  for(const [j,k] of ['base','dif','turn','recover','confirm','half'].entries()){
+   const v=re.reports[k][period];
+   const row=await rows.nth(j).textContent();
+   for(const n of fees==='net'?[v.net,v.netDD]:[v.ret,v.dd])assert(row.includes(n.toFixed(2)+'%'));
+  }
+ }
+ await press(page.locator('#re-next'));await press(page.locator('#re-prev'));
+ await page.locator('#re-group').selectOption('all');
+ assert.equal(await page.locator('#re-case option').count(),59);
+ for(const rule of ['turn','recover']){
+  await page.locator('#re-rule').selectOption(rule);
+  const checked=await page.evaluate(({rule,items})=>{
+   const picker=document.getElementById('re-case');
+   return items.every(([id,e])=>{
+    picker.value=id;picker.dispatchEvent(new Event('change'));
+    const plot=document.querySelector('#re-plot svg');
+    const label=plot.getAttribute('aria-label');
+    return label.includes(e.sold.date)&&label.includes(e[rule].date)&&!plot.outerHTML.includes('NaN')&&
+      document.getElementById('re-leg').textContent.includes(e.returns[rule].toFixed(2)+'%');
+   });
+  },{rule,items:Object.entries(re.byId)});
+  assert(checked);
+ }
+ if(viewport.width<600){
+  await page.setViewportSize({width:320,height:730});
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Re-entry fits 320px');
+  await page.setViewportSize(viewport);
+ }
+ await page.locator('#re-case').selectOption('0-2008-02-27');
+ await press(page.locator('#re-original'));await wait();
+ assert.equal(await page.locator('#holding-case').inputValue(),'0-2008-02-27');
+ await press(page.locator('#reentry-from-case'));await wait();
+ assert.equal(await page.locator('#re-case').inputValue(),'0-2008-02-27');
+ await page.goto(base+'/analysis.html');await wait();
+ console.log('REENTRY_UI_PASS',viewport.width,'118 price charts, 4 account views, case links');
  await press(page.getByRole('link',{name:'26笔顶部卖点亏损复盘'}));await wait();
  assert.equal(await page.locator('#holding-case option').count(),26);
  assert.equal(await page.locator('#case-list tr').count(),26);

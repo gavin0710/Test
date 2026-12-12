@@ -359,3 +359,30 @@ body{font-size:16px;line-height:1.55}.wrap{padding-top:24px}h1{margin-bottom:8px
   .risk-table :is(td,th):first-child {max-width:106px;white-space:normal;line-height:1.5}
   #risk-view {font-size:14px}
 }
+
+.re-controls,.re-picker {display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}
+.reentry-page .caption {margin:10px 0 2px}
+.reentry-page .field {max-width:100%;min-width:0}
+.reentry-page .field select {min-width:0}
+.re-picker {justify-content:space-between;margin:13px 0}
+.re-picker select {font-variant-numeric:tabular-nums;min-width:0}
+.re-detail {display:grid;grid-template-columns:minmax(0,1fr) minmax(295px,31%);gap:22px;align-items:center}
+.re-detail>div {min-width:0}
+.re-plot {background:#fff;max-width:860px;margin:auto}
+.re-plot svg {display:block;width:100%}
+.re-detail aside {background:var(--wash);padding:8px 16px 15px;border-radius:10px;min-width:0}
+#re-leg>div {display:flex;align-items:baseline;justify-content:space-between;padding:9px 0;gap:5px;border-bottom:1px solid #d9e4dd;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+#re-leg b {color:var(--ink);font-size:16px}
+.reentry-page .holding-finding {margin:10px 0}
+.reentry-from-case,.re-detail a,.reentry-page .section-head a {font-weight:650;font-size:14px;line-height:2}
+.re-main th:first-child {box-shadow:1px 0 var(--line)}
+.re-main td[data-result] {font-weight:620}
+@media(max-width:850px){
+ .re-detail {grid-template-columns:minmax(0,1fr);gap:13px}
+ .re-controls,.re-picker {gap:6px 12px}
+ #re-case {width:100%;font-size:13px}
+ .re-controls .field {font-size:13px}
+ .re-controls .field select {font-size:14px}
+ .re-main td[data-result] {white-space:normal;min-width:88px;line-height:1.4}
+ .re-main th:first-child {min-width:72px}
+}

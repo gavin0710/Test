@@ -85,6 +85,7 @@ function evaluate(rows,histories,engines,budget,commonStart) {
     reports[key]={...summarize(trades,key),common:budget(histories,ledger,commonStart,'full'),
       full:budget(histories,ledger,histories[0][0][0],'full')};
   }
-  return {settings,reports,trades,after:afterBreak(trades,histories)};
+  return {settings,reports,trades,after:afterBreak(trades,histories),
+    reentry:require('./research-reentry.cjs').build(trades,histories,engines,commonStart)};
 }
 module.exports={evaluate,scan,summarize};
