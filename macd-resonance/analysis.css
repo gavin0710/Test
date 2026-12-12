@@ -336,3 +336,26 @@ body{font-size:16px;line-height:1.55}.wrap{padding-top:24px}h1{margin-bottom:8px
  .verdict-table th:nth-child(1) {width:32%}
  .verdict-table th:nth-child(2) {width:13%}
 }
+
+/* The paired sample and funded account use different denominators. */
+#risk .caption, #weekly .caption {margin:10px 0 4px}
+.risk-table :is(td,th) {font-variant-numeric:tabular-nums;white-space:nowrap}
+.risk-table :is(td,th):not(:first-child) {text-align:right}
+.risk-table [data-result="更差"] {color:#8b4625}
+.risk-table [data-result="更好"] {color:#14644b}
+.risk-list {max-height:340px;margin-top:10px;scrollbar-gutter:stable;border:1px solid var(--line);border-radius:8px}
+.risk-list thead th {position:sticky;top:0;z-index:2}
+.risk-list thead th:first-child {z-index:3}
+#risk-audit label {margin-top:10px}
+.risk-breakdown {display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.risk-breakdown div {display:grid;gap:6px;padding:13px 16px;background:var(--wash);border-radius:8px}
+.risk-breakdown span {font-size:13px;color:var(--muted);line-height:1.6}
+.risk-breakdown b {font-size:clamp(18px,2vw,24px);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#risk .field select {min-width:0}
+#risk .field {max-width:100%;flex-wrap:wrap}
+@media(max-width:680px){
+  .risk-breakdown {grid-template-columns:minmax(0,1fr);gap:8px}
+  .risk-table :is(td,th) {padding:9px 7px;font-size:12px}
+  .risk-table :is(td,th):first-child {max-width:106px;white-space:normal;line-height:1.5}
+  #risk-view {font-size:14px}
+}

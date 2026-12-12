@@ -36,17 +36,42 @@
       <div class="holding-charts"><figure><figcaption id="buy-caption"></figcaption><div id="buy-plot" class="holding-plot"></div></figure>
         <figure><figcaption id="sell-caption"></figcaption><div id="sell-plot" class="holding-plot"></div></figure></div>
       <p id="case-context" class="caption"></p>
+      <details class="rule-explanation" id="case-alternatives"><summary>这笔交易换一种退出规则会怎样？</summary>
+        <div class="table-scroll" tabindex="0"><table class="study-table risk-table"><thead><tr><th>退出规则</th><th>收盘触发</th><th>退出开盘</th><th>点位</th><th>收益</th><th>与原交易差值</th></tr></thead><tbody id="case-exits"></tbody></table></div>
+      </details>
       <details class="rule-explanation" id="case-directory"><summary>全部26笔明细</summary>
         <div class="table-scroll" tabindex="0"><table class="study-table"><thead><tr><th>指数／买入开盘</th><th>卖出开盘</th><th>持有交易日</th><th>收益</th></tr></thead><tbody id="case-list"></tbody></table></div>
       </details>
     </section>
-    <nav class="holding-study-links" aria-label="三项研究"><a href="#weekly">周线确认退出</a><a href="#capital">分次建仓</a><a href="#alert">低9预警</a></nav>
-    <section class="card inset" id="weekly"><h2>周线能筛掉误退吗？</h2>
-      <p class="comparison-note" id="stop-verdict" aria-live="polite"></p>
-      <p class="caption">原结构保护期结束后，日线DIF首次跌破最初参考低点，当晚只判断一次。周线方案要求最近已收完一周的DIF低于上周，触发后次日开盘退出。</p>
-      <div class="table-scroll" tabindex="0"><table class="study-table"><thead><tr><th>退出规则</th><th>提前退出</th><th>盈利／平仓</th><th>平均每笔</th><th>最差单笔</th></tr></thead><tbody id="stop-results"></tbody></table></div>
+    <nav class="holding-study-links" aria-label="持仓研究"><a href="#risk">退出规则对照</a><a href="#weekly">DIF破位复盘</a><a href="#capital">分次建仓</a><a href="#alert">低9预警</a></nav>
+    <section class="card inset" id="risk" aria-labelledby="risk-title">
+      <div class="section-head"><h2 id="risk-title">原结构保护结束后，要提前卖吗？</h2>
+        <label class="field">对照范围<select id="risk-view"><option value="common">账户 · 四指数共同历史</option><option value="full">账户 · 各指数发布起</option><option value="pairs">逐笔 · 同一批122笔</option></select></label></div>
+      <p class="comparison-note" id="risk-verdict" aria-live="polite"></p>
+      <div class="table-scroll" tabindex="0"><table class="study-table risk-table" id="risk-results"><thead></thead><tbody></tbody></table></div>
+      <p class="caption" id="risk-scope"></p>
+      <details class="rule-explanation" id="risk-rules"><summary>四种规则如何触发</summary>
+        <p class="caption">连续三根非绿柱或新买1结构取代旧结构后，原保护结束。四种规则从下一交易日起独立测试。收盘确认，次日开盘退出。原卖点优先，未提前触发沿用原退出。参数仅作历史探索，未加入正式信号。</p>
+        <dl class="terms" id="risk-definitions"></dl>
+      </details>
+      <details class="rule-explanation" id="risk-audit"><summary>哪些亏损减少了，哪些盈利被提前卖掉了？</summary>
+        <div class="table-scroll" tabindex="0"><table class="study-table risk-table"><thead><tr><th>规则</th><th>少亏或转盈</th><th>亏损加重</th><th>盈利减少或转亏</th><th>其中转亏</th><th>每笔收益差</th></tr></thead><tbody id="risk-effects"></tbody></table></div>
+        <p class="caption">逐笔比较26笔顶部退出亏损和69笔盈利。27笔原结构止损不变。每笔收益差按全部122笔等权计算。</p>
+        <label class="field">提前退出明细<select id="risk-rule"></select></label>
+        <div class="table-scroll risk-list" tabindex="0"><table class="study-table risk-table"><thead><tr><th>指数／买入</th><th>原保护结束</th><th>触发收盘日</th><th>退出开盘日</th><th>原收益</th><th>新收益</th></tr></thead><tbody id="risk-trades"></tbody></table></div>
+      </details>
+    </section>
+    <section class="card inset" id="weekly" aria-labelledby="dif-title">
+      <h2 id="dif-title">持续保留原 DIF 止损</h2>
+      <p class="comparison-note" id="stop-verdict"></p>
+      <div class="risk-breakdown" id="dif-groups"></div>
       <p id="stop-impact" class="holding-finding"></p>
-      <details class="rule-explanation"><summary>逐笔检查提前退出</summary><div class="table-scroll" tabindex="0"><table class="study-table"><thead><tr><th>指数／买入</th><th>日线触发</th><th>使用的周线收盘</th><th>次日退出</th><th>原收益</th><th>提前退出收益</th></tr></thead><tbody id="stop-list"></tbody></table></div></details>
+      <p class="caption" id="dif-duplicates"></p>
+      <details class="rule-explanation"><summary>加上周线确认，能否避免提前卖出？</summary>
+        <p class="caption" id="weekly-explain"></p>
+        <div class="table-scroll" tabindex="0"><table class="study-table risk-table"><thead><tr><th>退出规则</th><th>提前退出</th><th>盈利／平仓</th><th>平均每笔</th><th>最差单笔</th></tr></thead><tbody id="stop-results"></tbody></table></div>
+        <div class="table-scroll risk-list" tabindex="0"><table class="study-table risk-table"><thead><tr><th>指数／买入</th><th>日线触发</th><th>已收盘周线</th><th>次日退出</th><th>原收益</th><th>提前退出收益</th><th>多持有天数</th><th>期间最大跌幅</th></tr></thead><tbody id="stop-list"></tbody></table></div>
+      </details>
     </section>
     <section class="card inset" id="capital"><div class="section-head"><h2>要给第二个买1留仓位吗？</h2>
       <label class="field">账户起点<select id="budget-period"><option value="common">四指数共同历史</option><option value="full">各指数公开发布起</option></select></label></div>

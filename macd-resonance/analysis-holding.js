@@ -72,7 +72,7 @@ const HoldingView=(()=>{
         const close=data.windows[c[side]].find(b=>b[0]===signal)[4];
         el(side+'-caption').innerHTML='<h3>'+name+'图</h3><div><span>'+(buying?'买1确认':'顶部卖点')+'　'+signal+' 收盘 '+number(close)+'</span><strong>'+name+'　'+fill[0]+' 开盘 '+number(fill[1])+'</strong></div>';
       }
-      el('case-context').textContent=data.indices[c.index]+' · 底钝化 '+c.watch+' · '+(c.nine?'确认前低9 '+c.nine:'确认前无低9')+'。'+(c.alt?'日线额外退出触发于'+c.alt.date+'，按下一交易日开盘测算收益为'+pct(c.alt.result)+'。':'原持仓期间未触发本次测试的额外退出。');
+      caseExits(c);
       for(const button of el('case-list').querySelectorAll('button')) {
         if(button.dataset.case===c.id)button.setAttribute('aria-current','true');else button.removeAttribute('aria-current');
       }
@@ -88,13 +88,87 @@ const HoldingView=(()=>{
     select.addEventListener('change',detail);
     for(const [id,delta] of [['holding-prev',-1],['holding-next',1]])el(id).addEventListener('click',()=>{select.selectedIndex+=delta;detail();});
     const observer=new ResizeObserver(draw);observer.observe(el('buy-plot'));observer.observe(el('sell-plot'));
-    const g=data.groups.all, keys=['original','daily','weekly'],stopNames=['原结构退出','日线额外退出','日线触发＋周线DIF向下'];
-    el('stop-results').innerHTML=keys.map((k,i)=>{const s=g.stops[k];return row([stopNames[i],s.changed,s.wins+' / '+s.n,pct(s.mean),pct(s.worst)]);}).join('');
-    const w=g.stops.weekly;
-    const stopVerdict=AnalysisVerdict.compare(g.stops.original.mean,w.mean);
-    AnalysisVerdict.show(el('stop-verdict'),stopVerdict.label,'周线确认后提前退出，平均每笔收益比原退出'+stopVerdict.gap+'。');
-    el('stop-impact').textContent='周线确认保留了'+w.changed+' / '+g.stops.daily.changed+'笔提前退出，其中'+w.improved+'笔改善、'+w.worse+'笔变差。';
-    el('stop-list').innerHTML=data.decisions.map(t=>row([esc(data.indices[t.index])+'　'+t.entry,t.date,t.week+' '+(t.down?'↓':'↑'),t.next,pct(t.original),pct(t.result)])).join('');
+    const {trades,reports,after,settings}=data.risk;
+    const names={base:'现行策略',dif:'原 DIF 止损',price:'价格止损',time:'时间止损',trail:'移动止盈'};
+    const keys=Object.keys(names),variants=keys.slice(1),ref=reports.base,dif=reports.dif;
+    const definitions={
+      dif:'日线 DIF 首次跌破买1结构原参考低点。',
+      price:'收盘跌破本轮绿柱首日至买1确认日（含）的最低价。',
+      time:'只在保护结束后的第'+settings.sessions+'个交易日检查一次，收盘低于买入开盘价就退出。',
+      trail:'自买入起，最高收盘浮盈达到'+settings.armPct+'%后，收盘回吐峰值浮盈的'+settings.givebackPct+'%或更多时退出。'
+    };
+    const byId=new Map(trades.map(t=>[t.id,t]));
+    const gap=(value,base)=>signed(value-base)+' 个百分点';
+    const fill=(id,items)=>{el(id).innerHTML=items.map(row).join('');};
+    el('risk-definitions').innerHTML=variants.map(k=>'<div><dt>'+names[k]+'</dt><dd>'+definitions[k]+'</dd></div>').join('');
+    function caseExits(c) {
+      const t=byId.get(c.id);
+      el('case-context').textContent=data.indices[c.index]+' · 底钝化 '+c.watch+' · '+(c.nine?'低9 '+c.nine:'确认前无低9')+'。'+
+        t.release+' 连续三根红柱，原保护结束。'+(c.alt?c.alt.date+' DIF跌破参考低点，若次日开盘卖出，收益为'+pct(c.alt.result)+'。':'至原卖点，DIF未再跌破参考低点。');
+      fill('case-exits',keys.map(k=>{
+        const v=t.tests[k];
+        return v?[names[k],v.date,v.next,number(v.price),pct(v.result),gap(v.result,c.net)]:
+          [names[k],k==='base'?c.sellSignal:'未提前触发',c.exit[0],number(c.exit[1]),pct(c.net),'—'];
+      }));
+    }
+    function compareExits() {
+      const view=el('risk-view').value,paired=view==='pairs';
+      const value=k=>paired?reports[k].mean:reports[k][view].ret;
+      const base=value('base'),table=el('risk-results');
+      const headings=paired?['平均每笔','盈利／平仓','最差单笔','提前退出']:['累计收益','最大回撤','平均仓位','买入笔数'];
+      table.tHead.innerHTML='<tr>'+['规则','收益结论','相对现行',...headings].map(s=>'<th scope="col">'+s+'</th>').join('')+'</tr>';
+      table.tBodies[0].innerHTML=keys.map(k=>{
+        const v=reports[k],a=v[view],r=AnalysisVerdict.compare(base,value(k));
+        const label=k==='base'?'基准':r.label;
+        const stats=paired?[v.wins+' / '+v.n,pct(v.worst),v.changed]:[pct(a.maxDD),number(a.exposure,1)+'%',a.trades];
+        return row([names[k],'<strong data-result="'+label+'">'+label+'</strong>',k==='base'?'—':gap(value(k),base),pct(value(k)),...stats]);
+      }).join('');
+      const winners=variants.filter(k=>value(k)>base+1e-10);
+      const lead=winners.length?winners.map(k=>names[k]).join('、')+'更好':'四种方案收益都更差';
+      const note=paired?'移动止盈把盈利笔数从'+ref.wins+'笔提高到'+reports.trail.wins+'笔，但平均每笔收益'+AnalysisVerdict.compare(base,value('trail')).gap+'。':
+        view==='common'?'时间止损的收益最接近现行策略。移动止盈的结论随账户起点改变。':
+        '移动止盈的优势主要来自创业板指。改从四指数共同历史起算，收益低于现行策略。';
+      AnalysisVerdict.show(el('risk-verdict'),lead,note);
+      el('risk-scope').textContent=paired?'相同的122笔已平仓买1，逐笔等权。另有3笔未平仓。不同持仓可能重叠。':
+        ref[view].start+' 至 '+ref[view].end+'。四指数各占初始资金25%，每次用足该指数可用资金。持有时跳过同指数新买点，退出后可再买入。期末持仓按收盘估值。';
+      el('risk-scope').textContent+=' 指数模拟，未扣费用及滑点。';
+    }
+    el('risk-view').addEventListener('change',compareExits);compareExits();
+    fill('risk-effects',variants.map(k=>{
+      const v=reports[k];return [names[k],v.saved,v.deepened,v.cut,v.flipped,gap(v.mean,ref.mean)];
+    }));
+    const rule=el('risk-rule');
+    for(const k of variants)rule.add(new Option(names[k]+' · '+reports[k].changed+'笔',k));
+    function decisions() {
+      const k=rule.value;
+      fill('risk-trades',trades.filter(t=>t.exit&&t.tests[k]).sort((a,b)=>a.tests[k].date.localeCompare(b.tests[k].date)).map(t=>{
+        const v=t.tests[k];
+        return [esc(data.indices[t.index])+'　'+t.entry,t.release,v.date,v.next,pct(t.result),pct(v.result)];
+      }));
+      el('risk-trades').closest('.table-scroll').scrollTop=0;
+    }
+    rule.addEventListener('change',decisions);decisions();
+    const g=data.groups.all,stopNames=['原结构退出','持续保留原 DIF 止损','加周线确认'];
+    fill('stop-results',['original','daily','weekly'].map((k,i)=>{
+      const s=g.stops[k];return [stopNames[i],s.changed,s.wins+' / '+s.n,pct(s.mean),pct(s.worst)];
+    }));
+    const verdict=AnalysisVerdict.compare(ref.mean,dif.mean);
+    AnalysisVerdict.show(el('stop-verdict'),verdict.label,'同一批'+ref.n+'笔交易，平均每笔从'+pct(ref.mean)+'降至'+pct(dif.mean)+'，'+verdict.gap+'。其中'+number(100*dif.winnerImpact/(dif.mean-ref.mean),1)+'%的差额来自原盈利交易。');
+    const lossGroup=trades.filter(t=>t.type==='topSell'&&t.result<0);
+    const winGroup=trades.filter(t=>t.result>0);
+    const mean=(a,changed)=>pct(a.reduce((sum,t)=>sum+(changed&&t.tests.dif?t.tests.dif.result:t.result),0)/a.length);
+    const group=(title,set,explain)=>'<div><span>'+title+' · 平均每笔</span><b>'+mean(set,false)+' → '+mean(set,true)+'</b><span>'+explain+'</span></div>';
+    el('dif-groups').innerHTML=group(lossGroup.length+'笔顶部退出亏损',lossGroup,
+      dif.saved+'笔少亏，'+dif.deepened+'笔多亏，'+(lossGroup.length-dif.deepened-dif.saved)+'笔不变。')+
+      group(winGroup.length+'笔原本盈利',winGroup,dif.cut+'笔收益减少，其中'+dif.flipped+'笔转亏。另有'+scope.stops+'笔结构止损不受影响。');
+    el('stop-impact').textContent='在'+dif.changed+'笔破位交易中，'+after.better+'笔按原规则等到卖点的收益更高。等待时间中位数为'+after.medianDays+'个交易日。从破位次日开盘算到原退出，期间最大跌幅的中位数为'+number(-after.medianAdverse)+'%，最深达'+number(-after.worstAdverse)+'%。';
+    el('dif-duplicates').textContent='同一指数同一天的破位合并后共'+after.events+'次，其中'+after.betterEvents+'次继续持有的结果更好。持仓有重叠，不能当作独立的抄底信号。';
+    el('weekly-explain').textContent='未能改善。破位当晚只检查一次，最近已收盘周线的 DIF 低于上周才退出。'+g.stops.weekly.changed+'笔全部符合，结果与单用日线相同。';
+    const paths=new Map(after.paths.map(p=>[p.id,p]));
+    fill('stop-list',data.decisions.map(t=>{
+      const trade=trades.find(z=>z.index===t.index&&z.entry===t.entry),p=paths.get(trade.id);
+      return [esc(data.indices[t.index])+'　'+t.entry,t.date,t.week+' '+(t.down?'↓':'↑'),t.next,pct(t.original),pct(t.result),p.days,pct(p.adverse)];
+    }));
     function capital() {
       const b=data.budgets[el('budget-period').value], names={full:'首次买1全仓',split:'首笔半仓＋第二个买1补足',half:'首次买1半仓，余款持现'};
       el('budget-scope').textContent=b.full.start+' 至 '+b.full.end+'。四指数各占初始资金25%，期末按收盘计入未平仓持仓。';
@@ -111,7 +185,7 @@ const HoldingView=(()=>{
     el('alert-pnl').textContent='仍按买1入场并持有至原退出，有预警组盈利 '+a.alertedWins+' / '+a.alertedClosed+'，无预警组盈利 '+a.unalertedWins+' / '+a.unalertedClosed+'。两组来自不同交易，不能据此推算提前买的收益差。';
     el('alert-indices').innerHTML=data.indices.map((name,i)=>{const z=data.groups[i].alert;return row([esc(name),z.alertedBuys+' / '+z.buys,z.alertedBuys+' / '+z.alerts,z.median===null?'—':z.median+'天']);}).join('');
     detail();
-    if(['#weekly','#capital','#alert'].includes(location.hash))requestAnimationFrame(()=>el(location.hash.slice(1)).scrollIntoView());
+    if(['#risk','#weekly','#capital','#alert'].includes(location.hash))requestAnimationFrame(()=>el(location.hash.slice(1)).scrollIntoView());
   }
   return {mount,chart};
 })();
