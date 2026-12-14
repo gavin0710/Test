@@ -1,5 +1,18 @@
 # 指数共振看板｜任务交接摘要
 
+## 2026-12-14 周度巡检（北京时间跨至12月15日）
+
+- 已读最新 START_HERE、HANDOFF、README 和最近100条Actions，接手时无打开PR。输入基线 [`0679fbe`](https://github.com/gavin0710/Test/commit/0679fbea537e1b6dd2dfc67f89a5206bbf3f5e34)，原正式部署已变为 `dpl_B6g8YBNt2DnWdTjBGoDVZv2eMqgo`，READY；不能沿用上节 `dpl_Ft62mMCrVe57hiLTHNYmzmsfUPt9` 当作现网。对照[上交所](https://www.sse.com.cn/disclosure/dealinstruc/closed/c/c_20251222_10802510.shtml)与[深交所](https://www.szse.cn/disclosure/notice/general/t20251222_618087.html)2026休市安排，最近已结束交易日为 **12月14日**，12月12—13日周末休市，12月15日凌晨尚未开市。
+- **真实行情完整**：四指数15/60/90/120分钟均至 **2026-12-14 15:00**，日线至 **12月14日**，已完成周线至 **12月11日**。5月25日起139个交易日，每指2224/556/417/278根分钟线；逐个标准15分钟时点核对无缺柱或多柱。上次巡检的每指2144根分钟线OHLC逐根保持原值，各新增80根。原始长日线/周线文件止于12月11日，日线与latest合并后到14日，本周未完成周线不作正式信号。
+- **真实schedule存在，覆盖仍稀疏**：[12月14日采集](https://github.com/gavin0710/Test/actions/runs/49315438717)由schedule于北京时间22:57:51启动，23:01:34生成16/16序列，失败数0。[周度长历史](https://github.com/gavin0710/Test/actions/runs/49254727347)同为schedule，于17:29:34启动并成功。12月7—14日仅6条常规采集schedule记录（5成功、1失败），不能声称每15分钟覆盖。两既有工作流均active，cron、权限和队列均未改。
+- **修复一处真实发布阻断**：[12月10日失败记录](https://github.com/gavin0710/Test/actions/runs/48573419846/job/149247345699)已成功取数并重算，却在 `verify-early-analysis.js:50` 因 `false !== undefined` 停止推送。原因是退出信号位于归档末根、尚无下一根开盘时，测试的“可见”判断返回undefined；研究模型正确返回未完成false。以真实上证15分钟2026-09-01 10:30退出当根截断复现同一误报。仅将测试可见性统一为布尔值，增加20组真实序列退出当根/下一开盘两端共40项检查；没有改交易引擎、研究模型、采集器、行情价格或工作流。
+- [PR #41](https://github.com/gavin0710/Test/pull/41)已合并为 `05718eb0b1cc2e8a5d4bffebb6173c379512fa16`。[PR桌面/手机回归](https://github.com/gavin0710/Test/actions/runs/49329448896)及[合并后回归](https://github.com/gavin0710/Test/actions/runs/49329923038)通过。随后在原采集工作流发起一次[实际取数与发布复验](https://github.com/gavin0710/Test/actions/runs/49330052344)，明确为workflow_dispatch而非schedule，16/16源均可用、重算与40项边界检查通过、成功推送 `4f481620518984b1df0b0a9d61f98cf714d2fa6f`。这不是重跑旧失败SHA，也没有另建任务。12月10日行情已由后续滚动采集补齐，当前不存在该日缺口。
+- **最终输入与验证口径**：统计归档生成于 **北京时间2026-12-15 00:06**，实际行情仍截至14日收盘，492个MACD信号。实际复验时东方财富主源恢复，替换了此前腾讯备用快照，日线4根与周线26根有0.01点以内的OHLC精度差异，DIF等数值随之重算；24组事件类型/时点/结构ID及交易配对未变，分钟OHLC未变。两批输入commit、哈希和差异明细均保留在[本轮证据](./data/maintenance-20261214.json)，不把两批JSON说成逐字节相同。初始快照7321条引擎断言，最终快照10447条，差异来自主源近期日线1198根与备用500根的输入长度，不能混为同一轮输入。
+- 对最终 `4f48162` 的[完整GitHub验收](https://github.com/gavin0710/Test/actions/runs/49330747464)通过：10447项引擎断言、24组真实历史账本、492信号与前瞻研究、40项真实退出边界、1500×960桌面、390×844手机、320px布局、四图六周期同步历史与纠错复盘。账本为301个买1结构、264个完成单元交易段、67个未退出单元；不是资金账户回测。本地7项采集、访问控制和真实归档排队发布回归也通过。
+- **正式站登录后验收仍未完成**：北京时间12月14日23:59实查首页为密码入口HTTP 200，latest及history 15/101/102均HTTP 401，返回“请先输入访问密码”。浏览器也无有效会话，当前环境无 `MACD_SITE_PASSWORD`；[最近生产验收](https://github.com/gavin0710/Test/actions/runs/48927024198/job/150479892875)日志确认secret为空、正式桌面/手机步骤跳过。没有绕过密码，不能将归档浏览器验收宣称为登录后的正式接口或正式四图验收。近7天Vercel错误聚类未返回错误，不替代这一步。
+- **新增生产源码差异待接续**：12月12日22:36 UTC部署的现网含44个source文件，而当前master运行时清单为41个。排除两份按设计动态读取的JSON后，有6处运行文件不一致：`analysis.html`、`analysis-forward.html`、`analysis-second.html`、`analysis-holding.html`、`analysis-holding.js`、`lib/analysis-resources.cjs`；现网另有master不存在的 `analysis-breadth.html`、`analysis-paths.html`、`analysis-recovery.html`。部署无Git SHA元信息；源UID、双方SHA-1见证据。主看板index、行情API和认证代码一致。未擅自回滚或覆盖这些研究页面，不能声称生产所有文件等于master。
+- 本轮修复只在测试/发布校验环节生效，**无需Vercel重部署**；原域名、访问保护、四指数六周期和策略参数保持原样。下一步安全配置既有登录凭据后补验正式受保护接口与两端四图；再次发布前先从当前部署恢复上述研究差异到隔离分支、核对口径并提交验收，避免用旧41文件或早期3文件清单覆盖现网44文件；继续观察真实schedule启动延迟和收盘补齐。
+
 ## 2026-12-11（洛杉矶）· DIF 破位后的独立新买1
 
 新增[新买1筛选和加仓对照](https://macd-resonance-monitor.vercel.app/analysis-second.html)，从[成功率研究](https://macd-resonance-monitor.vercel.app/analysis.html)、原26笔和买回页可进。展示76组独立新买1的买卖图，含41组破位后新买1、22组破位后的首个新买1，三种口径可切换。原26笔与交易信号、低9前瞻登记和行情接口不变。持仓研究仍用2026-11-30固定档，按12月11日归档复核未增加已平仓买1或首次破位。样本、成交规则与复现入口见 [README](./README.md#dif-破位与新买1)。

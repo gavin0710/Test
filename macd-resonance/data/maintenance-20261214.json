@@ -1,0 +1,1246 @@
+{
+  "schema": 2,
+  "checkedAtUtc": "2026-12-14 16:10:28 UTC",
+  "baselineCommit": "0679fbea537e1b6dd2dfc67f89a5206bbf3f5e34",
+  "finalDataCommit": "4f481620518984b1df0b0a9d61f98cf714d2fa6f",
+  "calendar": {
+    "urls": [
+      "https://www.sse.com.cn/disclosure/dealinstruc/closed/c/c_20251222_10802510.shtml",
+      "https://www.szse.cn/disclosure/notice/general/t20251222_618087.html"
+    ],
+    "lastCompletedTradingDayBeijing": "2026-12-14",
+    "lastCompletedWeek": "2026-12-11",
+    "weekendDays": [
+      "2026-12-12",
+      "2026-12-13"
+    ],
+    "minuteWindow": {
+      "from": "2026-05-25",
+      "to": "2026-12-14",
+      "sessions": 139,
+      "barsPerIndex": 2224,
+      "checkedAll16StandardTimesPerSession": true,
+      "missing": [],
+      "unexpected": []
+    }
+  },
+  "inputs": {
+    "initial": {
+      "asOf": "2026-12-14T23:01",
+      "coverage": [
+        {
+          "period": "15",
+          "index": 0,
+          "from": "2026-05-25T09:45",
+          "to": "2026-12-14T15:00",
+          "bars": 2224,
+          "sessions": 139
+        },
+        {
+          "period": "15",
+          "index": 1,
+          "from": "2026-05-25T09:45",
+          "to": "2026-12-14T15:00",
+          "bars": 2224,
+          "sessions": 139
+        },
+        {
+          "period": "15",
+          "index": 2,
+          "from": "2026-05-25T09:45",
+          "to": "2026-12-14T15:00",
+          "bars": 2224,
+          "sessions": 139
+        },
+        {
+          "period": "15",
+          "index": 3,
+          "from": "2026-05-25T09:45",
+          "to": "2026-12-14T15:00",
+          "bars": 2224,
+          "sessions": 139
+        },
+        {
+          "period": "60",
+          "index": 0,
+          "from": "2026-05-25T10:30",
+          "to": "2026-12-14T15:00",
+          "bars": 556,
+          "sessions": 139
+        },
+        {
+          "period": "60",
+          "index": 1,
+          "from": "2026-05-25T10:30",
+          "to": "2026-12-14T15:00",
+          "bars": 556,
+          "sessions": 139
+        },
+        {
+          "period": "60",
+          "index": 2,
+          "from": "2026-05-25T10:30",
+          "to": "2026-12-14T15:00",
+          "bars": 556,
+          "sessions": 139
+        },
+        {
+          "period": "60",
+          "index": 3,
+          "from": "2026-05-25T10:30",
+          "to": "2026-12-14T15:00",
+          "bars": 556,
+          "sessions": 139
+        },
+        {
+          "period": "90",
+          "index": 0,
+          "from": "2026-05-25T11:00",
+          "to": "2026-12-14T15:00",
+          "bars": 417,
+          "sessions": 139
+        },
+        {
+          "period": "90",
+          "index": 1,
+          "from": "2026-05-25T11:00",
+          "to": "2026-12-14T15:00",
+          "bars": 417,
+          "sessions": 139
+        },
+        {
+          "period": "90",
+          "index": 2,
+          "from": "2026-05-25T11:00",
+          "to": "2026-12-14T15:00",
+          "bars": 417,
+          "sessions": 139
+        },
+        {
+          "period": "90",
+          "index": 3,
+          "from": "2026-05-25T11:00",
+          "to": "2026-12-14T15:00",
+          "bars": 417,
+          "sessions": 139
+        },
+        {
+          "period": "120",
+          "index": 0,
+          "from": "2026-05-25T11:30",
+          "to": "2026-12-14T15:00",
+          "bars": 278,
+          "sessions": 139
+        },
+        {
+          "period": "120",
+          "index": 1,
+          "from": "2026-05-25T11:30",
+          "to": "2026-12-14T15:00",
+          "bars": 278,
+          "sessions": 139
+        },
+        {
+          "period": "120",
+          "index": 2,
+          "from": "2026-05-25T11:30",
+          "to": "2026-12-14T15:00",
+          "bars": 278,
+          "sessions": 139
+        },
+        {
+          "period": "120",
+          "index": 3,
+          "from": "2026-05-25T11:30",
+          "to": "2026-12-14T15:00",
+          "bars": 278,
+          "sessions": 139
+        },
+        {
+          "period": "D",
+          "index": 0,
+          "from": "1990-12-19",
+          "to": "2026-12-14",
+          "bars": 8784,
+          "sessions": 8784
+        },
+        {
+          "period": "D",
+          "index": 1,
+          "from": "1991-04-03",
+          "to": "2026-12-14",
+          "bars": 8737,
+          "sessions": 8737
+        },
+        {
+          "period": "D",
+          "index": 2,
+          "from": "2010-06-01",
+          "to": "2026-12-14",
+          "bars": 4016,
+          "sessions": 4016
+        },
+        {
+          "period": "D",
+          "index": 3,
+          "from": "2019-12-31",
+          "to": "2026-12-14",
+          "bars": 1685,
+          "sessions": 1685
+        },
+        {
+          "period": "W",
+          "index": 0,
+          "from": "1990-12-21",
+          "to": "2026-12-11",
+          "bars": 1827,
+          "sessions": 1827
+        },
+        {
+          "period": "W",
+          "index": 1,
+          "from": "1991-04-06",
+          "to": "2026-12-11",
+          "bars": 1809,
+          "sessions": 1809
+        },
+        {
+          "period": "W",
+          "index": 2,
+          "from": "2010-06-04",
+          "to": "2026-12-11",
+          "bars": 847,
+          "sessions": 847
+        },
+        {
+          "period": "W",
+          "index": 3,
+          "from": "2020-01-03",
+          "to": "2026-12-11",
+          "bars": 356,
+          "sessions": 356
+        }
+      ],
+      "sources": [
+        {
+          "file": "data/latest.json",
+          "generatedAt": "2026-12-14T15:01:34.615630+00:00",
+          "sha256": "ba7a9bf8127aed08dfb00813e171b587ca9414397c0823c99bb6fd20640b0dfa"
+        },
+        {
+          "file": "data/history-15.json",
+          "generatedAt": "2026-12-14T15:01:34.636282+00:00",
+          "sha256": "18dc55f666aac1f53132803b97bb9295172e363426c487d7658abb8179bbaf02"
+        },
+        {
+          "file": "data/history-101.json",
+          "generatedAt": "2026-12-14T09:33:24.980406+00:00",
+          "sha256": "cba58e4cb4c34ad632915d1a05272b783ccbaf5fa580096bb3ecc5ea314cdd33"
+        },
+        {
+          "file": "data/history-102.json",
+          "generatedAt": "2026-12-14T09:33:49.067113+00:00",
+          "sha256": "61073a6651b2affa2853ebc61a80e627e5f9d377b2d77f3b9a9d8cf5886b5bd6"
+        }
+      ],
+      "analysisSha256": "0ea5d5c30fa2e3b18498367c27c80a2d8180f2b5c3200055162c912a1c148496"
+    },
+    "final": {
+      "asOf": "2026-12-15T00:06",
+      "coverage": [
+        {
+          "period": "15",
+          "index": 0,
+          "from": "2026-05-25T09:45",
+          "to": "2026-12-14T15:00",
+          "bars": 2224,
+          "sessions": 139
+        },
+        {
+          "period": "15",
+          "index": 1,
+          "from": "2026-05-25T09:45",
+          "to": "2026-12-14T15:00",
+          "bars": 2224,
+          "sessions": 139
+        },
+        {
+          "period": "15",
+          "index": 2,
+          "from": "2026-05-25T09:45",
+          "to": "2026-12-14T15:00",
+          "bars": 2224,
+          "sessions": 139
+        },
+        {
+          "period": "15",
+          "index": 3,
+          "from": "2026-05-25T09:45",
+          "to": "2026-12-14T15:00",
+          "bars": 2224,
+          "sessions": 139
+        },
+        {
+          "period": "60",
+          "index": 0,
+          "from": "2026-05-25T10:30",
+          "to": "2026-12-14T15:00",
+          "bars": 556,
+          "sessions": 139
+        },
+        {
+          "period": "60",
+          "index": 1,
+          "from": "2026-05-25T10:30",
+          "to": "2026-12-14T15:00",
+          "bars": 556,
+          "sessions": 139
+        },
+        {
+          "period": "60",
+          "index": 2,
+          "from": "2026-05-25T10:30",
+          "to": "2026-12-14T15:00",
+          "bars": 556,
+          "sessions": 139
+        },
+        {
+          "period": "60",
+          "index": 3,
+          "from": "2026-05-25T10:30",
+          "to": "2026-12-14T15:00",
+          "bars": 556,
+          "sessions": 139
+        },
+        {
+          "period": "90",
+          "index": 0,
+          "from": "2026-05-25T11:00",
+          "to": "2026-12-14T15:00",
+          "bars": 417,
+          "sessions": 139
+        },
+        {
+          "period": "90",
+          "index": 1,
+          "from": "2026-05-25T11:00",
+          "to": "2026-12-14T15:00",
+          "bars": 417,
+          "sessions": 139
+        },
+        {
+          "period": "90",
+          "index": 2,
+          "from": "2026-05-25T11:00",
+          "to": "2026-12-14T15:00",
+          "bars": 417,
+          "sessions": 139
+        },
+        {
+          "period": "90",
+          "index": 3,
+          "from": "2026-05-25T11:00",
+          "to": "2026-12-14T15:00",
+          "bars": 417,
+          "sessions": 139
+        },
+        {
+          "period": "120",
+          "index": 0,
+          "from": "2026-05-25T11:30",
+          "to": "2026-12-14T15:00",
+          "bars": 278,
+          "sessions": 139
+        },
+        {
+          "period": "120",
+          "index": 1,
+          "from": "2026-05-25T11:30",
+          "to": "2026-12-14T15:00",
+          "bars": 278,
+          "sessions": 139
+        },
+        {
+          "period": "120",
+          "index": 2,
+          "from": "2026-05-25T11:30",
+          "to": "2026-12-14T15:00",
+          "bars": 278,
+          "sessions": 139
+        },
+        {
+          "period": "120",
+          "index": 3,
+          "from": "2026-05-25T11:30",
+          "to": "2026-12-14T15:00",
+          "bars": 278,
+          "sessions": 139
+        },
+        {
+          "period": "D",
+          "index": 0,
+          "from": "1990-12-19",
+          "to": "2026-12-14",
+          "bars": 8784,
+          "sessions": 8784
+        },
+        {
+          "period": "D",
+          "index": 1,
+          "from": "1991-04-03",
+          "to": "2026-12-14",
+          "bars": 8737,
+          "sessions": 8737
+        },
+        {
+          "period": "D",
+          "index": 2,
+          "from": "2010-06-01",
+          "to": "2026-12-14",
+          "bars": 4016,
+          "sessions": 4016
+        },
+        {
+          "period": "D",
+          "index": 3,
+          "from": "2019-12-31",
+          "to": "2026-12-14",
+          "bars": 1685,
+          "sessions": 1685
+        },
+        {
+          "period": "W",
+          "index": 0,
+          "from": "1990-12-21",
+          "to": "2026-12-11",
+          "bars": 1827,
+          "sessions": 1827
+        },
+        {
+          "period": "W",
+          "index": 1,
+          "from": "1991-04-06",
+          "to": "2026-12-11",
+          "bars": 1809,
+          "sessions": 1809
+        },
+        {
+          "period": "W",
+          "index": 2,
+          "from": "2010-06-04",
+          "to": "2026-12-11",
+          "bars": 847,
+          "sessions": 847
+        },
+        {
+          "period": "W",
+          "index": 3,
+          "from": "2020-01-03",
+          "to": "2026-12-11",
+          "bars": 356,
+          "sessions": 356
+        }
+      ],
+      "sources": [
+        {
+          "file": "data/latest.json",
+          "generatedAt": "2026-12-14T16:06:05.327185+00:00",
+          "sha256": "ea4ba74cb0845ad6732bc511c2eb105f022242186df483ddbd2a28f40d444daf"
+        },
+        {
+          "file": "data/history-15.json",
+          "generatedAt": "2026-12-14T15:01:34.636282+00:00",
+          "sha256": "18dc55f666aac1f53132803b97bb9295172e363426c487d7658abb8179bbaf02"
+        },
+        {
+          "file": "data/history-101.json",
+          "generatedAt": "2026-12-14T09:33:24.980406+00:00",
+          "sha256": "cba58e4cb4c34ad632915d1a05272b783ccbaf5fa580096bb3ecc5ea314cdd33"
+        },
+        {
+          "file": "data/history-102.json",
+          "generatedAt": "2026-12-14T09:33:49.067113+00:00",
+          "sha256": "61073a6651b2affa2853ebc61a80e627e5f9d377b2d77f3b9a9d8cf5886b5bd6"
+        }
+      ],
+      "analysisSha256": "3d26ad6d21d877f78e49f774e2be7354d02cb22f369f3eef9a7e30174bd80db5"
+    },
+    "providerDifference": [
+      {
+        "index": 0,
+        "period": "D",
+        "before": 8784,
+        "after": 8784,
+        "changed": 1,
+        "from": "2026-02-11",
+        "to": "2026-02-11",
+        "maxOhlcDelta": 0.010000000000218279,
+        "maxCloseDelta": 0.010000000000218279,
+        "examples": [
+          {
+            "before": {
+              "t": "2026-02-11",
+              "o": 4124.43,
+              "c": 4131.98,
+              "h": 4142.56,
+              "l": 4122.43
+            },
+            "after": {
+              "t": "2026-02-11",
+              "o": 4124.43,
+              "c": 4131.99,
+              "h": 4142.56,
+              "l": 4122.43
+            }
+          }
+        ],
+        "eventsEqual": false,
+        "beforeTrades": 56,
+        "afterTrades": 56
+      },
+      {
+        "index": 0,
+        "period": "W",
+        "before": 1827,
+        "after": 1827,
+        "changed": 0,
+        "maxOhlcDelta": 0,
+        "maxCloseDelta": 0,
+        "examples": [],
+        "eventsEqual": true,
+        "beforeTrades": 9,
+        "afterTrades": 9
+      },
+      {
+        "index": 1,
+        "period": "D",
+        "before": 8737,
+        "after": 8737,
+        "changed": 1,
+        "from": "2025-05-21",
+        "to": "2025-05-21",
+        "maxOhlcDelta": 0.010000000000218279,
+        "maxCloseDelta": 0,
+        "examples": [
+          {
+            "before": {
+              "t": "2025-05-21",
+              "o": 10246.52,
+              "c": 10294.22,
+              "h": 10325.92,
+              "l": 10243.18
+            },
+            "after": {
+              "t": "2025-05-21",
+              "o": 10246.52,
+              "c": 10294.22,
+              "h": 10325.93,
+              "l": 10243.18
+            }
+          }
+        ],
+        "eventsEqual": true,
+        "beforeTrades": 60,
+        "afterTrades": 60
+      },
+      {
+        "index": 1,
+        "period": "W",
+        "before": 1809,
+        "after": 1809,
+        "changed": 3,
+        "from": "2020-03-13",
+        "to": "2025-05-23",
+        "maxOhlcDelta": 0.010000000000218279,
+        "maxCloseDelta": 0.00999999999839929,
+        "examples": [
+          {
+            "before": {
+              "t": "2020-03-13",
+              "o": 11363.79,
+              "c": 10831.12,
+              "h": 11444.78,
+              "l": 10380.17
+            },
+            "after": {
+              "t": "2020-03-13",
+              "o": 11363.79,
+              "c": 10831.13,
+              "h": 11444.78,
+              "l": 10380.17
+            }
+          },
+          {
+            "before": {
+              "t": "2020-03-20",
+              "o": 10867.66,
+              "c": 10150.12,
+              "h": 10867.66,
+              "l": 9719.49
+            },
+            "after": {
+              "t": "2020-03-20",
+              "o": 10867.66,
+              "c": 10150.13,
+              "h": 10867.66,
+              "l": 9719.49
+            }
+          }
+        ],
+        "eventsEqual": false,
+        "beforeTrades": 11,
+        "afterTrades": 11
+      },
+      {
+        "index": 2,
+        "period": "D",
+        "before": 4016,
+        "after": 4016,
+        "changed": 1,
+        "from": "2025-06-05",
+        "to": "2025-06-05",
+        "maxOhlcDelta": 0.009999999999763531,
+        "maxCloseDelta": 0.009999999999763531,
+        "examples": [
+          {
+            "before": {
+              "t": "2025-06-05",
+              "o": 2026.63,
+              "c": 2048.61,
+              "h": 2053.56,
+              "l": 2014.44
+            },
+            "after": {
+              "t": "2025-06-05",
+              "o": 2026.63,
+              "c": 2048.62,
+              "h": 2053.56,
+              "l": 2014.44
+            }
+          }
+        ],
+        "eventsEqual": false,
+        "beforeTrades": 24,
+        "afterTrades": 24
+      },
+      {
+        "index": 2,
+        "period": "W",
+        "before": 847,
+        "after": 847,
+        "changed": 0,
+        "maxOhlcDelta": 0,
+        "maxCloseDelta": 0,
+        "examples": [],
+        "eventsEqual": true,
+        "beforeTrades": 7,
+        "afterTrades": 7
+      },
+      {
+        "index": 3,
+        "period": "D",
+        "before": 1685,
+        "after": 1685,
+        "changed": 1,
+        "from": "2025-03-18",
+        "to": "2025-03-18",
+        "maxOhlcDelta": 0.009999999999990905,
+        "maxCloseDelta": 0,
+        "examples": [
+          {
+            "before": {
+              "t": "2025-03-18",
+              "o": 1087.34,
+              "c": 1089.83,
+              "h": 1103.48,
+              "l": 1087.34
+            },
+            "after": {
+              "t": "2025-03-18",
+              "o": 1087.34,
+              "c": 1089.83,
+              "h": 1103.49,
+              "l": 1087.34
+            }
+          }
+        ],
+        "eventsEqual": true,
+        "beforeTrades": 11,
+        "afterTrades": 11
+      },
+      {
+        "index": 3,
+        "period": "W",
+        "before": 356,
+        "after": 356,
+        "changed": 23,
+        "from": "2020-02-28",
+        "to": "2025-03-21",
+        "maxOhlcDelta": 0.009999999999990905,
+        "maxCloseDelta": 0.004999999999881766,
+        "examples": [
+          {
+            "before": {
+              "t": "2020-02-28",
+              "o": 1341.988,
+              "c": 1191.055,
+              "h": 1371.576,
+              "l": 1187.096
+            },
+            "after": {
+              "t": "2020-02-28",
+              "o": 1341.99,
+              "c": 1191.06,
+              "h": 1371.58,
+              "l": 1187.1
+            }
+          },
+          {
+            "before": {
+              "t": "2020-03-06",
+              "o": 1202.959,
+              "c": 1243.373,
+              "h": 1332.835,
+              "l": 1194.937
+            },
+            "after": {
+              "t": "2020-03-06",
+              "o": 1202.96,
+              "c": 1243.37,
+              "h": 1332.84,
+              "l": 1194.94
+            }
+          }
+        ],
+        "eventsEqual": false,
+        "beforeTrades": 4,
+        "afterTrades": 4
+      }
+    ],
+    "eventAndTradeKeys": {
+      "series": 24,
+      "changedEventOrTradeKeys": []
+    },
+    "providerNote": "Actual original collector switched from Tencent fallback to available Eastmoney main source. Four daily and 26 weekly candles differ by no more than 0.0100000001 index points. Numeric indicators/research JSON changed, but all 24 series' event type/time/structure ID and entry/exit pairing keys are unchanged. No strategy parameters changed.",
+    "minutePreservation": {
+      "priorCommit": "eb3c9f0c13944b8605f484496c1355224071082a",
+      "priorBarsPerIndex": 2144,
+      "currentBarsPerIndex": 2224,
+      "addedPerIndex": 80,
+      "changedPriorOhlc": 0,
+      "postRepairCollectionChangedMinuteOhlc": false
+    }
+  },
+  "workflows": {
+    "state": "existing market and weekly workflows active; cron, permissions and concurrency unchanged",
+    "marketCron": "*/15 1-7 * * 1-5",
+    "weeklyCron": "12 21 * * 0",
+    "scheduledRuns": [
+      {
+        "id": 49315438717,
+        "event": "schedule",
+        "createdAtUtc": "2026-12-14T14:57:51Z",
+        "conclusion": "success",
+        "url": "https://github.com/gavin0710/Test/actions/runs/49315438717"
+      },
+      {
+        "id": 48818714309,
+        "event": "schedule",
+        "createdAtUtc": "2026-12-11T15:53:35Z",
+        "conclusion": "success",
+        "url": "https://github.com/gavin0710/Test/actions/runs/48818714309"
+      },
+      {
+        "id": 48573419846,
+        "event": "schedule",
+        "createdAtUtc": "2026-12-10T14:53:50Z",
+        "conclusion": "failure",
+        "url": "https://github.com/gavin0710/Test/actions/runs/48573419846"
+      },
+      {
+        "id": 48298053334,
+        "event": "schedule",
+        "createdAtUtc": "2026-12-09T12:05:45Z",
+        "conclusion": "success",
+        "url": "https://github.com/gavin0710/Test/actions/runs/48298053334"
+      },
+      {
+        "id": 48049378066,
+        "event": "schedule",
+        "createdAtUtc": "2026-12-08T11:24:02Z",
+        "conclusion": "success",
+        "url": "https://github.com/gavin0710/Test/actions/runs/48049378066"
+      },
+      {
+        "id": 47786837123,
+        "event": "schedule",
+        "createdAtUtc": "2026-12-07T09:07:47Z",
+        "conclusion": "success",
+        "url": "https://github.com/gavin0710/Test/actions/runs/47786837123"
+      }
+    ],
+    "scheduledCoverage": "Six market-data schedule records between December 7 and 14: five successful, one failed. No claim of complete 15-minute triggering.",
+    "latestScheduledCollection": {
+      "runId": 49315438717,
+      "createdAtUtc": "2026-12-14T14:57:51Z",
+      "conclusion": "success",
+      "sourceSeries": 16,
+      "failedRequests": 0
+    },
+    "weekly": {
+      "runId": 49254727347,
+      "event": "schedule",
+      "createdAtUtc": "2026-12-14T09:29:34Z",
+      "conclusion": "success"
+    },
+    "postFixActualCollection": {
+      "runId": 49330052344,
+      "event": "workflow_dispatch",
+      "headCommit": "05718eb0b1cc2e8a5d4bffebb6173c379512fa16",
+      "conclusion": "success",
+      "pushedCommit": "4f481620518984b1df0b0a9d61f98cf714d2fa6f",
+      "passLines": [
+        "2026-12-14T16:06:05.3601454Z Saved 16/16 source series; 0 requests failed; bytes=711044",
+        "2026-12-14T16:06:06.2841821Z SUCCESS_SNAPSHOT_REFRESHED 2026-12-15T00:06 492",
+        "2026-12-14T16:06:08.3536862Z MACD_SUCCESS_ANALYSIS_PASS {\"series\":24,\"samples\":492,\"asOf\":\"2026-12-15T00:06\"}",
+        "2026-12-14T16:06:08.4348975Z FORWARD_ARCHIVE 2026-12-15T00:06 9/9/9/9",
+        "2026-12-14T16:06:09.3312515Z EARLY_RESEARCH_PASS {\"watches\":502,\"nines\":96,\"prefixes\":96,\"observations\":2410,\"pendingExitChecks\":40,\"pairedExits\":true,\"cashSeparately\":true,\"noFuture\":true}",
+        "2026-12-14T16:06:09.3342087Z FORWARD_STUDY_PASS: registration cutoff, next opens, failed watches, late signals, frozen records and launch-date sensitivity",
+        "2026-12-14T16:06:10.8617343Z    05718eb..4f48162  HEAD -> master"
+      ]
+    }
+  },
+  "fix": {
+    "pullRequest": "https://github.com/gavin0710/Test/pull/41",
+    "commit": "e08d32ef512a136583f22568d095f6424cd21f20",
+    "mergeCommit": "05718eb0b1cc2e8a5d4bffebb6173c379512fa16",
+    "changedFile": "macd-resonance/verify-early-analysis.js",
+    "failedScheduledRun": 48573419846,
+    "failedJob": 149247345699,
+    "failure": "At verify-early-analysis.js:50 the test expected undefined for an unarchived next open while the model correctly returned complete:false, blocking source/statistics push after successful real collection.",
+    "realReproduction": {
+      "id": "15:0:1028",
+      "index": "上证指数",
+      "period": "15",
+      "exitSignal": "2026-09-01T10:30",
+      "nextOpenArchived": false,
+      "modelComplete": false,
+      "oldExpectedType": "undefined",
+      "reproducedBeforeFix": true
+    },
+    "change": "Boolean test predicate, plus forty checks using twenty genuine historical series at exit signal and next archived open; no runtime or strategy change.",
+    "requiresVercelDeployment": false
+  },
+  "validation": {
+    "initialEngineAssertions": 7321,
+    "finalEngineAssertions": 10447,
+    "assertionCountExplanation": "Latest-source daily length changed from 500 fallback candles to 1198 main-source candles; underlying full-history daily/weekly and minute coverage counts did not grow during this same-day manual run.",
+    "localInitial": {
+      "engine": "PASS: 7321 assertions: close-price divergence, 3 opposite bars, linked buy-sell trade, enabled correction stop, four-chart replay, late JSONP lifecycle\n",
+      "ledger": "LEDGER_SSE_CORRECTION_SIGNAL {\"correctionBuy\":\"2014-09-12\",\"signalCount\":1,\"buyUnits\":7,\"correctionStop\":\"2014-09-16\",\"stopSignals\":1,\"stopUnits\":7}\nSSE_JAN2024_INDEPENDENT_STOP {\"buy\":\"2024-01-16\",\"structure\":\"B:8080\",\"stop\":\"2024-01-22\"}\nLEDGER_REAL_HISTORY_SUMMARY {\"periods\":24,\"buy1\":301,\"closed\":264,\"open\":67,\"stops\":45,\"topExits\":189}\nLEDGER_HISTORY_BY_SERIES [{\"index\":\"上证指数\",\"period\":\"15\",\"bars\":2224,\"buys\":22,\"closed\":28,\"open\":0,\"stops\":2,\"topExits\":20,\"correctionStops\":1,\"correctionStopUnits\":6},{\"index\":\"上证指数\",\"period\":\"60\",\"bars\":556,\"buys\":4,\"closed\":2,\"open\":2,\"stops\":1,\"topExits\":1,\"correctionStops\":0,\"correctionStopUnits\":0},{\"index\":\"上证指数\",\"period\":\"90\",\"bars\":417,\"buys\":4,\"closed\":1,\"open\":3,\"stops\":1,\"topExits\":0,\"correctionStops\":0,\"correctionStopUnits\":0},{\"index\":\"上证指数\",\"period\":\"120\",\"bars\":278,\"buys\":1,\"closed\":0,\"open\":1,\"stops\":0,\"topExits\":0,\"correctionStops\":0,\"correctionStopUnits\":0},{\"index\":\"上证指数\",\"period\":\"D\",\"bars\":8784,\"buys\":47,\"closed\":56,\"open\":1,\"stops\":10,\"topExits\":36,\"correctionStops\":3,\"correctionStopUnits\":10},{\"index\":\"上证指数\",\"period\":\"W\",\"bars\":1827,\"buys\":9,\"closed\":9,\"open\":0,\"stops\":2,\"topExits\":7,\"correctionStops\":0,\"correctionStopUnits\":0},{\"index\":\"深证成指\",\"period\":\"15\",\"bars\":2224,\"buys\":17,\"closed\":5,\"open\":12,\"stops\":1,\"topExits\":4,\"correctionStops\":0,\"correctionStopUnits\":0},{\"index\":\"深证成指\",\"period\":\"60\",\"bars\":556,\"buys\":7,\"closed\":2,\"open\":5,\"stops\":1,\"topExits\":1,\"correctionStops\":0,\"correctionStopUnits\":0},{\"index\":\"深证成指\",\"period\":\"90\",\"bars\":417,\"buys\":6,\"closed\":2,\"open\":4,\"stops\":2,\"topExits\":0,\"correctionStops\":0,\"correctionStopUnits\":0},{\"index\":\"深证成指\",\"period\":\"120\",\"bars\":278,\"buys\":3,\"closed\":0,\"open\":3,\"stops\":0,\"topExits\":0,\"correctionStops\":0,\"correctionStopUnits\":0},{\"index\":\"深证成指\",\"period\":\"D\",\"bars\":8737,\"buys\":54,\"closed\":60,\"open\":1,\"stops\":12,\"topExits\":41,\"correctionStops\":2,\"correctionStopUnits\":7},{\"index\":\"深证成指\",\"period\":\"W\",\"bars\":1809,\"buys\":11,\"closed\":11,\"open\":0,\"stops\":0,\"topExits\":11,\"correctionStops\":0,\"correctionStopUnits\":0},{\"index\":\"创业板指\",\"period\":\"15\",\"bars\":2224,\"buys\":20,\"closed\":7,\"open\":13,\"stops\":1,\"topExits\":6,\"correctionStops\":0,\"correctionStopUnits\":0},{\"index\":\"创业板指\",\"period\":\"60\",\"bars\":556,\"buys\":9,\"closed\":4,\"open\":7,\"stops\":0,\"topExits\":2,\"correctionStops\":1,\"correctionStopUnits\":2},{\"index\":\"创业板指\",\"period\":\"90\",\"bars\":417,\"buys\":8,\"closed\":1,\"open\":7,\"stops\":0,\"topExits\":1,\"correctionStops\":0,\"correctionStopUnits\":0},{\"index\":\"创业板指\",\"period\":\"120\",\"bars\":278,\"buys\":6,\"closed\":0,\"open\":6,\"stops\":0,\"topExits\":0,\"correctionStops\":0,\"correctionStopUnits\":0},{\"index\":\"创业板指\",\"period\":\"D\",\"bars\":4016,\"buys\":22,\"closed\":24,\"open\":1,\"stops\":5,\"topExits\":16,\"correctionStops\":1,\"correctionStopUnits\":3},{\"index\":\"创业板指\",\"period\":\"W\",\"bars\":847,\"buys\":7,\"closed\":7,\"open\":0,\"stops\":1,\"topExits\":6,\"correctionStops\":0,\"correctionStopUnits\":0},{\"index\":\"科创50\",\"period\":\"15\",\"bars\":2224,\"buys\":18,\"closed\":17,\"open\":1,\"stops\":2,\"topExits\":15,\"correctionStops\":0,\"correctionStopUnits\":0},{\"index\":\"科创50\",\"period\":\"60\",\"bars\":556,\"buys\":8,\"closed\":8,\"open\":0,\"stops\":1,\"topExits\":7,\"correctionStops\":0,\"correctionStopUnits\":0},{\"index\":\"科创50\",\"period\":\"90\",\"bars\":417,\"buys\":3,\"closed\":3,\"open\":0,\"stops\":0,\"topExits\":3,\"correctionStops\":0,\"correctionStopUnits\":0},{\"index\":\"科创50\",\"period\":\"120\",\"bars\":278,\"buys\":2,\"closed\":2,\"open\":0,\"stops\":0,\"topExits\":2,\"correctionStops\":0,\"correctionStopUnits\":0},{\"index\":\"科创50\",\"period\":\"D\",\"bars\":1685,\"buys\":9,\"closed\":11,\"open\":0,\"stops\":2,\"topExits\":7,\"correctionStops\":1,\"correctionStopUnits\":2},{\"index\":\"科创50\",\"period\":\"W\",\"bars\":356,\"buys\":4,\"closed\":4,\"open\":0,\"stops\":1,\"topExits\":3,\"correctionStops\":0,\"correctionStopUnits\":0}]\nLEDGER_REAL_HISTORY_ALL_PASS\n",
+      "analysis": "MACD_SUCCESS_ANALYSIS_PASS {\"series\":24,\"samples\":492,\"asOf\":\"2026-12-14T23:01\"}\n",
+      "early": "EARLY_RESEARCH_PASS {\"watches\":502,\"nines\":96,\"prefixes\":96,\"observations\":2410,\"pairedExits\":true,\"cashSeparately\":true,\"noFuture\":true}\nFORWARD_STUDY_PASS: registration cutoff, next opens, failed watches, late signals, frozen records and launch-date sensitivity\n",
+      "collect": "REUSE_COMPLETE_DAILY 上证指数 8769 1990-12-19 2026-11-23\nREUSE_COMPLETE_DAILY 深证成指 8722 1991-04-03 2026-11-23\nREUSE_COMPLETE_DAILY 创业板指 4001 2010-06-01 2026-11-23\nREUSE_COMPLETE_DAILY 科创50 1670 2019-12-31 2026-11-23\nUNCHANGED 101 avoided rewrite\nDERIVED_WEEKLY 上证指数 102 1825 1990-12-21 2026-11-23\nDERIVED_WEEKLY 深证成指 102 1807 1991-04-06 2026-11-23\nDERIVED_WEEKLY 创业板指 102 845 2010-06-04 2026-11-23\nDERIVED_WEEKLY 科创50 102 354 2020-01-03 2026-11-23\nUNCHANGED 102 avoided rewrite\nBACKFILL_COMPLETE 8 /8 historical series fetched\n....REUSE_COMPLETE_DAILY 上证指数 8769 1990-12-19 2026-11-23\nREUSE_COMPLETE_DAILY 深证成指 8722 1991-04-03 2026-11-23\nREUSE_COMPLETE_DAILY 创业板指 4001 2010-06-01 2026-11-23\nREUSE_COMPLETE_DAILY 科创50 1670 2019-12-31 2026-11-23\nSAVED /tmp/tmp0q0844xe/history-101.json 1544141 bytes [8768, 8721, 4000, 1669]\nDERIVED_WEEKLY 上证指数 102 1824 1990-12-21 2026-11-20\nDERIVED_WEEKLY 深证成指 102 1806 1991-04-06 2026-11-20\nDERIVED_WEEKLY 创业板指 102 844 2010-06-04 2026-11-20\nDERIVED_WEEKLY 科创50 102 353 2020-01-03 2026-11-20\nUNCHANGED 102 avoided rewrite\nBACKFILL_COMPLETE 8 /8 historical series fetched\n.上证指数 15 东方财富: 80 bars, latest 2026-12-14T15:00\n深证成指 15 东方财富: 80 bars, latest 2026-12-14T15:00\n创业板指 15 东方财富: 80 bars, latest 2026-12-14T15:00\n科创50 15 东方财富: 80 bars, latest 2026-12-14T15:00\nARCHIVED_15M [2224, 2224, 2224, 2224]\nSaved 4/16 source series; 0 requests failed; bytes=23895\n上证指数 15 东方财富: 80 bars, latest 2026-12-14T15:00\n深证成指 15 东方财富: 80 bars, latest 2026-12-14T15:00\n创业板指 15 东方财富: 80 bars, latest 2026-12-14T15:00\n科创50 15 东方财富: 80 bars, latest 2026-12-14T15:00\n.No K-line data changes; preserving existing snapshot.\n上证指数 15 东方财富: 512 bars, latest 2026-12-14T15:00\n深证成指 15 东方财富: 512 bars, latest 2026-12-14T15:00\n创业板指 15 东方财富: 512 bars, latest 2026-12-14T15:00\n科创50 15 东方财富: 512 bars, latest 2026-12-14T15:00\n.\n----------------------------------------------------------------------\nRan 7 tests in 0.755s\n\nOK\nNo K-line data changes; preserving existing snapshot.\n",
+      "access": "PASS: password gate, assets, APIs, cookies, expiry, rotation, origin checks, throttling and fail-closed configuration\n",
+      "publish": "MARKET_PUBLISH_PASS: stale runner rebases both archives, regenerates analysis and preserves no-op HEAD\n"
+    },
+    "localFinalEngine": "PASS: 10447 assertions: close-price divergence, 3 opposite bars, linked buy-sell trade, enabled correction stop, four-chart replay, late JSONP lifecycle",
+    "localFinalLedger": {
+      "periods": 24,
+      "buy1": 301,
+      "closed": 264,
+      "open": 67,
+      "stops": 45,
+      "topExits": 189
+    },
+    "prRun": {
+      "id": 49329448896,
+      "conclusion": "success",
+      "head": "e08d32ef512a136583f22568d095f6424cd21f20"
+    },
+    "mergeRun": {
+      "id": 49329923038,
+      "conclusion": "success",
+      "head": "05718eb0b1cc2e8a5d4bffebb6173c379512fa16"
+    },
+    "finalArchiveRun": {
+      "id": 49330747464,
+      "url": "https://github.com/gavin0710/Test/actions/runs/49330747464",
+      "event": "workflow_dispatch",
+      "conclusion": "success",
+      "head": "4f481620518984b1df0b0a9d61f98cf714d2fa6f",
+      "desktop": {
+        "width": 1500,
+        "height": 960
+      },
+      "mobile": {
+        "width": 390,
+        "height": 844
+      },
+      "narrow320": true,
+      "scope": "Archived genuine OHLC, not authenticated production UI",
+      "passLines": [
+        "2026-12-14T16:08:17.6214733Z PASS: 10447 assertions: close-price divergence, 3 opposite bars, linked buy-sell trade, enabled correction stop, four-chart replay, late JSONP lifecycle",
+        "2026-12-14T16:08:17.9393305Z LEDGER_REAL_HISTORY_SUMMARY {\"periods\":24,\"buy1\":301,\"closed\":264,\"open\":67,\"stops\":45,\"topExits\":189}",
+        "2026-12-14T16:08:17.9449196Z LEDGER_REAL_HISTORY_ALL_PASS",
+        "2026-12-14T16:08:19.4192588Z MACD_SUCCESS_ANALYSIS_PASS {\"series\":24,\"samples\":492,\"asOf\":\"2026-12-15T00:06\"}",
+        "2026-12-14T16:08:20.9805664Z SUCCESS_REFRESH_PASS: archive cutoff, new OHLC, reproducibility and failed-write preservation",
+        "2026-12-14T16:08:21.4775055Z BUY1_PATTERNS_PASS {\"anchors\":301,\"delayedConfirmations\":170,\"comparisons\":900,\"causalHigherTimeframe\":true,\"repricedEntry\":true,\"scopeCensoring\":true}",
+        "2026-12-14T16:08:22.3952963Z NINE_ANALYSIS_PASS {\"series\":24,\"sequences\":1263,\"comparisons\":135,\"scopeCensoring\":true,\"repricedTen\":true,\"pairedEndpoints\":true,\"frozenTrend\":true}",
+        "2026-12-14T16:08:23.3574092Z NINE_CHARTS_PASS {\"chartChecks\":24928,\"exactOHLC\":true,\"exactEndpoints\":true,\"recentSuccessFailure\":true}",
+        "2026-12-14T16:08:24.0003526Z EARLY_RESEARCH_PASS {\"watches\":502,\"nines\":96,\"prefixes\":96,\"observations\":2410,\"pendingExitChecks\":40,\"pairedExits\":true,\"cashSeparately\":true,\"noFuture\":true}",
+        "2026-12-14T16:08:24.0036237Z FORWARD_STUDY_PASS: registration cutoff, next opens, failed watches, late signals, frozen records and launch-date sensitivity",
+        "2026-12-14T16:08:44.1310240Z HOLDING_STUDY_PASS 26 paired buy/sell charts, 59 weekly decisions, funding and alert denominators",
+        "2026-12-14T16:08:44.1315828Z RISK_STUDY_PASS 122 pairs, 27 original stops unchanged, 4 independent exits and 2 account windows",
+        "2026-12-14T16:08:44.1337552Z REENTRY_PASS 122 pairs, 59 breaks, two re-entry rules, 3-close filter, half exits and funded sensitivity",
+        "2026-12-14T16:08:44.1352087Z SECOND_STUDY_PASS 59 breaches, 27 links, 22 of 76 distinct repeat signals, 26 losses and three funded windows",
+        "2026-12-14T16:08:44.6899783Z SECOND_UI_PASS 1500 76 buy and sell chart pairs, 4 account views, loss attribution",
+        "2026-12-14T16:08:45.4980302Z REENTRY_UI_PASS 1500 118 price charts, 4 account views, case links",
+        "2026-12-14T16:08:47.7244054Z PRIMARY_RESEARCH_UI_PASS {\"viewport\":{\"width\":1500,\"height\":960},\"pairedExits\":true,\"failedSetups\":true,\"closedTradeWinRate\":true,\"conditions\":true,\"charts\":true}",
+        "2026-12-14T16:08:54.1371665Z ANALYSIS_PAGES_UI_PASS {\"viewport\":{\"width\":1500,\"height\":960},\"pages\":9,\"realPngExamples\":8,\"actualTenPrice\":true,\"reversalTargets\":true,\"legacyDeepLink\":true}",
+        "2026-12-14T16:08:54.1389751Z LEDGER_UI_PASS {\"viewport\":{\"width\":1500,\"height\":960},\"buy\":\"2024-01-16\",\"stop\":\"2024-01-22\",\"structures\":47,\"trades\":264,\"renderedRows\":264,\"open\":67,\"shownOpen\":67,\"hasStructureColumn\":true,\"validPaths\":true,\"daySignalBuys\":7,\"dayUnitBuys\":22,\"daySignalStops\":7,\"dayUnitStops\":22,\"dailyDisplay\":\"日线1990-12-19～2026-12-14116146820925994327 / 227 / 22203182291518556.29%+20.06%+8.25%3145\",\"stopRows\":7,\"stopUnits\":22,\"historyCount\":1190,\"rawEvents\":1205,\"vanish\":true,\"unpaired\":145,\"expectedUnpaired\":145,\"projectionPanels\":[{\"i\":0,\"mode\":\"none\",\"shown\":false,\"expected\":false},{\"i\":1,\"mode\":\"none\",\"shown\":false,\"expected\":false},{\"i\":2,\"mode\":\"candidate\",\"shown\":false,\"expected\":false},{\"i\":3,\"mode\":\"none\",\"shown\":false,\"expected\":false}]}",
+        "2026-12-14T16:09:07.9681650Z SECOND_UI_PASS 390 76 buy and sell chart pairs, 4 account views, loss attribution",
+        "2026-12-14T16:09:08.7307696Z REENTRY_UI_PASS 390 118 price charts, 4 account views, case links",
+        "2026-12-14T16:09:11.2341110Z PRIMARY_RESEARCH_UI_PASS {\"viewport\":{\"width\":390,\"height\":844},\"pairedExits\":true,\"failedSetups\":true,\"closedTradeWinRate\":true,\"conditions\":true,\"charts\":true}",
+        "2026-12-14T16:09:18.1422431Z ANALYSIS_PAGES_UI_PASS {\"viewport\":{\"width\":390,\"height\":844},\"pages\":9,\"realPngExamples\":8,\"actualTenPrice\":true,\"reversalTargets\":true,\"legacyDeepLink\":true}",
+        "2026-12-14T16:09:18.1427673Z LEDGER_UI_PASS {\"viewport\":{\"width\":390,\"height\":844},\"buy\":\"2024-01-16\",\"stop\":\"2024-01-22\",\"structures\":47,\"trades\":264,\"renderedRows\":264,\"open\":67,\"shownOpen\":67,\"hasStructureColumn\":true,\"validPaths\":true,\"daySignalBuys\":7,\"dayUnitBuys\":22,\"daySignalStops\":7,\"dayUnitStops\":22,\"dailyDisplay\":\"日线1990-12-19～2026-12-14116146820925994327 / 227 / 22203182291518556.29%+20.06%+8.25%3145\",\"stopRows\":7,\"stopUnits\":22,\"historyCount\":1190,\"rawEvents\":1205,\"vanish\":true,\"unpaired\":145,\"expectedUnpaired\":145,\"projectionPanels\":[{\"i\":0,\"mode\":\"none\",\"shown\":false,\"expected\":false},{\"i\":1,\"mode\":\"none\",\"shown\":false,\"expected\":false},{\"i\":2,\"mode\":\"candidate\",\"shown\":false,\"expected\":false},{\"i\":3,\"mode\":\"none\",\"shown\":false,\"expected\":false}]}"
+      ]
+    }
+  },
+  "production": {
+    "domain": "https://macd-resonance-monitor.vercel.app/",
+    "projectId": "prj_WkQ8vyxZEjIUpmlsNlBIunDAeZd3",
+    "teamId": "team_gt1sFj8KUvzE67cKTRUq9UvK",
+    "deploymentId": "dpl_B6g8YBNt2DnWdTjBGoDVZv2eMqgo",
+    "createdAtUtc": "2026-12-12T22:36:42.069Z",
+    "status": "READY",
+    "gitMetadata": {},
+    "unchangedDuringMaintenance": true,
+    "anonymousHttp": [
+      {
+        "path": "/",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
+        "bytes": 2605,
+        "sha256": "9705ef64cb5a16545dc32f99c2d508888dee3ca3f99d4219617fae211d9bbf50",
+        "date": "Mon, 14 Dec 2026 15:59:35 GMT",
+        "loginGate": true,
+        "body": null
+      },
+      {
+        "path": "/api/latest",
+        "status": 401,
+        "contentType": "application/json; charset=utf-8",
+        "bytes": 48,
+        "sha256": "32a95e4db00f03513b8929314740224ffa5034ce02375f4558ded92a687aa316",
+        "date": "Mon, 14 Dec 2026 15:59:35 GMT",
+        "loginGate": false,
+        "body": "{\"error\":\"请先输入访问密码\",\"login\":\"/\"}"
+      },
+      {
+        "path": "/api/history?period=15",
+        "status": 401,
+        "contentType": "application/json; charset=utf-8",
+        "bytes": 48,
+        "sha256": "32a95e4db00f03513b8929314740224ffa5034ce02375f4558ded92a687aa316",
+        "date": "Mon, 14 Dec 2026 15:59:35 GMT",
+        "loginGate": false,
+        "body": "{\"error\":\"请先输入访问密码\",\"login\":\"/\"}"
+      },
+      {
+        "path": "/api/history?period=101",
+        "status": 401,
+        "contentType": "application/json; charset=utf-8",
+        "bytes": 48,
+        "sha256": "32a95e4db00f03513b8929314740224ffa5034ce02375f4558ded92a687aa316",
+        "date": "Mon, 14 Dec 2026 15:59:35 GMT",
+        "loginGate": false,
+        "body": "{\"error\":\"请先输入访问密码\",\"login\":\"/\"}"
+      },
+      {
+        "path": "/api/history?period=102",
+        "status": 401,
+        "contentType": "application/json; charset=utf-8",
+        "bytes": 48,
+        "sha256": "32a95e4db00f03513b8929314740224ffa5034ce02375f4558ded92a687aa316",
+        "date": "Mon, 14 Dec 2026 15:59:35 GMT",
+        "loginGate": false,
+        "body": "{\"error\":\"请先输入访问密码\",\"login\":\"/\"}"
+      }
+    ],
+    "authenticatedAcceptance": "NOT COMPLETED: no site password in process or valid existing browser session. Home returned the password gate, all four data API requests returned 401. No authentication bypass.",
+    "latestProductionAcceptance": {
+      "runId": 48927024198,
+      "jobId": 150479892875,
+      "conclusion": "failure",
+      "reason": "MACD_SITE_PASSWORD empty; authenticated production desktop/mobile step skipped"
+    },
+    "runtimeSources": [
+      {
+        "file": "index.html",
+        "sha1": "5b325f9c579d606efb7f69b0d2cb81acc9f42425",
+        "deployedSha1": "5b325f9c579d606efb7f69b0d2cb81acc9f42425"
+      },
+      {
+        "file": "analysis.html",
+        "sha1": "0e6b995c631878195c41efc909256bf25227148f",
+        "deployedSha1": "631d13a703adab417cc285768e43041d78ecbe6b"
+      },
+      {
+        "file": "analysis-macd.html",
+        "sha1": "1ddafd89d5353503e1ddaacd3477d997204d5334",
+        "deployedSha1": "1ddafd89d5353503e1ddaacd3477d997204d5334"
+      },
+      {
+        "file": "analysis-early.html",
+        "sha1": "16ff878580fa920f7c70ad8727b14c3ca95067bb",
+        "deployedSha1": "16ff878580fa920f7c70ad8727b14c3ca95067bb"
+      },
+      {
+        "file": "analysis-nine.html",
+        "sha1": "2a3319810dcd1643bbdff876290be8b1dba87e35",
+        "deployedSha1": "2a3319810dcd1643bbdff876290be8b1dba87e35"
+      },
+      {
+        "file": "analysis-forward.html",
+        "sha1": "91be911c6700993cc17586b4faaee58ed493f733",
+        "deployedSha1": "b08da672e94346f8334f526506d892ab64077af9"
+      },
+      {
+        "file": "analysis-second.html",
+        "sha1": "418d04024b10a6fb0315093e8542550f076f6133",
+        "deployedSha1": "69b9681a9d95437d117cc046f2ad9cd453dd3348"
+      },
+      {
+        "file": "analysis-reentry.html",
+        "sha1": "1fa6f71b89dd3cf72d9856573a0f441f728d5c6d",
+        "deployedSha1": "1fa6f71b89dd3cf72d9856573a0f441f728d5c6d"
+      },
+      {
+        "file": "analysis-holding.html",
+        "sha1": "30630fb5efdd928b966ae6c281d0b4e08acdaef3",
+        "deployedSha1": "1c5b40b9129731c08fb4a5b2a1fdd6be1ef07ccc"
+      },
+      {
+        "file": "analysis-buy-baseline.html",
+        "sha1": "abcc3a48f1526953b42d475f08d10901e99a1032",
+        "deployedSha1": "abcc3a48f1526953b42d475f08d10901e99a1032"
+      },
+      {
+        "file": "analysis-buy-patterns.html",
+        "sha1": "f4835966c3201c457c9e917e746befae92502be6",
+        "deployedSha1": "f4835966c3201c457c9e917e746befae92502be6"
+      },
+      {
+        "file": "analysis-buy-confirm.html",
+        "sha1": "c9f7f241047b494159a71d542199b422084f9d68",
+        "deployedSha1": "c9f7f241047b494159a71d542199b422084f9d68"
+      },
+      {
+        "file": "analysis-history-compare.html",
+        "sha1": "9e7b95a5878054fd5951da12d493980b2ec674e0",
+        "deployedSha1": "9e7b95a5878054fd5951da12d493980b2ec674e0"
+      },
+      {
+        "file": "analysis-trades.html",
+        "sha1": "37f19da8282d7d5f8eda551376fac0f945e587ec",
+        "deployedSha1": "37f19da8282d7d5f8eda551376fac0f945e587ec"
+      },
+      {
+        "file": "analysis.css",
+        "sha1": "2d2a82abf568e42704d34fbc7f2f66dcad4b4926",
+        "deployedSha1": "2d2a82abf568e42704d34fbc7f2f66dcad4b4926"
+      },
+      {
+        "file": "workspace.css",
+        "sha1": "daf1fcc0b28ee09f078351acaffcbf74ec38e8ef",
+        "deployedSha1": "daf1fcc0b28ee09f078351acaffcbf74ec38e8ef"
+      },
+      {
+        "file": "analysis-app.js",
+        "sha1": "e0546d2f081bdaae7ad6e0e4e608a0e3f3c3e8d3",
+        "deployedSha1": "e0546d2f081bdaae7ad6e0e4e608a0e3f3c3e8d3"
+      },
+      {
+        "file": "analysis-metrics.js",
+        "sha1": "2732c0ff3cb08bfc6328ceb19361119b998b40bc",
+        "deployedSha1": "2732c0ff3cb08bfc6328ceb19361119b998b40bc"
+      },
+      {
+        "file": "analysis-patterns.js",
+        "sha1": "b218b9c756e924d2c902a9c166f71ce85507bf9d",
+        "deployedSha1": "b218b9c756e924d2c902a9c166f71ce85507bf9d"
+      },
+      {
+        "file": "analysis-nine.js",
+        "sha1": "17048a7cbb1ddd393d9c901e7652f7f97cab1cd8",
+        "deployedSha1": "17048a7cbb1ddd393d9c901e7652f7f97cab1cd8"
+      },
+      {
+        "file": "analysis-nine-charts.js",
+        "sha1": "d8fca1b840c5757c87750fd9b993844d38b2b1a6",
+        "deployedSha1": "d8fca1b840c5757c87750fd9b993844d38b2b1a6"
+      },
+      {
+        "file": "analysis-trades.js",
+        "sha1": "53b056e5f2126be46b89fb854026169d01ed87e9",
+        "deployedSha1": "53b056e5f2126be46b89fb854026169d01ed87e9"
+      },
+      {
+        "file": "analysis-early.js",
+        "sha1": "a680f73b8e33b1cbdf9bc22dd707fb820f265376",
+        "deployedSha1": "a680f73b8e33b1cbdf9bc22dd707fb820f265376"
+      },
+      {
+        "file": "analysis-early-view.js",
+        "sha1": "0df7b4dd8ce19fc6f30b352c2a72df89721ebe33",
+        "deployedSha1": "0df7b4dd8ce19fc6f30b352c2a72df89721ebe33"
+      },
+      {
+        "file": "analysis-research-charts.js",
+        "sha1": "31421e348b35f59e0d4eeeabcec883bb5cb667e4",
+        "deployedSha1": "31421e348b35f59e0d4eeeabcec883bb5cb667e4"
+      },
+      {
+        "file": "analysis-macd.js",
+        "sha1": "fcfc161c5d23bbf3b532ff95bfbc6958e5982b3e",
+        "deployedSha1": "fcfc161c5d23bbf3b532ff95bfbc6958e5982b3e"
+      },
+      {
+        "file": "analysis-forward.js",
+        "sha1": "fa745b0742bb638d8e819c6ee1089a0b19c0300c",
+        "deployedSha1": "fa745b0742bb638d8e819c6ee1089a0b19c0300c"
+      },
+      {
+        "file": "analysis-forward-view.js",
+        "sha1": "7082c0dc8b4878272e6abd9155917c2afbc573f7",
+        "deployedSha1": "7082c0dc8b4878272e6abd9155917c2afbc573f7"
+      },
+      {
+        "file": "analysis-second.js",
+        "sha1": "e282b4f64b5130e5dcba1df4e4afc6ac2cd6c3be",
+        "deployedSha1": "e282b4f64b5130e5dcba1df4e4afc6ac2cd6c3be"
+      },
+      {
+        "file": "analysis-reentry.js",
+        "sha1": "1b41179b9ee03feb8d52348ea48fbc268076562e",
+        "deployedSha1": "1b41179b9ee03feb8d52348ea48fbc268076562e"
+      },
+      {
+        "file": "analysis-holding.js",
+        "sha1": "11aca66f9172514b0383b0baebe1058e53576276",
+        "deployedSha1": "8eb628c9aaafdb930015911bd38c8c9319c04e5a"
+      },
+      {
+        "file": "analysis-holding-data.json",
+        "sha1": "7a67a68ab8663ea9b13c98ee97402f4882eb079f",
+        "deployedSha1": "7a67a68ab8663ea9b13c98ee97402f4882eb079f"
+      },
+      {
+        "file": "analysis-execution-log.js",
+        "sha1": "7eb5f50ecd8c7f3849d9f6b327f6b6b3e4a29445",
+        "deployedSha1": "7eb5f50ecd8c7f3849d9f6b327f6b6b3e4a29445"
+      },
+      {
+        "file": "analysis-data.json",
+        "sha1": "006411ae36876c9528f09abe8f055fcf2e6e6e55",
+        "deployedSha1": "1b06396e940ba56a9238eae061f189cd96e5e833"
+      },
+      {
+        "file": "analysis-forward-data.json",
+        "sha1": "41aa37baaa01843d63bc16eee1b44a108300cc0b",
+        "deployedSha1": "87b740f3ae0c51cfae2c50f154eca902f4a1b7de"
+      },
+      {
+        "file": "api/access.js",
+        "sha1": "b4c7e3c8ec99d7c79b29a2115b9fd44cb0396e7c",
+        "deployedSha1": "b4c7e3c8ec99d7c79b29a2115b9fd44cb0396e7c"
+      },
+      {
+        "file": "lib/site-access.cjs",
+        "sha1": "d65b91b85dad9c9323a20b4412a1ae107e616bfc",
+        "deployedSha1": "d65b91b85dad9c9323a20b4412a1ae107e616bfc"
+      },
+      {
+        "file": "lib/analysis-resources.cjs",
+        "sha1": "6ebdf5eff673a9ec88dd82592aab612a0d52db7c",
+        "deployedSha1": "fbed3d80472b0349bb6738c5678711c251866e95"
+      },
+      {
+        "file": "api/latest.js",
+        "sha1": "8d7a3878fc5e788247ab926c19a6f9c3b494a02c",
+        "deployedSha1": "8d7a3878fc5e788247ab926c19a6f9c3b494a02c"
+      },
+      {
+        "file": "api/history.js",
+        "sha1": "36d234a1c066fc8775f375552c6bd5635838fa28",
+        "deployedSha1": "36d234a1c066fc8775f375552c6bd5635838fa28"
+      },
+      {
+        "file": "vercel.json",
+        "sha1": "5178f00a845dfda7c8ce2c3f33fd8fb0db2e7601",
+        "deployedSha1": "5178f00a845dfda7c8ce2c3f33fd8fb0db2e7601"
+      }
+    ],
+    "matchedStaticRuntimeFiles": 33,
+    "comparedStaticRuntimeFiles": 39,
+    "staticDifferences": [
+      {
+        "file": "analysis.html",
+        "sha1": "0e6b995c631878195c41efc909256bf25227148f",
+        "deployedSha1": "631d13a703adab417cc285768e43041d78ecbe6b"
+      },
+      {
+        "file": "analysis-forward.html",
+        "sha1": "91be911c6700993cc17586b4faaee58ed493f733",
+        "deployedSha1": "b08da672e94346f8334f526506d892ab64077af9"
+      },
+      {
+        "file": "analysis-second.html",
+        "sha1": "418d04024b10a6fb0315093e8542550f076f6133",
+        "deployedSha1": "69b9681a9d95437d117cc046f2ad9cd453dd3348"
+      },
+      {
+        "file": "analysis-holding.html",
+        "sha1": "30630fb5efdd928b966ae6c281d0b4e08acdaef3",
+        "deployedSha1": "1c5b40b9129731c08fb4a5b2a1fdd6be1ef07ccc"
+      },
+      {
+        "file": "analysis-holding.js",
+        "sha1": "11aca66f9172514b0383b0baebe1058e53576276",
+        "deployedSha1": "8eb628c9aaafdb930015911bd38c8c9319c04e5a"
+      },
+      {
+        "file": "lib/analysis-resources.cjs",
+        "sha1": "6ebdf5eff673a9ec88dd82592aab612a0d52db7c",
+        "deployedSha1": "fbed3d80472b0349bb6738c5678711c251866e95"
+      }
+    ],
+    "extraSources": [
+      {
+        "path": "src/analysis-breadth.html",
+        "uid": "6ceef531906031d3c3fea17a64228f1b5c2af812"
+      },
+      {
+        "path": "src/analysis-paths.html",
+        "uid": "2dc81eedf52083f24062709f2b716b563d273919"
+      },
+      {
+        "path": "src/analysis-recovery.html",
+        "uid": "53c0c35d732839b1e0b2bf541094c17f277211c9"
+      }
+    ],
+    "extraSourcesMissingFromMaster": true,
+    "dynamicJsonDifferencesExpected": [
+      "analysis-data.json",
+      "analysis-forward-data.json"
+    ],
+    "runtimeErrorClusters7d": "No runtime errors returned by Vercel error clustering; not a substitute for authenticated UI testing.",
+    "newDeployment": false
+  },
+  "nextSteps": [
+    "Securely supply the existing site login credential for authenticated latest/history and desktop/mobile production acceptance.",
+    "Before any subsequent production deployment, recover and review the six changed runtime sources and three extra research pages from the current deployment; do not overwrite the 44-file production source with the older 41-file or three-file inventory.",
+    "Continue observing actual schedule delays and completed-trading-day archive completeness without new schedules or permission changes."
+  ]
+}
