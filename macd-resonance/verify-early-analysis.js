@@ -2,6 +2,7 @@
 "use strict";
 const assert=require('node:assert/strict'),data=require('./analysis-data.json'),model=require('./analysis-early'),charts=require('./analysis-research-charts'),metrics=require('./analysis-metrics'),patterns=require('./analysis-patterns'),{readSeries}=require('./research-success');
 const {series,engine}=readSeries(__dirname,data.asOf);
+const visibleBar=(bars,to,i)=>i!==null&&!!bars[i]&&metrics.day(bars[i][0])<=to;
 assert.equal(data.earlySchema,1);let watches=0,nines=0,prefixes=0,observations=0;
 for(const{id:period}of data.periods)for(let index=0;index<4;index++){
  const v=series[index][period],raw=engine.scanStructure(v.bars,v.result.dif,v.result.hist).events;
@@ -40,7 +41,7 @@ for(const scope of ['all','four','same'])for(const index of ['all',0,1,2,3])for(
   const bars=data.nineHistory[r.index][r.period];
   const events=data.earlySamples.find(e=>e.id===r.id);
   const range=metrics.sampleRange(data,r.period,scope);
-  const visible=i=>i!==null&&bars[i]&&metrics.day(bars[i][0])<=range.to;
+  const visible=i=>visibleBar(bars,range.to,i);
   const first=visible(events.nine)?events.nine:null;
   const buy=visible(events.formed)?events.formed:null;
   if(cohort==='nine')assert.notEqual(first,null);
@@ -80,6 +81,24 @@ for(const scope of ['all','four','same'])for(const index of ['all',0,1,2,3])for(
  }
  if(paired)assert(Math.abs(s.winDelta-(gained-lost)*100/paired)<1e-10);
 }
+// A real exit on the newest archived bar must remain pending until its next open.
+let pendingExitChecks=0;
+for(const {id:period} of data.periods)for(let index=0;index<4;index++){
+ const event=data.earlySamples.find(r=>r.period===period&&r.index===index&&r.exit&&r.formed!==null&&data.nineHistory[index][period][r.exit.i+1]);
+ if(!event)continue;
+ const source=data.nineHistory[index][period],exit=event.exit.i;
+ for(const nextOpen of [false,true]){
+  const prefix=source.slice(0,exit+1+(nextOpen?1:0));
+  assert.equal(prefix.length,exit+1+(nextOpen?1:0),'The real sample includes the requested cutoff');
+  const truncated={...data,earlySamples:[event],nineHistory:data.nineHistory.map((s,i)=>i===index?{...s,[period]:prefix}:s)};
+  const result=model.evaluate(truncated,{scope:'all',period,index})[0];
+  assert.equal(result.complete,visibleBar(prefix,metrics.day(data.asOf),exit+1),'Missing next open is false, not undefined');
+  assert.equal(result.complete,nextOpen);
+  assert.deepEqual(result.plans.standard.exit,nextOpen?[source[exit+1][0],source[exit+1][1],exit+1]:null);
+  pendingExitChecks++;
+ }
+}
+assert(pendingExitChecks>0);
 const bars=Array.from({length:130},(_,i)=>[new Date(Date.UTC(2020,0,i+1)).toISOString().slice(0,10),100,125,75,110]);
 const row={id:'fixture',index:0,period:'D',watch:70,nine:72,formed:75,resolution:{i:75,type:'buy'},exit:{i:120,type:'topSell'},trend:'up',contextWatch:{},contextNine:{}};
 const span={period:'D',index:0,from:bars[0][0],to:bars.at(-1)[0]};
@@ -102,6 +121,6 @@ span.to=bars.at(-1)[0];row.formed=70;row.resolution={i:70,type:'buy'};row.exit={
 result=sample();assert(!result.paired);assert.deepEqual(result.plans.combined,result.plans.standard);assert.equal(result.plans.standard.result,0);assert.equal(model.compare([result]).allStandard.winRate,0);
 row.resolution=null;row.formed=null;row.exit=null;result=sample();assert(!result.complete);assert.equal(model.compare([result]).allStandard.perOpportunity,null);
 assert.equal(model.compare([]).winDelta,null);assert.equal(model.compare([]).allCombined.mean,null);
-console.log('EARLY_RESEARCH_PASS',JSON.stringify({watches,nines,prefixes,observations,pairedExits:true,cashSeparately:true,noFuture:true}));
+console.log('EARLY_RESEARCH_PASS',JSON.stringify({watches,nines,prefixes,observations,pendingExitChecks,pairedExits:true,cashSeparately:true,noFuture:true}));
 
 require('./verify-forward-study.js');
