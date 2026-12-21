@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-18T19:59",
+  "asOf": "2026-12-21T08:23",
   "earlySchema": 1,
   "earlyDefinition": {
     "sample": "从第60根起的首次底钝化建档。低9须出现在有效钝化内、DIF首次上拐买1之前，每段只取首次。",
@@ -254,13 +254,13 @@
     },
     {
       "file": "data/history-101.json",
-      "generatedAt": "2026-12-14T09:33:24.980406+00:00",
-      "sha256": "cba58e4cb4c34ad632915d1a05272b783ccbaf5fa580096bb3ecc5ea314cdd33"
+      "generatedAt": "2026-12-21T00:23:14.410507+00:00",
+      "sha256": "9f317acd9754e67dbd60f5e5035804bbe3bffa564623f3fbd2cd603f8c75ddec"
     },
     {
       "file": "data/history-102.json",
-      "generatedAt": "2026-12-14T09:33:49.067113+00:00",
-      "sha256": "61073a6651b2affa2853ebc61a80e627e5f9d377b2d77f3b9a9d8cf5886b5bd6"
+      "generatedAt": "2026-12-21T00:23:39.562722+00:00",
+      "sha256": "10066e458aa06012ea686b2891691634f91eeae7a87d84b4f6823e207ad11759"
     }
   ],
   "chartSchema": 1,
