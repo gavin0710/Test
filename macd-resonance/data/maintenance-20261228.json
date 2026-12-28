@@ -1,0 +1,1316 @@
+{
+  "maintenanceDateLosAngeles": "2026-12-28",
+  "checkedAtUtc": "2026-12-28T16:05:41.408983+00:00",
+  "checkedAtBeijing": "2026-12-29T00:05:41.409012+08:00",
+  "baselineCommit": "f1d1065e90f4697036ce71183cd3e9d6d3c501f6",
+  "changes": "Documentation and maintenance evidence only. No runtime, strategy, source data, workflow, permission or deployment changes.",
+  "calendar": {
+    "latestCompletedTradingDay": "2026-12-28",
+    "latestCompletedTradingWeek": "2026-12-25",
+    "references": [
+      "https://www.sse.com.cn/disclosure/dealinstruc/closed/c/c_20251222_10802510.shtml",
+      "https://www.szse.cn/disclosure/notice/t20251222_618087.html"
+    ],
+    "notes": "December 25 and 28 are normal A-share trading days; December 26-27 weekend. December 29 has not opened. Calendar audit from May 25 excludes weekends, June 19, September 25, October 1-7. Raw current-week snapshot is excluded from completed weekly signals."
+  },
+  "data": {
+    "asOf": "2026-12-28T15:35",
+    "samples": 498,
+    "coverage": [
+      {
+        "index": "上证指数",
+        "period": "15",
+        "bars": 2384,
+        "first": "2026-05-25T09:45",
+        "last": "2026-12-28T15:00"
+      },
+      {
+        "index": "上证指数",
+        "period": "60",
+        "bars": 596,
+        "first": "2026-05-25T10:30",
+        "last": "2026-12-28T15:00"
+      },
+      {
+        "index": "上证指数",
+        "period": "90",
+        "bars": 447,
+        "first": "2026-05-25T11:00",
+        "last": "2026-12-28T15:00"
+      },
+      {
+        "index": "上证指数",
+        "period": "120",
+        "bars": 298,
+        "first": "2026-05-25T11:30",
+        "last": "2026-12-28T15:00"
+      },
+      {
+        "index": "上证指数",
+        "period": "D",
+        "bars": 8794,
+        "first": "1990-12-19",
+        "last": "2026-12-28"
+      },
+      {
+        "index": "上证指数",
+        "period": "W",
+        "bars": 1829,
+        "first": "1990-12-21",
+        "last": "2026-12-25"
+      },
+      {
+        "index": "深证成指",
+        "period": "15",
+        "bars": 2384,
+        "first": "2026-05-25T09:45",
+        "last": "2026-12-28T15:00"
+      },
+      {
+        "index": "深证成指",
+        "period": "60",
+        "bars": 596,
+        "first": "2026-05-25T10:30",
+        "last": "2026-12-28T15:00"
+      },
+      {
+        "index": "深证成指",
+        "period": "90",
+        "bars": 447,
+        "first": "2026-05-25T11:00",
+        "last": "2026-12-28T15:00"
+      },
+      {
+        "index": "深证成指",
+        "period": "120",
+        "bars": 298,
+        "first": "2026-05-25T11:30",
+        "last": "2026-12-28T15:00"
+      },
+      {
+        "index": "深证成指",
+        "period": "D",
+        "bars": 8747,
+        "first": "1991-04-03",
+        "last": "2026-12-28"
+      },
+      {
+        "index": "深证成指",
+        "period": "W",
+        "bars": 1811,
+        "first": "1991-04-06",
+        "last": "2026-12-25"
+      },
+      {
+        "index": "创业板指",
+        "period": "15",
+        "bars": 2384,
+        "first": "2026-05-25T09:45",
+        "last": "2026-12-28T15:00"
+      },
+      {
+        "index": "创业板指",
+        "period": "60",
+        "bars": 596,
+        "first": "2026-05-25T10:30",
+        "last": "2026-12-28T15:00"
+      },
+      {
+        "index": "创业板指",
+        "period": "90",
+        "bars": 447,
+        "first": "2026-05-25T11:00",
+        "last": "2026-12-28T15:00"
+      },
+      {
+        "index": "创业板指",
+        "period": "120",
+        "bars": 298,
+        "first": "2026-05-25T11:30",
+        "last": "2026-12-28T15:00"
+      },
+      {
+        "index": "创业板指",
+        "period": "D",
+        "bars": 4026,
+        "first": "2010-06-01",
+        "last": "2026-12-28"
+      },
+      {
+        "index": "创业板指",
+        "period": "W",
+        "bars": 849,
+        "first": "2010-06-04",
+        "last": "2026-12-25"
+      },
+      {
+        "index": "科创50",
+        "period": "15",
+        "bars": 2384,
+        "first": "2026-05-25T09:45",
+        "last": "2026-12-28T15:00"
+      },
+      {
+        "index": "科创50",
+        "period": "60",
+        "bars": 596,
+        "first": "2026-05-25T10:30",
+        "last": "2026-12-28T15:00"
+      },
+      {
+        "index": "科创50",
+        "period": "90",
+        "bars": 447,
+        "first": "2026-05-25T11:00",
+        "last": "2026-12-28T15:00"
+      },
+      {
+        "index": "科创50",
+        "period": "120",
+        "bars": 298,
+        "first": "2026-05-25T11:30",
+        "last": "2026-12-28T15:00"
+      },
+      {
+        "index": "科创50",
+        "period": "D",
+        "bars": 1695,
+        "first": "2019-12-31",
+        "last": "2026-12-28"
+      },
+      {
+        "index": "科创50",
+        "period": "W",
+        "bars": 358,
+        "first": "2020-01-03",
+        "last": "2026-12-25"
+      }
+    ],
+    "minuteChecks": [
+      {
+        "index": "上证指数",
+        "sessions": 149,
+        "bars": 2384,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "index": "深证成指",
+        "sessions": 149,
+        "bars": 2384,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "index": "创业板指",
+        "sessions": 149,
+        "bars": 2384,
+        "missing": 0,
+        "extra": 0
+      },
+      {
+        "index": "科创50",
+        "sessions": 149,
+        "bars": 2384,
+        "missing": 0,
+        "extra": 0
+      }
+    ],
+    "rawSources": [
+      {
+        "file": "data/latest.json",
+        "generatedAt": "2026-12-28T07:35:17.608575+00:00",
+        "sha256": "505dd22bdeaab46c44d5ea3121effe3060046c0e787ef9a9e8f53219e5a60222",
+        "series": [
+          {
+            "index": "上证指数",
+            "periods": {
+              "15": {
+                "count": 896,
+                "first": "2026-10-12T09:45",
+                "last": "2026-12-28T15:00"
+              },
+              "60": {
+                "count": 232,
+                "first": "2026-10-08T10:30",
+                "last": "2026-12-28T15:00"
+              },
+              "101": {
+                "count": 501,
+                "first": "2024-12-05",
+                "last": "2026-12-28"
+              },
+              "102": {
+                "count": 351,
+                "first": "2020-03-06",
+                "last": "2026-12-28"
+              }
+            }
+          },
+          {
+            "index": "深证成指",
+            "periods": {
+              "15": {
+                "count": 896,
+                "first": "2026-10-12T09:45",
+                "last": "2026-12-28T15:00"
+              },
+              "60": {
+                "count": 232,
+                "first": "2026-10-08T10:30",
+                "last": "2026-12-28T15:00"
+              },
+              "101": {
+                "count": 501,
+                "first": "2024-12-05",
+                "last": "2026-12-28"
+              },
+              "102": {
+                "count": 351,
+                "first": "2020-03-06",
+                "last": "2026-12-28"
+              }
+            }
+          },
+          {
+            "index": "创业板指",
+            "periods": {
+              "15": {
+                "count": 896,
+                "first": "2026-10-12T09:45",
+                "last": "2026-12-28T15:00"
+              },
+              "60": {
+                "count": 232,
+                "first": "2026-10-08T10:30",
+                "last": "2026-12-28T15:00"
+              },
+              "101": {
+                "count": 501,
+                "first": "2024-12-05",
+                "last": "2026-12-28"
+              },
+              "102": {
+                "count": 351,
+                "first": "2020-03-06",
+                "last": "2026-12-28"
+              }
+            }
+          },
+          {
+            "index": "科创50",
+            "periods": {
+              "15": {
+                "count": 896,
+                "first": "2026-10-12T09:45",
+                "last": "2026-12-28T15:00"
+              },
+              "60": {
+                "count": 232,
+                "first": "2026-10-08T10:30",
+                "last": "2026-12-28T15:00"
+              },
+              "101": {
+                "count": 501,
+                "first": "2024-12-05",
+                "last": "2026-12-28"
+              },
+              "102": {
+                "count": 351,
+                "first": "2020-03-06",
+                "last": "2026-12-28"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "file": "data/history-15.json",
+        "generatedAt": "2026-12-28T07:35:17.625169+00:00",
+        "sha256": "5dc362d707f08d2256c3552d27b42174b3d85269e2e4784a8f617c6fcb224090",
+        "series": [
+          {
+            "index": "上证指数",
+            "periods": {
+              "15": {
+                "count": 2384,
+                "first": "2026-05-25T09:45",
+                "last": "2026-12-28T15:00"
+              }
+            }
+          },
+          {
+            "index": "深证成指",
+            "periods": {
+              "15": {
+                "count": 2384,
+                "first": "2026-05-25T09:45",
+                "last": "2026-12-28T15:00"
+              }
+            }
+          },
+          {
+            "index": "创业板指",
+            "periods": {
+              "15": {
+                "count": 2384,
+                "first": "2026-05-25T09:45",
+                "last": "2026-12-28T15:00"
+              }
+            }
+          },
+          {
+            "index": "科创50",
+            "periods": {
+              "15": {
+                "count": 2384,
+                "first": "2026-05-25T09:45",
+                "last": "2026-12-28T15:00"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "file": "data/history-101.json",
+        "generatedAt": "2026-12-28T01:02:16.077460+00:00",
+        "sha256": "3cc4d0e24f59429be38d081a9d67a3fc491dedf697c8b293e3bd4690d4da621c",
+        "series": [
+          {
+            "index": "上证指数",
+            "periods": {
+              "101": {
+                "count": 8793,
+                "first": "1990-12-19",
+                "last": "2026-12-25"
+              }
+            }
+          },
+          {
+            "index": "深证成指",
+            "periods": {
+              "101": {
+                "count": 8746,
+                "first": "1991-04-03",
+                "last": "2026-12-25"
+              }
+            }
+          },
+          {
+            "index": "创业板指",
+            "periods": {
+              "101": {
+                "count": 4025,
+                "first": "2010-06-01",
+                "last": "2026-12-25"
+              }
+            }
+          },
+          {
+            "index": "科创50",
+            "periods": {
+              "101": {
+                "count": 1694,
+                "first": "2019-12-31",
+                "last": "2026-12-25"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "file": "data/history-102.json",
+        "generatedAt": "2026-12-28T01:02:41.385006+00:00",
+        "sha256": "3dea64f4aa55345688b565c7f688ecbdb76e6cff330e74f1977f03343928cdb1",
+        "series": [
+          {
+            "index": "上证指数",
+            "periods": {
+              "102": {
+                "count": 1829,
+                "first": "1990-12-21",
+                "last": "2026-12-25"
+              }
+            }
+          },
+          {
+            "index": "深证成指",
+            "periods": {
+              "102": {
+                "count": 1811,
+                "first": "1991-04-06",
+                "last": "2026-12-25"
+              }
+            }
+          },
+          {
+            "index": "创业板指",
+            "periods": {
+              "102": {
+                "count": 849,
+                "first": "2010-06-04",
+                "last": "2026-12-25"
+              }
+            }
+          },
+          {
+            "index": "科创50",
+            "periods": {
+              "102": {
+                "count": 358,
+                "first": "2020-01-03",
+                "last": "2026-12-25"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "archivePreservation": {
+    "baselineCommit": "4f481620518984b1df0b0a9d61f98cf714d2fa6f",
+    "checks": [
+      {
+        "index": 0,
+        "priorBars": 2224,
+        "currentBars": 2384,
+        "preserved": true,
+        "added": 160
+      },
+      {
+        "index": 1,
+        "priorBars": 2224,
+        "currentBars": 2384,
+        "preserved": true,
+        "added": 160
+      },
+      {
+        "index": 2,
+        "priorBars": 2224,
+        "currentBars": 2384,
+        "preserved": true,
+        "added": 160
+      },
+      {
+        "index": 3,
+        "priorBars": 2224,
+        "currentBars": 2384,
+        "preserved": true,
+        "added": 160
+      }
+    ]
+  },
+  "schedule": {
+    "marketWorkflow": {
+      "id": 417533958,
+      "node_id": "W_kwDOBA1h6s4Y4xAG",
+      "name": "MACD resonance market data",
+      "path": ".github/workflows/macd-resonance-data.yml",
+      "state": "active",
+      "created_at": "2026-11-14T01:13:48.000+08:00",
+      "updated_at": "2026-11-14T01:13:48.000+08:00",
+      "url": "https://api.github.com/repos/gavin0710/Test/actions/workflows/417533958",
+      "html_url": "https://github.com/gavin0710/Test/blob/master/.github/workflows/macd-resonance-data.yml",
+      "badge_url": "https://github.com/gavin0710/Test/workflows/MACD%20resonance%20market%20data/badge.svg"
+    },
+    "historyWorkflow": {
+      "id": 417963040,
+      "node_id": "W_kwDOBA1h6s4Y6Zwg",
+      "name": "Backfill all available MACD index daily weekly history",
+      "path": ".github/workflows/macd-history-backfill.yml",
+      "state": "active",
+      "created_at": "2026-11-14T10:53:49.000+08:00",
+      "updated_at": "2026-11-14T10:53:49.000+08:00",
+      "url": "https://api.github.com/repos/gavin0710/Test/actions/workflows/417963040",
+      "html_url": "https://github.com/gavin0710/Test/blob/master/.github/workflows/macd-history-backfill.yml",
+      "badge_url": "https://github.com/gavin0710/Test/workflows/Backfill%20all%20available%20MACD%20index%20daily%20weekly%20history/badge.svg"
+    },
+    "marketRunsUtcFrom20261221": [
+      {
+        "id": 52248559546,
+        "url": "https://github.com/gavin0710/Test/actions/runs/52248559546",
+        "event": "schedule",
+        "conclusion": "success",
+        "createdAt": "2026-12-28T07:31:39Z",
+        "headSha": "b66c4a1da197a8db181e9c255bafbaee96cb2dff"
+      },
+      {
+        "id": 51801437992,
+        "url": "https://github.com/gavin0710/Test/actions/runs/51801437992",
+        "event": "schedule",
+        "conclusion": "success",
+        "createdAt": "2026-12-25T14:42:17Z",
+        "headSha": "79ffd6284289b4ed6598ddfcae002b4462ed4440"
+      },
+      {
+        "id": 51744920187,
+        "url": "https://github.com/gavin0710/Test/actions/runs/51744920187",
+        "event": "schedule",
+        "conclusion": "success",
+        "createdAt": "2026-12-25T07:08:35Z",
+        "headSha": "8cfb2e1727164e4185b11b163f85a997e1aa4271"
+      },
+      {
+        "id": 51604776802,
+        "url": "https://github.com/gavin0710/Test/actions/runs/51604776802",
+        "event": "schedule",
+        "conclusion": "success",
+        "createdAt": "2026-12-24T14:28:30Z",
+        "headSha": "fffc6ecf053c6e7faf372263b69abcc69eb8edae"
+      },
+      {
+        "id": 51530346628,
+        "url": "https://github.com/gavin0710/Test/actions/runs/51530346628",
+        "event": "schedule",
+        "conclusion": "success",
+        "createdAt": "2026-12-24T06:51:17Z",
+        "headSha": "b144facabb543ff07a63c923641c18b4606fe2cf"
+      },
+      {
+        "id": 51354255776,
+        "url": "https://github.com/gavin0710/Test/actions/runs/51354255776",
+        "event": "schedule",
+        "conclusion": "success",
+        "createdAt": "2026-12-23T14:19:15Z",
+        "headSha": "2bf235e8f0fdca5a557059d1d47d7f1bd00acab8"
+      },
+      {
+        "id": 51268122229,
+        "url": "https://github.com/gavin0710/Test/actions/runs/51268122229",
+        "event": "schedule",
+        "conclusion": "success",
+        "createdAt": "2026-12-23T06:40:27Z",
+        "headSha": "71e70387b89a2dc3c462b33e9e1cbc77d3134015"
+      },
+      {
+        "id": 51088667901,
+        "url": "https://github.com/gavin0710/Test/actions/runs/51088667901",
+        "event": "schedule",
+        "conclusion": "success",
+        "createdAt": "2026-12-22T14:56:21Z",
+        "headSha": "20e54ba58b3c50a81541bb6cb226b70fadc62803"
+      },
+      {
+        "id": 50996880856,
+        "url": "https://github.com/gavin0710/Test/actions/runs/50996880856",
+        "event": "schedule",
+        "conclusion": "success",
+        "createdAt": "2026-12-22T07:07:12Z",
+        "headSha": "bdb9099e33aebdf8e732c011ba5c91aa3cb753a7"
+      },
+      {
+        "id": 50842548729,
+        "url": "https://github.com/gavin0710/Test/actions/runs/50842548729",
+        "event": "schedule",
+        "conclusion": "success",
+        "createdAt": "2026-12-21T16:09:56Z",
+        "headSha": "e98bb0a83ec93236dcf32fdc8fd60b5f249a9983"
+      },
+      {
+        "id": 50743642661,
+        "url": "https://github.com/gavin0710/Test/actions/runs/50743642661",
+        "event": "schedule",
+        "conclusion": "success",
+        "createdAt": "2026-12-21T06:31:40Z",
+        "headSha": "eb38556c90723452f2b32cf56c59678e7a8945d6"
+      }
+    ],
+    "historyRun": {
+      "id": 52199162618,
+      "url": "https://github.com/gavin0710/Test/actions/runs/52199162618",
+      "event": "schedule",
+      "createdAtUtc": "2026-12-28T01:01:35Z",
+      "conclusion": "success",
+      "jobId": 161416675903,
+      "passLines": [
+        "2026-12-28T01:02:44.5964866Z MACD_SUCCESS_ANALYSIS_PASS {\"series\":24,\"samples\":497,\"asOf\":\"2026-12-28T09:02\"}",
+        "2026-12-28T01:02:45.5434188Z EARLY_RESEARCH_PASS {\"watches\":516,\"nines\":98,\"prefixes\":96,\"observations\":2508,\"pendingExitChecks\":40,\"pairedExits\":true,\"cashSeparately\":true,\"noFuture\":true}",
+        "2026-12-28T01:02:45.5469291Z FORWARD_STUDY_PASS: registration cutoff, next opens, failed watches, late signals, frozen records and launch-date sensitivity",
+        "2026-12-28T01:02:47.3311914Z    9df8424..61c05e1  HEAD -> master"
+      ]
+    },
+    "notes": "11 actual market schedule runs in the last 100 Actions records from December 21 through inspection; all succeeded. Not a guaranteed 15-minute feed. Latest market job 161574190660 fetched 16/16 source series, zero failed sources, generated at 2026-12-28 15:35 Beijing and pushed f1d1065. Existing cron/permissions/concurrency unchanged."
+  },
+  "verification": {
+    "local": {
+      "engineAssertions": 8129,
+      "ledgerSummary": {
+        "periods": 24,
+        "buy1": 307,
+        "closed": 265,
+        "open": 72,
+        "stops": 46,
+        "topExits": 189
+      },
+      "ledgerBySeries": [
+        {
+          "index": "上证指数",
+          "period": "15",
+          "bars": 2384,
+          "buys": 24,
+          "closed": 28,
+          "open": 2,
+          "stops": 2,
+          "topExits": 20,
+          "correctionStops": 1,
+          "correctionStopUnits": 6
+        },
+        {
+          "index": "上证指数",
+          "period": "60",
+          "bars": 596,
+          "buys": 4,
+          "closed": 2,
+          "open": 2,
+          "stops": 1,
+          "topExits": 1,
+          "correctionStops": 0,
+          "correctionStopUnits": 0
+        },
+        {
+          "index": "上证指数",
+          "period": "90",
+          "bars": 447,
+          "buys": 4,
+          "closed": 1,
+          "open": 3,
+          "stops": 1,
+          "topExits": 0,
+          "correctionStops": 0,
+          "correctionStopUnits": 0
+        },
+        {
+          "index": "上证指数",
+          "period": "120",
+          "bars": 298,
+          "buys": 1,
+          "closed": 0,
+          "open": 1,
+          "stops": 0,
+          "topExits": 0,
+          "correctionStops": 0,
+          "correctionStopUnits": 0
+        },
+        {
+          "index": "上证指数",
+          "period": "D",
+          "bars": 8794,
+          "buys": 47,
+          "closed": 56,
+          "open": 1,
+          "stops": 10,
+          "topExits": 36,
+          "correctionStops": 3,
+          "correctionStopUnits": 10
+        },
+        {
+          "index": "上证指数",
+          "period": "W",
+          "bars": 1829,
+          "buys": 9,
+          "closed": 9,
+          "open": 0,
+          "stops": 2,
+          "topExits": 7,
+          "correctionStops": 0,
+          "correctionStopUnits": 0
+        },
+        {
+          "index": "深证成指",
+          "period": "15",
+          "bars": 2384,
+          "buys": 18,
+          "closed": 5,
+          "open": 13,
+          "stops": 1,
+          "topExits": 4,
+          "correctionStops": 0,
+          "correctionStopUnits": 0
+        },
+        {
+          "index": "深证成指",
+          "period": "60",
+          "bars": 596,
+          "buys": 7,
+          "closed": 2,
+          "open": 5,
+          "stops": 1,
+          "topExits": 1,
+          "correctionStops": 0,
+          "correctionStopUnits": 0
+        },
+        {
+          "index": "深证成指",
+          "period": "90",
+          "bars": 447,
+          "buys": 6,
+          "closed": 2,
+          "open": 4,
+          "stops": 2,
+          "topExits": 0,
+          "correctionStops": 0,
+          "correctionStopUnits": 0
+        },
+        {
+          "index": "深证成指",
+          "period": "120",
+          "bars": 298,
+          "buys": 3,
+          "closed": 0,
+          "open": 3,
+          "stops": 0,
+          "topExits": 0,
+          "correctionStops": 0,
+          "correctionStopUnits": 0
+        },
+        {
+          "index": "深证成指",
+          "period": "D",
+          "bars": 8747,
+          "buys": 54,
+          "closed": 60,
+          "open": 1,
+          "stops": 12,
+          "topExits": 41,
+          "correctionStops": 2,
+          "correctionStopUnits": 7
+        },
+        {
+          "index": "深证成指",
+          "period": "W",
+          "bars": 1811,
+          "buys": 11,
+          "closed": 11,
+          "open": 0,
+          "stops": 0,
+          "topExits": 11,
+          "correctionStops": 0,
+          "correctionStopUnits": 0
+        },
+        {
+          "index": "创业板指",
+          "period": "15",
+          "bars": 2384,
+          "buys": 21,
+          "closed": 7,
+          "open": 14,
+          "stops": 1,
+          "topExits": 6,
+          "correctionStops": 0,
+          "correctionStopUnits": 0
+        },
+        {
+          "index": "创业板指",
+          "period": "60",
+          "bars": 596,
+          "buys": 9,
+          "closed": 4,
+          "open": 7,
+          "stops": 0,
+          "topExits": 2,
+          "correctionStops": 1,
+          "correctionStopUnits": 2
+        },
+        {
+          "index": "创业板指",
+          "period": "90",
+          "bars": 447,
+          "buys": 8,
+          "closed": 1,
+          "open": 7,
+          "stops": 0,
+          "topExits": 1,
+          "correctionStops": 0,
+          "correctionStopUnits": 0
+        },
+        {
+          "index": "创业板指",
+          "period": "120",
+          "bars": 298,
+          "buys": 6,
+          "closed": 0,
+          "open": 6,
+          "stops": 0,
+          "topExits": 0,
+          "correctionStops": 0,
+          "correctionStopUnits": 0
+        },
+        {
+          "index": "创业板指",
+          "period": "D",
+          "bars": 4026,
+          "buys": 22,
+          "closed": 24,
+          "open": 1,
+          "stops": 5,
+          "topExits": 16,
+          "correctionStops": 1,
+          "correctionStopUnits": 3
+        },
+        {
+          "index": "创业板指",
+          "period": "W",
+          "bars": 849,
+          "buys": 7,
+          "closed": 7,
+          "open": 0,
+          "stops": 1,
+          "topExits": 6,
+          "correctionStops": 0,
+          "correctionStopUnits": 0
+        },
+        {
+          "index": "科创50",
+          "period": "15",
+          "bars": 2384,
+          "buys": 19,
+          "closed": 17,
+          "open": 2,
+          "stops": 2,
+          "topExits": 15,
+          "correctionStops": 0,
+          "correctionStopUnits": 0
+        },
+        {
+          "index": "科创50",
+          "period": "60",
+          "bars": 596,
+          "buys": 9,
+          "closed": 9,
+          "open": 0,
+          "stops": 2,
+          "topExits": 7,
+          "correctionStops": 0,
+          "correctionStopUnits": 0
+        },
+        {
+          "index": "科创50",
+          "period": "90",
+          "bars": 447,
+          "buys": 3,
+          "closed": 3,
+          "open": 0,
+          "stops": 0,
+          "topExits": 3,
+          "correctionStops": 0,
+          "correctionStopUnits": 0
+        },
+        {
+          "index": "科创50",
+          "period": "120",
+          "bars": 298,
+          "buys": 2,
+          "closed": 2,
+          "open": 0,
+          "stops": 0,
+          "topExits": 2,
+          "correctionStops": 0,
+          "correctionStopUnits": 0
+        },
+        {
+          "index": "科创50",
+          "period": "D",
+          "bars": 1695,
+          "buys": 9,
+          "closed": 11,
+          "open": 0,
+          "stops": 2,
+          "topExits": 7,
+          "correctionStops": 1,
+          "correctionStopUnits": 2
+        },
+        {
+          "index": "科创50",
+          "period": "W",
+          "bars": 358,
+          "buys": 4,
+          "closed": 4,
+          "open": 0,
+          "stops": 1,
+          "topExits": 3,
+          "correctionStops": 0,
+          "correctionStopUnits": 0
+        }
+      ],
+      "successSamples": 498,
+      "earlyExitBoundaries": 40,
+      "collectorTests": 7,
+      "siteAccess": "PASS: random test credential, gate, APIs, cookie and configuration boundaries",
+      "production": "file:///workspace/scratch/cd315f3a7ffd/repo/macd-resonance/verify-production.mjs:29\n      throw Error('Production is password protected; configure the MACD_SITE_PASSWORD Actions secret. A login page HTTP 200 is not dashboard acceptance.');\n            ^\n\nError: Production is password protected; configure the MACD_SITE_PASSWORD Actions secret. A login page HTTP 200 is not dashboard acceptance.\n    at file:///workspace/scratch/cd315f3a7ffd/repo/macd-resonance/verify-production.mjs:29:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n\nNode.js v24.24.0\n",
+      "productionExitCode": 1
+    },
+    "github": {
+      "runId": 52332092092,
+      "url": "https://github.com/gavin0710/Test/actions/runs/52332092092",
+      "headSha": "f1d1065e90f4697036ce71183cd3e9d6d3c501f6",
+      "event": "workflow_dispatch",
+      "conclusion": "success",
+      "jobId": 161853516147,
+      "passLines": [
+        "2026-12-28T16:01:55.8535917Z PASS: 8129 assertions: close-price divergence, 3 opposite bars, linked buy-sell trade, enabled correction stop, four-chart replay, late JSONP lifecycle",
+        "2026-12-28T16:01:56.2705434Z LEDGER_REAL_HISTORY_SUMMARY {\"periods\":24,\"buy1\":307,\"closed\":265,\"open\":72,\"stops\":46,\"topExits\":189}",
+        "2026-12-28T16:01:56.2743631Z LEDGER_REAL_HISTORY_ALL_PASS",
+        "2026-12-28T16:01:58.4857014Z MACD_SUCCESS_ANALYSIS_PASS {\"series\":24,\"samples\":498,\"asOf\":\"2026-12-28T15:35\"}",
+        "2026-12-28T16:02:00.5208615Z SUCCESS_REFRESH_PASS: archive cutoff, new OHLC, reproducibility and failed-write preservation",
+        "2026-12-28T16:02:01.2392188Z BUY1_PATTERNS_PASS {\"anchors\":307,\"delayedConfirmations\":171,\"comparisons\":900,\"causalHigherTimeframe\":true,\"repricedEntry\":true,\"scopeCensoring\":true}",
+        "2026-12-28T16:02:02.5014620Z NINE_ANALYSIS_PASS {\"series\":24,\"sequences\":1292,\"comparisons\":135,\"scopeCensoring\":true,\"repricedTen\":true,\"pairedEndpoints\":true,\"frozenTrend\":true}",
+        "2026-12-28T16:02:04.0165977Z NINE_CHARTS_PASS {\"chartChecks\":25458,\"exactOHLC\":true,\"exactEndpoints\":true,\"recentSuccessFailure\":true}",
+        "2026-12-28T16:02:04.9373069Z EARLY_RESEARCH_PASS {\"watches\":519,\"nines\":99,\"prefixes\":96,\"observations\":2524,\"pendingExitChecks\":40,\"pairedExits\":true,\"cashSeparately\":true,\"noFuture\":true}",
+        "2026-12-28T16:02:04.9395667Z FORWARD_STUDY_PASS: registration cutoff, next opens, failed watches, late signals, frozen records and launch-date sensitivity",
+        "2026-12-28T16:02:27.1132152Z HOLDING_STUDY_PASS 26 paired buy/sell charts, 59 weekly decisions, funding and alert denominators",
+        "2026-12-28T16:02:27.1139986Z RISK_STUDY_PASS 122 pairs, 27 original stops unchanged, 4 independent exits and 2 account windows",
+        "2026-12-28T16:02:27.1174859Z REENTRY_PASS 122 pairs, 59 breaks, two re-entry rules, 3-close filter, half exits and funded sensitivity",
+        "2026-12-28T16:02:27.1196935Z SECOND_STUDY_PASS 59 breaches, 27 links, 22 of 76 distinct repeat signals, 26 losses and three funded windows",
+        "2026-12-28T16:02:27.9437282Z SECOND_UI_PASS 1500 76 buy and sell chart pairs, 4 account views, loss attribution",
+        "2026-12-28T16:02:29.0271648Z REENTRY_UI_PASS 1500 118 price charts, 4 account views, case links",
+        "2026-12-28T16:02:31.6736247Z PRIMARY_RESEARCH_UI_PASS {\"viewport\":{\"width\":1500,\"height\":960},\"pairedExits\":true,\"failedSetups\":true,\"closedTradeWinRate\":true,\"conditions\":true,\"charts\":true}",
+        "2026-12-28T16:02:39.1329525Z ANALYSIS_PAGES_UI_PASS {\"viewport\":{\"width\":1500,\"height\":960},\"pages\":9,\"realPngExamples\":8,\"actualTenPrice\":true,\"reversalTargets\":true,\"legacyDeepLink\":true}",
+        "2026-12-28T16:02:39.1345368Z LEDGER_UI_PASS {\"viewport\":{\"width\":1500,\"height\":960},\"buy\":\"2024-01-16\",\"stop\":\"2024-01-22\",\"structures\":47,\"trades\":265,\"renderedRows\":265,\"open\":72,\"shownOpen\":72,\"hasStructureColumn\":true,\"validPaths\":true,\"daySignalBuys\":7,\"dayUnitBuys\":22,\"daySignalStops\":7,\"dayUnitStops\":22,\"dailyDisplay\":\"日线1990-12-19～2026-12-28116246920925994327 / 227 / 22203182291518556.29%+20.06%+8.25%3145\",\"stopRows\":7,\"stopUnits\":22,\"historyCount\":1191,\"rawEvents\":1206,\"vanish\":true,\"unpaired\":145,\"expectedUnpaired\":145,\"projectionPanels\":[{\"i\":0,\"mode\":\"candidate\",\"shown\":false,\"expected\":false},{\"i\":1,\"mode\":\"candidate\",\"shown\":false,\"expected\":false},{\"i\":2,\"mode\":\"watch\",\"shown\":true,\"expected\":true},{\"i\":3,\"mode\":\"candidate\",\"shown\":false,\"expected\":false}]}",
+        "2026-12-28T16:02:53.7408591Z SECOND_UI_PASS 390 76 buy and sell chart pairs, 4 account views, loss attribution",
+        "2026-12-28T16:02:54.6170722Z REENTRY_UI_PASS 390 118 price charts, 4 account views, case links",
+        "2026-12-28T16:02:57.6389916Z PRIMARY_RESEARCH_UI_PASS {\"viewport\":{\"width\":390,\"height\":844},\"pairedExits\":true,\"failedSetups\":true,\"closedTradeWinRate\":true,\"conditions\":true,\"charts\":true}",
+        "2026-12-28T16:03:05.7578239Z ANALYSIS_PAGES_UI_PASS {\"viewport\":{\"width\":390,\"height\":844},\"pages\":9,\"realPngExamples\":8,\"actualTenPrice\":true,\"reversalTargets\":true,\"legacyDeepLink\":true}",
+        "2026-12-28T16:03:05.7588024Z LEDGER_UI_PASS {\"viewport\":{\"width\":390,\"height\":844},\"buy\":\"2024-01-16\",\"stop\":\"2024-01-22\",\"structures\":47,\"trades\":265,\"renderedRows\":265,\"open\":72,\"shownOpen\":72,\"hasStructureColumn\":true,\"validPaths\":true,\"daySignalBuys\":7,\"dayUnitBuys\":22,\"daySignalStops\":7,\"dayUnitStops\":22,\"dailyDisplay\":\"日线1990-12-19～2026-12-28116246920925994327 / 227 / 22203182291518556.29%+20.06%+8.25%3145\",\"stopRows\":7,\"stopUnits\":22,\"historyCount\":1191,\"rawEvents\":1206,\"vanish\":true,\"unpaired\":145,\"expectedUnpaired\":145,\"projectionPanels\":[{\"i\":0,\"mode\":\"candidate\",\"shown\":false,\"expected\":false},{\"i\":1,\"mode\":\"candidate\",\"shown\":false,\"expected\":false},{\"i\":2,\"mode\":\"watch\",\"shown\":true,\"expected\":true},{\"i\":3,\"mode\":\"candidate\",\"shown\":false,\"expected\":false}]}"
+      ],
+      "scope": "Archived real OHLC; desktop 1500x960, mobile 390x844, 320px layout, synchronized four charts, six periods, trade replay. Not authenticated production acceptance."
+    }
+  },
+  "production": {
+    "domain": "https://macd-resonance-monitor.vercel.app/",
+    "projectId": "prj_WkQ8vyxZEjIUpmlsNlBIunDAeZd3",
+    "teamId": "team_gt1sFj8KUvzE67cKTRUq9UvK",
+    "deploymentId": "dpl_B6g8YBNt2DnWdTjBGoDVZv2eMqgo",
+    "createdAtUtc": "2026-12-12T22:36:42.069000+00:00",
+    "status": "READY",
+    "gitMetadata": {},
+    "aliases": [
+      "macd-resonance-monitor.vercel.app",
+      "macd-resonance-monitor-gavinfunvip-7265.vercel.app"
+    ],
+    "anonymousHttp": [
+      {
+        "path": "/",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
+        "bytes": 2605,
+        "sha256": "9705ef64cb5a16545dc32f99c2d508888dee3ca3f99d4219617fae211d9bbf50",
+        "date": "Mon, 28 Dec 2026 16:02:53 GMT",
+        "loginGate": true,
+        "body": null
+      },
+      {
+        "path": "/api/latest",
+        "status": 401,
+        "contentType": "application/json; charset=utf-8",
+        "bytes": 48,
+        "sha256": "32a95e4db00f03513b8929314740224ffa5034ce02375f4558ded92a687aa316",
+        "date": "Mon, 28 Dec 2026 16:02:53 GMT",
+        "loginGate": false,
+        "body": "{\"error\":\"请先输入访问密码\",\"login\":\"/\"}"
+      },
+      {
+        "path": "/api/history?period=15",
+        "status": 401,
+        "contentType": "application/json; charset=utf-8",
+        "bytes": 48,
+        "sha256": "32a95e4db00f03513b8929314740224ffa5034ce02375f4558ded92a687aa316",
+        "date": "Mon, 28 Dec 2026 16:02:53 GMT",
+        "loginGate": false,
+        "body": "{\"error\":\"请先输入访问密码\",\"login\":\"/\"}"
+      },
+      {
+        "path": "/api/history?period=101",
+        "status": 401,
+        "contentType": "application/json; charset=utf-8",
+        "bytes": 48,
+        "sha256": "32a95e4db00f03513b8929314740224ffa5034ce02375f4558ded92a687aa316",
+        "date": "Mon, 28 Dec 2026 16:02:53 GMT",
+        "loginGate": false,
+        "body": "{\"error\":\"请先输入访问密码\",\"login\":\"/\"}"
+      },
+      {
+        "path": "/api/history?period=102",
+        "status": 401,
+        "contentType": "application/json; charset=utf-8",
+        "bytes": 48,
+        "sha256": "32a95e4db00f03513b8929314740224ffa5034ce02375f4558ded92a687aa316",
+        "date": "Mon, 28 Dec 2026 16:02:53 GMT",
+        "loginGate": false,
+        "body": "{\"error\":\"请先输入访问密码\",\"login\":\"/\"}"
+      }
+    ],
+    "browser": "Visible access verification/password form. No valid signed-in session.",
+    "authenticatedAcceptance": "BLOCKED: existing site credential absent from process; verify-production.mjs explicitly stopped at password gate. All four data API requests returned 401. No login bypass or credential changes.",
+    "runtimeErrors7d": "No errors returned by Vercel error clustering. Does not replace authenticated browser acceptance.",
+    "runtimeSources": [
+      {
+        "file": "index.html",
+        "sha1": "5b325f9c579d606efb7f69b0d2cb81acc9f42425",
+        "deployedSha1": "5b325f9c579d606efb7f69b0d2cb81acc9f42425"
+      },
+      {
+        "file": "analysis.html",
+        "sha1": "0e6b995c631878195c41efc909256bf25227148f",
+        "deployedSha1": "631d13a703adab417cc285768e43041d78ecbe6b"
+      },
+      {
+        "file": "analysis-macd.html",
+        "sha1": "1ddafd89d5353503e1ddaacd3477d997204d5334",
+        "deployedSha1": "1ddafd89d5353503e1ddaacd3477d997204d5334"
+      },
+      {
+        "file": "analysis-early.html",
+        "sha1": "16ff878580fa920f7c70ad8727b14c3ca95067bb",
+        "deployedSha1": "16ff878580fa920f7c70ad8727b14c3ca95067bb"
+      },
+      {
+        "file": "analysis-nine.html",
+        "sha1": "2a3319810dcd1643bbdff876290be8b1dba87e35",
+        "deployedSha1": "2a3319810dcd1643bbdff876290be8b1dba87e35"
+      },
+      {
+        "file": "analysis-forward.html",
+        "sha1": "91be911c6700993cc17586b4faaee58ed493f733",
+        "deployedSha1": "b08da672e94346f8334f526506d892ab64077af9"
+      },
+      {
+        "file": "analysis-second.html",
+        "sha1": "418d04024b10a6fb0315093e8542550f076f6133",
+        "deployedSha1": "69b9681a9d95437d117cc046f2ad9cd453dd3348"
+      },
+      {
+        "file": "analysis-reentry.html",
+        "sha1": "1fa6f71b89dd3cf72d9856573a0f441f728d5c6d",
+        "deployedSha1": "1fa6f71b89dd3cf72d9856573a0f441f728d5c6d"
+      },
+      {
+        "file": "analysis-holding.html",
+        "sha1": "30630fb5efdd928b966ae6c281d0b4e08acdaef3",
+        "deployedSha1": "1c5b40b9129731c08fb4a5b2a1fdd6be1ef07ccc"
+      },
+      {
+        "file": "analysis-buy-baseline.html",
+        "sha1": "abcc3a48f1526953b42d475f08d10901e99a1032",
+        "deployedSha1": "abcc3a48f1526953b42d475f08d10901e99a1032"
+      },
+      {
+        "file": "analysis-buy-patterns.html",
+        "sha1": "f4835966c3201c457c9e917e746befae92502be6",
+        "deployedSha1": "f4835966c3201c457c9e917e746befae92502be6"
+      },
+      {
+        "file": "analysis-buy-confirm.html",
+        "sha1": "c9f7f241047b494159a71d542199b422084f9d68",
+        "deployedSha1": "c9f7f241047b494159a71d542199b422084f9d68"
+      },
+      {
+        "file": "analysis-history-compare.html",
+        "sha1": "9e7b95a5878054fd5951da12d493980b2ec674e0",
+        "deployedSha1": "9e7b95a5878054fd5951da12d493980b2ec674e0"
+      },
+      {
+        "file": "analysis-trades.html",
+        "sha1": "37f19da8282d7d5f8eda551376fac0f945e587ec",
+        "deployedSha1": "37f19da8282d7d5f8eda551376fac0f945e587ec"
+      },
+      {
+        "file": "analysis.css",
+        "sha1": "2d2a82abf568e42704d34fbc7f2f66dcad4b4926",
+        "deployedSha1": "2d2a82abf568e42704d34fbc7f2f66dcad4b4926"
+      },
+      {
+        "file": "workspace.css",
+        "sha1": "daf1fcc0b28ee09f078351acaffcbf74ec38e8ef",
+        "deployedSha1": "daf1fcc0b28ee09f078351acaffcbf74ec38e8ef"
+      },
+      {
+        "file": "analysis-app.js",
+        "sha1": "e0546d2f081bdaae7ad6e0e4e608a0e3f3c3e8d3",
+        "deployedSha1": "e0546d2f081bdaae7ad6e0e4e608a0e3f3c3e8d3"
+      },
+      {
+        "file": "analysis-metrics.js",
+        "sha1": "2732c0ff3cb08bfc6328ceb19361119b998b40bc",
+        "deployedSha1": "2732c0ff3cb08bfc6328ceb19361119b998b40bc"
+      },
+      {
+        "file": "analysis-patterns.js",
+        "sha1": "b218b9c756e924d2c902a9c166f71ce85507bf9d",
+        "deployedSha1": "b218b9c756e924d2c902a9c166f71ce85507bf9d"
+      },
+      {
+        "file": "analysis-nine.js",
+        "sha1": "17048a7cbb1ddd393d9c901e7652f7f97cab1cd8",
+        "deployedSha1": "17048a7cbb1ddd393d9c901e7652f7f97cab1cd8"
+      },
+      {
+        "file": "analysis-nine-charts.js",
+        "sha1": "d8fca1b840c5757c87750fd9b993844d38b2b1a6",
+        "deployedSha1": "d8fca1b840c5757c87750fd9b993844d38b2b1a6"
+      },
+      {
+        "file": "analysis-trades.js",
+        "sha1": "53b056e5f2126be46b89fb854026169d01ed87e9",
+        "deployedSha1": "53b056e5f2126be46b89fb854026169d01ed87e9"
+      },
+      {
+        "file": "analysis-early.js",
+        "sha1": "a680f73b8e33b1cbdf9bc22dd707fb820f265376",
+        "deployedSha1": "a680f73b8e33b1cbdf9bc22dd707fb820f265376"
+      },
+      {
+        "file": "analysis-early-view.js",
+        "sha1": "0df7b4dd8ce19fc6f30b352c2a72df89721ebe33",
+        "deployedSha1": "0df7b4dd8ce19fc6f30b352c2a72df89721ebe33"
+      },
+      {
+        "file": "analysis-research-charts.js",
+        "sha1": "31421e348b35f59e0d4eeeabcec883bb5cb667e4",
+        "deployedSha1": "31421e348b35f59e0d4eeeabcec883bb5cb667e4"
+      },
+      {
+        "file": "analysis-macd.js",
+        "sha1": "fcfc161c5d23bbf3b532ff95bfbc6958e5982b3e",
+        "deployedSha1": "fcfc161c5d23bbf3b532ff95bfbc6958e5982b3e"
+      },
+      {
+        "file": "analysis-forward.js",
+        "sha1": "fa745b0742bb638d8e819c6ee1089a0b19c0300c",
+        "deployedSha1": "fa745b0742bb638d8e819c6ee1089a0b19c0300c"
+      },
+      {
+        "file": "analysis-forward-view.js",
+        "sha1": "7082c0dc8b4878272e6abd9155917c2afbc573f7",
+        "deployedSha1": "7082c0dc8b4878272e6abd9155917c2afbc573f7"
+      },
+      {
+        "file": "analysis-second.js",
+        "sha1": "e282b4f64b5130e5dcba1df4e4afc6ac2cd6c3be",
+        "deployedSha1": "e282b4f64b5130e5dcba1df4e4afc6ac2cd6c3be"
+      },
+      {
+        "file": "analysis-reentry.js",
+        "sha1": "1b41179b9ee03feb8d52348ea48fbc268076562e",
+        "deployedSha1": "1b41179b9ee03feb8d52348ea48fbc268076562e"
+      },
+      {
+        "file": "analysis-holding.js",
+        "sha1": "11aca66f9172514b0383b0baebe1058e53576276",
+        "deployedSha1": "8eb628c9aaafdb930015911bd38c8c9319c04e5a"
+      },
+      {
+        "file": "analysis-holding-data.json",
+        "sha1": "7a67a68ab8663ea9b13c98ee97402f4882eb079f",
+        "deployedSha1": "7a67a68ab8663ea9b13c98ee97402f4882eb079f"
+      },
+      {
+        "file": "analysis-execution-log.js",
+        "sha1": "7eb5f50ecd8c7f3849d9f6b327f6b6b3e4a29445",
+        "deployedSha1": "7eb5f50ecd8c7f3849d9f6b327f6b6b3e4a29445"
+      },
+      {
+        "file": "analysis-data.json",
+        "sha1": "a521677016b0331e3dd991293275803c3d363039",
+        "deployedSha1": "1b06396e940ba56a9238eae061f189cd96e5e833"
+      },
+      {
+        "file": "analysis-forward-data.json",
+        "sha1": "66ecdba72a0000450d5e0f505214e810a05019de",
+        "deployedSha1": "87b740f3ae0c51cfae2c50f154eca902f4a1b7de"
+      },
+      {
+        "file": "api/access.js",
+        "sha1": "b4c7e3c8ec99d7c79b29a2115b9fd44cb0396e7c",
+        "deployedSha1": "b4c7e3c8ec99d7c79b29a2115b9fd44cb0396e7c"
+      },
+      {
+        "file": "lib/site-access.cjs",
+        "sha1": "d65b91b85dad9c9323a20b4412a1ae107e616bfc",
+        "deployedSha1": "d65b91b85dad9c9323a20b4412a1ae107e616bfc"
+      },
+      {
+        "file": "lib/analysis-resources.cjs",
+        "sha1": "6ebdf5eff673a9ec88dd82592aab612a0d52db7c",
+        "deployedSha1": "fbed3d80472b0349bb6738c5678711c251866e95"
+      },
+      {
+        "file": "api/latest.js",
+        "sha1": "8d7a3878fc5e788247ab926c19a6f9c3b494a02c",
+        "deployedSha1": "8d7a3878fc5e788247ab926c19a6f9c3b494a02c"
+      },
+      {
+        "file": "api/history.js",
+        "sha1": "36d234a1c066fc8775f375552c6bd5635838fa28",
+        "deployedSha1": "36d234a1c066fc8775f375552c6bd5635838fa28"
+      },
+      {
+        "file": "vercel.json",
+        "sha1": "5178f00a845dfda7c8ce2c3f33fd8fb0db2e7601",
+        "deployedSha1": "5178f00a845dfda7c8ce2c3f33fd8fb0db2e7601"
+      }
+    ],
+    "matchedStaticRuntimeFiles": 33,
+    "comparedStaticRuntimeFiles": 39,
+    "staticDifferences": [
+      {
+        "file": "analysis.html",
+        "sha1": "0e6b995c631878195c41efc909256bf25227148f",
+        "deployedSha1": "631d13a703adab417cc285768e43041d78ecbe6b"
+      },
+      {
+        "file": "analysis-forward.html",
+        "sha1": "91be911c6700993cc17586b4faaee58ed493f733",
+        "deployedSha1": "b08da672e94346f8334f526506d892ab64077af9"
+      },
+      {
+        "file": "analysis-second.html",
+        "sha1": "418d04024b10a6fb0315093e8542550f076f6133",
+        "deployedSha1": "69b9681a9d95437d117cc046f2ad9cd453dd3348"
+      },
+      {
+        "file": "analysis-holding.html",
+        "sha1": "30630fb5efdd928b966ae6c281d0b4e08acdaef3",
+        "deployedSha1": "1c5b40b9129731c08fb4a5b2a1fdd6be1ef07ccc"
+      },
+      {
+        "file": "analysis-holding.js",
+        "sha1": "11aca66f9172514b0383b0baebe1058e53576276",
+        "deployedSha1": "8eb628c9aaafdb930015911bd38c8c9319c04e5a"
+      },
+      {
+        "file": "lib/analysis-resources.cjs",
+        "sha1": "6ebdf5eff673a9ec88dd82592aab612a0d52db7c",
+        "deployedSha1": "fbed3d80472b0349bb6738c5678711c251866e95"
+      }
+    ],
+    "extraSources": [
+      {
+        "path": "analysis-breadth.html",
+        "uid": "6ceef531906031d3c3fea17a64228f1b5c2af812"
+      },
+      {
+        "path": "analysis-paths.html",
+        "uid": "2dc81eedf52083f24062709f2b716b563d273919"
+      },
+      {
+        "path": "analysis-recovery.html",
+        "uid": "53c0c35d732839b1e0b2bf541094c17f277211c9"
+      }
+    ],
+    "dynamicJsonDifferencesExpected": [
+      "analysis-data.json",
+      "analysis-forward-data.json"
+    ],
+    "newDeployment": false,
+    "reasonNoDeployment": "No reproducible runtime defect found in accessible checks. Production has six pre-existing differing runtime files and three extra research pages absent from master; do not overwrite unknown research changes."
+  },
+  "nextSteps": [
+    "Securely configure the existing site credential for authenticated production latest/history and desktop/mobile four-chart checks.",
+    "Recover and review production research source differences in an isolated branch before any runtime deployment; retain access protection and all required resources.",
+    "Continue monitoring actual schedule coverage and completed-trading-day archive completeness without adding cron tasks or changing permissions."
+  ],
+  "derivedArchiveHashes": {
+    "analysis-data.json": "a92c5ae58f4b914bbf7c67f343c4b0b3da0a374ea4f100b2d09455fb121d279e",
+    "analysis-forward-data.json": "f99c18a17db77abb0431263f2d00289e0eaee53a66f8932d8545b7608945a3f2"
+  }
+}

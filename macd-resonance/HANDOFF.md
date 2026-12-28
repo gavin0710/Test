@@ -1,5 +1,15 @@
 # 指数共振看板｜任务交接摘要
 
+## 2026-12-28 周度巡检（北京时间跨至12月29日）
+
+- 读取最新 START_HERE、HANDOFF、README、最近100条Actions；无打开PR。行情与验收基线为 [`f1d1065`](https://github.com/gavin0710/Test/commit/f1d1065e90f4697036ce71183cd3e9d6d3c501f6)。按[上交所](https://www.sse.com.cn/disclosure/dealinstruc/closed/c/c_20251222_10802510.shtml)与[深交所](https://www.szse.cn/disclosure/notice/t20251222_618087.html)2026年休市安排，最近已结束交易日为 **2026-12-28**；12月25日亦正常交易，26—27日为周末，29日尚未开市。
+- **行情时效与归档完整**：四指数15/60/90/120分钟均到 **12月28日15:00**，有效日线到 **12月28日**，已完成周线到 **12月25日**。自5月25日起149个交易日，每指2384/596/447/298根分钟线；逐一核对标准15分钟时间格，无缺柱或多柱。相较12月14日基线，旧2224根分钟OHLC逐根保持不变，各新增160根。原始长日线和周线文件止于25日；与latest合并后有效日线到28日，28日的本周未完成周线快照继续排除。统计归档生成于 **12月28日15:35（北京时间）**，498个MACD信号；生成时间不等同于K线截止。
+- **真实schedule正常发布，触发覆盖仍稀疏**：[12月28日采集](https://github.com/gavin0710/Test/actions/runs/52248559546)为schedule，15:31:39启动，15:35生成16/16源、失败0并推送上述输入提交；[周度长历史](https://github.com/gavin0710/Test/actions/runs/52199162618)同为schedule，09:01:35启动并成功。最近100条Actions中12月21日至巡检共11条常规采集schedule，全部成功，不能称为每15分钟完整触发。两工作流仍active，原cron、权限和写入队列保持不变。
+- **本次验证通过**：本地及[本次GitHub完整验收](https://github.com/gavin0710/Test/actions/runs/52332092092)通过8129项引擎断言、24组真实历史账本、498信号重算、40项真实退出边界；账本为307个买1结构、265个已完成单元交易段、72个未退出单元。GitHub在同一输入提交通过1500×960桌面、390×844手机、320px窄屏布局、四图六周期同步与逐笔复盘、研究页验收；本地7项采集回归和访问控制回归也通过。该次由workflow_dispatch触发，明确是归档浏览器验收，不冒充schedule或正式登录后验收；交易段统计不是资金账户回测。
+- **正式站登录后验收仍受阻**：北京时间12月29日00:02实查首页HTTP200为密码入口，`/api/latest`与`/api/history?period=15/101/102`均HTTP401，返回“请先输入访问密码”。当前浏览器无有效会话，进程未配置`MACD_SITE_PASSWORD`；实际运行`verify-production.mjs`于密码入口明确停止，未能完成正式受保护行情及正式桌面/移动四图验收。近7天Vercel错误聚类未返回错误，不替代上述验收。未绕过认证，也不把401判为缺行情或站点崩溃。
+- **生产版本与遗留差异未变**：原项目现网仍为 `dpl_B6g8YBNt2DnWdTjBGoDVZv2eMqgo`，READY，创建于2026-12-12 22:36:42 UTC。重新比对33/39个静态运行文件相同，6处既有差异仍为 `analysis.html`、`analysis-forward.html`、`analysis-second.html`、`analysis-holding.html`、`analysis-holding.js`、`lib/analysis-resources.cjs`；另有master不存在的 `analysis-breadth.html`、`analysis-paths.html`、`analysis-recovery.html`。主看板、行情API、认证代码相同；两份动态统计JSON差异按既有设计处理，部署没有Git SHA元信息。完整双方SHA-1、真实输入SHA-256、24组截止日、schedule记录及验证输出见[本轮证据](./data/maintenance-20261228.json)。
+- 本轮可执行检查未发现新的可复现运行故障，仅更新交接与证据，**没有Vercel重部署或策略调整**。下一步：安全配置既有登录凭据后补齐正式受保护接口及两端四图验收；再次发布前先恢复并审查现网研究源码差异，避免旧41文件或早期3文件清单覆盖现网44文件；持续观察实际schedule启动与收盘归档，不新增定时任务或修改权限。
+
 ## 2026-12-14 周度巡检（北京时间跨至12月15日）
 
 - 已读最新 START_HERE、HANDOFF、README 和最近100条Actions，接手时无打开PR。输入基线 [`0679fbe`](https://github.com/gavin0710/Test/commit/0679fbea537e1b6dd2dfc67f89a5206bbf3f5e34)，原正式部署已变为 `dpl_B6g8YBNt2DnWdTjBGoDVZv2eMqgo`，READY；不能沿用上节 `dpl_Ft62mMCrVe57hiLTHNYmzmsfUPt9` 当作现网。对照[上交所](https://www.sse.com.cn/disclosure/dealinstruc/closed/c/c_20251222_10802510.shtml)与[深交所](https://www.szse.cn/disclosure/notice/general/t20251222_618087.html)2026休市安排，最近已结束交易日为 **12月14日**，12月12—13日周末休市，12月15日凌晨尚未开市。
