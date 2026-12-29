@@ -1,7 +1,7 @@
 {
   "schema_version": "1.3",
-  "dashboard_date": "2026-12-28",
-  "target_date": "2026-12-27",
+  "dashboard_date": "2026-12-29",
+  "target_date": "2026-12-28",
   "latest_date": null,
   "status": "failed",
   "freshness_days": null,
@@ -14,6 +14,8 @@
   "source_tier": null,
   "source_name": null,
   "source_url": null,
-  "errors": [],
-  "last_checked_at": "2026-12-28T14:56:55+08:00"
+  "errors": [
+    "relay:ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='mp.sohu.com', port=443): Read timed out. (read timeout=25)\"))"
+  ],
+  "last_checked_at": "2026-12-29T15:24:21+08:00"
 }
